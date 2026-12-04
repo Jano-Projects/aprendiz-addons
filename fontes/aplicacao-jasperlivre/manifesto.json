@@ -1,0 +1,24 @@
+{
+  "id": "aplicacao-jasperlivre",
+  "nome": "JasperLivre · dúvidas e uso",
+  "versao": "1.0.0",
+  "autor": "Jano Projects",
+  "descricao": "Dúvidas de desenvolvedores, analistas de ERP e de quem mantém relatórios JasperReports sobre o JasperLivre: jrxml e jasper, versões do JasperReports, expressões, BigDecimal, campos nulos, grupos e totais, Página X de Y, sub-relatórios, listas, tabelas, gráficos, fontes no PDF, prévia real e erros de compilação. Tirado da ajuda do JasperLivre 0.13.",
+  "licenca": "CC-BY-4.0",
+  "categoria": "Ferramentas do Projeto Jano",
+  "etiquetas": [
+    "jasperlivre",
+    "jasperreports",
+    "jrxml",
+    "relatórios",
+    "erp",
+    "ponte jano"
+  ],
+  "origem": "oficial",
+  "editor": "Jano Projects",
+  "grupo": "conhecimento",
+  "app": {
+    "versao_minima": "2.0.0"
+  },
+  "dependencias": []
+}

@@ -1,0 +1,13 @@
+{
+  "abreviacoes": {
+    "jr": "jasperreports",
+    "subreport": "sub-relatório",
+    "crosstab": "tabela cruzada",
+    "subdataset": "conjunto de dados"
+  },
+  "sinonimos": {
+    "report": "relatório",
+    "banda": "seção",
+    "faixa": "seção"
+  }
+}
