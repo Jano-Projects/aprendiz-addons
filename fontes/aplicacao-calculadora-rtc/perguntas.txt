@@ -1,0 +1,481 @@
+
+# Calculadora RTC Fácil · dúvidas e uso
+# Respostas tiradas da documentação da Calculadora RTC Fácil 1.9 (comandos do Aprendiz até a 1.11) (docs/ do repositório calculadora-rtc-facil).
+# Alíquotas, prazos e votações são da situação em 3/12/2026: quando mudarem, sai uma versão nova deste addon.
+# Quem calcula é a calculadora: para um número de um produto, peça a ela pelo Aprendiz no modo ferramenta.
+
+# ======================================================================= a reforma, para usar a calculadora
+
+F: tributos-novos
+A: reforma tributária, tributos novos, cbs, ibs, imposto seletivo, iva dual
+Q: definicao | CBS e IBS formam o IVA dual, que incide sobre o valor da operação com crédito do que foi pago antes
+Q: consequencia | a calculadora mostra só os tributos novos, não os que eles substituem | -> so-tributos-novos
+P: o que muda com a reforma tributária
+P: quais são os tributos novos da reforma
+P: o que é cbs e ibs
+P: o que substitui o pis e a cofins
+P: o que substitui o icms e o iss
+P: o que é o iva dual
+R: A Reforma Tributária do Consumo (EC 132/2023 e LC 214/2025) cria três tributos:
+- **CBS** (Contribuição sobre Bens e Serviços), da União: substitui **PIS e Cofins**;
+- **IBS** (Imposto sobre Bens e Serviços), de estados, DF e municípios, com uma parte estadual e outra municipal: substitui **ICMS e ISS**;
+- **Imposto Seletivo (IS)**, da União: substitui parte do IPI e incide uma vez sobre produtos prejudiciais à saúde ou ao meio ambiente (bebidas açucaradas e alcoólicas, cigarros, veículos, embarcações, aeronaves, bens minerais e apostas).
+CBS e IBS formam o **IVA dual**: incidem sobre o valor da operação, com crédito do que foi pago nas etapas anteriores. A calculadora calcula os três; PIS, Cofins, ICMS, ISS e IPI **não aparecem** nela.
+
+F: cronograma
+A: transição, cronograma, 2026, 2027, 2029, 2033, quando muda
+Q: porque | a troca é gradual para estados, municípios e empresas se adaptarem, de 2026 a 2033
+Q: consequencia | a mesma nota dá resultados diferentes conforme a data | -> data-define-regras
+P: qual o cronograma da reforma tributária
+P: quando acaba o pis e a cofins
+P: quando acaba o icms
+P: como é a transição da reforma
+P: o que acontece em 2027
+P: quando o ibs passa a valer inteiro
+P: quando o pis e a cofins deixam de existir
+P: quando os tributos antigos acabam
+P: até quando vai existir o icms
+P: em que ano a cbs começa de verdade
+R: A transição (EC 132/2023, ADCT arts. 125 a 129, e LC 214/2025):
+- **2026:** ano de teste, com CBS de 0,9% e IBS de 0,1%. Todos os tributos antigos continuam integralmente.
+- **2027 e 2028:** CBS cheia, reduzida em 0,1 ponto; IBS de 0,05% estadual + 0,05% municipal. **PIS e Cofins acabam**, o IPI é zerado (exceto industrialização incentivada na Zona Franca de Manaus) e **o Imposto Seletivo começa**. ICMS e ISS continuam.
+- **2029 a 2032:** o IBS sobe para 10%, 20%, 30% e 40% da alíquota cheia, e o ICMS e o ISS caem na mesma proporção (90%, 80%, 70% e 60%).
+- **2033:** IBS cheio; **ICMS e ISS acabam**.
+Na calculadora, 2026 sai como *Calculado* (alíquotas da base oficial) e de 2027 em diante como *Simulado* (alíquotas informadas).
+
+F: aliquota-cbs-2027
+A: alíquota da cbs, 11,2%, 11,3%, tcu, senado, alíquota de referência
+Q: porque | o TCU calculou a referência de 11,3% e a LC 214 (art. 347) reduz 0,1 ponto em 2027 e 2028
+Q: regra | o Senado tem até 15/12/2026 para fixar a referência por resolução; sem resolução, vale a do TCU
+Q: consequencia | o resultado de 2027 é uma simulação com alíquota estimada | -> simulado
+P: qual a alíquota da cbs em 2027
+P: de onde vem os 11,2% de cbs
+P: por que a cbs é 11,2
+P: a alíquota da cbs já está definida
+P: qual a alíquota de referência da cbs
+R: Situação em 3/12/2026, pela documentação da calculadora:
+- Em **28/10/2026**, o TCU calculou a alíquota de referência da CBS para 2027 em **11,3%** (11,3468%, arredondada a uma casa como manda a LC 214).
+- Em 2027 e 2028 a CBS cobrada é a referência **menos 0,1 ponto** (LC 214, art. 347): **11,2%**, que é o valor que a tela preenche.
+- O **Senado tem até 15/12/2026** para fixar a referência por resolução; se não fixar, vale a do TCU. Até 27/11/2026 a resolução não tinha sido votada.
+- A referência é recalculada a cada ano. Para 2029 em diante, a tela usa 11,3% só como ponto de partida.
+Confira o valor no quadro de alíquotas da tela, que mostra a origem de cada número. Quando a resolução sair, a calculadora oficial deve trazer a alíquota numa versão nova, e a ferramenta se atualiza sozinha.
+
+F: simulado
+A: simulado, calculado, resultado simulado, alíquotas informadas
+Q: porque | de 2027 em diante a calculadora oficial exige que as alíquotas sejam informadas
+Q: diferente-de | Calculado usa só dados da base oficial, como em 2026 | -> valores-2026
+P: por que o resultado de 2027 aparece como simulado
+P: qual a diferença entre calculado e simulado
+P: o que significa simulado na calculadora
+P: por que tenho que informar alíquota em 2027
+R: **Calculado** usa só dados da base oficial (2026). **Simulado** usa alíquotas que você informou (2027 em diante): a partir de 2027 a calculadora oficial **exige** que as alíquotas sejam informadas e marca o resultado como simulação.
+A base oficial ainda não traz as alíquotas de referência desses anos, então a tela preenche estimativas e mostra de onde vem cada uma: CBS de 11,2% em 2027 e 2028, IBS de 0,05% + 0,05% (fixado pela EC 132) e, de 2029 em diante, CBS de 11,3% como ponto de partida e IBS em branco, porque não há valor publicado. Confira o quadro antes de usar um resultado.
+
+F: valores-2026
+A: 2026, ano de teste, centavos, 0,9%, 0,1%, destaque
+Q: porque | 2026 é o ano de teste, com CBS de 0,9% e IBS de 0,1%
+Q: regra | quem cumpre as obrigações acessórias é dispensado de recolher, e o que for pago é compensado com PIS e Cofins
+Q: consequencia | o valor de 2026 é destaque obrigatório na nota, não custo
+P: por que uma nota de 2026 mostra só centavos de tributo
+P: preciso pagar cbs e ibs em 2026
+P: os valores de 2026 são custo
+P: o simples paga cbs em 2026
+P: a empresa tem que recolher cbs e ibs em 2026
+P: é obrigatório pagar o ibs de teste
+P: preciso destacar cbs e ibs na nota em 2026
+R: Porque 2026 é o **ano de teste**: CBS de 0,9% e IBS de 0,1%, e itens com benefício (como a cesta básica) zeram até isso. A tela também não mostra PIS, Cofins, ICMS, ISS nem IPI, que continuam valendo integralmente em 2026.
+Em 2026, quem cumpre as obrigações acessórias (emite a nota com os campos de IBS e CBS) é **dispensado de recolher** esses valores, e o que for pago é compensado com PIS e Cofins. Trate o valor como **destaque obrigatório na nota fiscal**, não como custo. Empresas do **Simples Nacional não aplicam** as alíquotas de teste (LC 214, art. 348, III, "c").
+
+F: so-tributos-novos
+A: só tributos novos, cupom, total, pis cofins icms não aparecem
+Q: porque | a calculadora oficial não calcula PIS, Cofins, ICMS, ISS nem IPI
+Q: consequencia | comparar 2026 com 2027 parece aumento de preço, mas não é | -> comparacao-nao-e-preco
+P: por que a calculadora não mostra o icms
+P: o total do cupom é o imposto do produto
+P: por que não aparece pis e cofins
+P: o resultado mostra a carga tributária completa
+R: O total do cupom soma apenas **CBS, IBS e Imposto Seletivo**. PIS, Cofins, ICMS, ISS e IPI não aparecem, porque a calculadora oficial não os calcula. Não leia o cupom como "o imposto do produto" nem como variação de preço.
+Mesmo na aba *Antes e depois*, o total inclui só os **tributos sobre o consumo**: não entram IRPJ, CSLL, INSS patronal, resíduos de etapas sem crédito, DIFAL nem tributos de importação. Por isso fica abaixo dos "tributos aproximados" impressos nos cupons. Use a ferramenta para entender a **troca de tributos** da reforma, não como medida da carga total.
+
+F: comparacao-nao-e-preco
+A: comparar datas, 2026 x 2027, aumento de preço, dez vezes
+Q: porque | em 2027 a CBS substitui o PIS e a Cofins, mas a comparação mostra só a CBS entrando
+Q: regra | o aumento líquido de verdade em 2027 é o Imposto Seletivo | -> imposto-seletivo
+P: a comparação 2026 x 2027 mostra que os preços vão subir dez vezes
+P: por que 2027 tem muito mais tributo que 2026
+P: comparar datas mostra aumento de preço
+R: Não mostra aumento de preço. Em 2027 a **CBS substitui o PIS e a Cofins**, que saem do preço ao mesmo tempo, mas a comparação mostra a CBS entrando e não mostra o PIS e a Cofins saindo.
+Use a aba *Comparar datas* para ver **como cada item passa a ser tributado**: quanto de CBS, se tem redução, se paga Imposto Seletivo. O que é aumento líquido de verdade em 2027 é o **Imposto Seletivo**, porque não substitui nenhum tributo antigo de forma direta e ainda entra na base da CBS e do IBS. Para estimar o efeito no preço, use a aba *Antes e depois*.
+
+F: precos-depois
+A: preço, vai subir, vai cair, repasse, setores
+Q: porque | a reforma foi desenhada para manter a arrecadação total e redistribui o peso entre setores
+Q: consequencia | a aba Antes e depois estima o efeito, com premissas | -> antes-e-depois
+P: os preços vão subir ou cair depois da reforma
+P: o que fica mais caro com a reforma
+P: serviços vão ficar mais caros
+P: o que fica mais barato com a reforma
+P: os preços vão aumentar depois da reforma
+P: vai ficar tudo mais caro com a reforma
+P: a reforma aumenta o preço dos produtos
+R: Depende do produto, de quem vende e do ano: a reforma mantém a arrecadação total e redistribui o peso.
+- **Tendem a cair ou ficar estáveis:** cesta básica e hortifrúti (alíquota zero), medicamentos da lista oficial e bens industrializados de cadeia longa, que hoje acumulam imposto sobre imposto.
+- **Tendem a subir:** serviços, sobretudo de empresas do lucro presumido (PIS/Cofins de 3,65% vira CBS de 11,2%), e produtos do Imposto Seletivo.
+- **Em 2027**, produtos do comércio do lucro real tendem a ficar parecidos: a CBS de 11,2% sobre a base sem ICMS pesa quase o mesmo que o PIS/Cofins de 9,25%.
+- **O teste maior vem de 2029 a 2033**, quando o IBS cheio substitui o ICMS e o ISS.
+O repasse não é automático. Simule os seus itens na aba *Antes e depois*.
+
+F: imposto-seletivo
+A: imposto seletivo, is, alíquota do is, bebidas, cerveja, refrigerante, cigarro, mp 1.399
+Q: regra | as alíquotas de 2027 vêm da Medida Provisória 1.399/2026, que ainda precisa virar lei
+Q: regra | pela MP (art. 19), o IS só produz efeitos a partir de 2 de fevereiro de 2027 | -> is-janeiro
+Q: consequencia | o IS entra na base da CBS e do IBS
+P: qual alíquota de imposto seletivo devo usar
+P: qual a alíquota do imposto seletivo da cerveja
+P: quanto é o imposto seletivo do refrigerante
+P: o que é o imposto seletivo
+P: quais produtos pagam imposto seletivo
+R: Situação em 3/12/2026: as alíquotas de **2027** são as da **Medida Provisória 1.399/2026**, em geral equivalentes às do IPI atual. Exemplos: bebidas açucaradas **2,6%**; cervejas de malte **4,2%**; vinhos e outras fermentadas **8%**; vermutes **12%**; cachaça **20%**; destilados (uísque, vodca, gim) **24%**; cigarros 66,7% sobre o valor de referência mais um valor fixo por maço; bens minerais **zero** até o fim de 2027.
+A tela já preenche **2,6%** (NCM 2202.10.00) e **4,2%** (cervejas, 2203). Nos outros produtos, a alíquota depende de detalhes que o NCM não diz (teor alcoólico, porte do produtor, características do veículo), e você informa. A MP precisa ser convertida em lei; confira o texto oficial para o seu produto.
+
+F: is-janeiro
+A: imposto seletivo zero, janeiro de 2027, 2 de fevereiro
+Q: porque | a MP 1.399/2026 (art. 19) faz o IS valer só a partir de 2/2/2027, e a base oficial ainda marca 1º de janeiro
+P: por que o imposto seletivo saiu zero em janeiro de 2027
+P: quando começa o imposto seletivo
+P: o is vale desde 1 de janeiro de 2027
+R: Pela MP 1.399/2026 (art. 19), o Imposto Seletivo só produz efeitos a partir de **2 de fevereiro de 2027**. A calculadora oficial ainda considera 1º de janeiro e exige o grupo do IS nessas datas. Por isso, para operações de **1º de janeiro a 1º de fevereiro de 2027**, a tela envia o IS com **alíquota zero** e avisa ao lado do botão *Calcular*. A conferência de NF-e faz o mesmo.
+
+F: is-industria
+A: imposto seletivo na indústria, uma vez, preço de fábrica, comércio
+Q: porque | o IS é cobrado uma única vez, na venda da indústria ou do importador
+Q: consequencia | para simular uma compra no comércio, use Antes e depois com quem vende comércio | -> antes-e-depois
+P: o imposto seletivo é cobrado no comércio
+P: quem paga o imposto seletivo
+P: por que informar is trata a venda como da indústria
+R: O IS é cobrado **uma única vez**, na venda da **indústria ou do importador**, sobre o preço de fábrica. Nas abas *Calcular nota* e *Comparar datas*, informar o IS num item trata aquela venda como **venda da indústria**. Para simular uma compra no comércio, use a aba *Antes e depois* com "Quem vende: comércio". Lembre que o IS entra na base da CBS, do IBS, do ICMS e do ISS.
+
+# ======================================================================= classificação e códigos
+
+F: classificacao-tributaria
+A: classificação tributária, cclasstrib, escolher classificação, sugestão
+Q: porque | o mesmo NCM pode ter várias classificações, e a certa depende de quem vende, para quem e para quê
+Q: parte-de | a classificação detalha o CST | -> cst-cclasstrib
+Q: consequencia | escolher uma classificação que não vale para o NCM dá o erro REG-011 | -> reg-011
+P: como descubro a classificação tributária de um item
+P: qual cclasstrib usar
+P: como escolher a classificação tributária
+P: o arroz é cesta básica
+P: por que meu ncm tem várias classificações
+R: Digite o NCM: a tela mostra as **classificações vinculadas a ele na base oficial**, cada uma com o percentual de redução e o trecho do anexo da LC 214 que a justifica. Escolha a que corresponde à **sua operação**.
+- **Um NCM pode ter várias:** o arroz aparece na cesta básica (Anexo I), no fornecimento de alimentos (Anexo VII) e em insumos agropecuários (Anexo IX). Na venda comum ao consumidor, costuma ser o Anexo I. O óleo de soja não está na cesta básica, mas tem redução de 60% (Anexo VII).
+- **NCM sem benefício vinculado:** a tela escolhe `000001` (tributação integral) e avisa.
+- **Benefícios que não dependem do NCM** (medicamentos registrados na Anvisa, compras governamentais, exportação) não aparecem nas sugestões: escolha na lista.
+Na dúvida, veja o `cClassTrib` na NF-e do fornecedor ou pergunte ao contador.
+
+F: beneficios
+A: cesta básica, alíquota zero, redução de 60%, anexos da lc 214, 200003, 000001
+Q: regra | os anexos da LC 214 listam produtos e serviços com tratamento favorecido, cada um ligado a classificações
+Q: exemplo-de | cesta básica é redução de 100%, alimentos e higiene são redução de 60%
+P: qual a classificação da cesta básica
+P: quais produtos têm alíquota zero
+P: quais produtos têm redução de 60%
+P: o que é a classificação 000001
+P: quais são os benefícios da lc 214
+R: A LC 214 lista os tratamentos favorecidos em **anexos**, cada um ligado a classificações tributárias:
+- **Redução de 100% (alíquota zero):** Cesta Básica Nacional (Anexo I) e hortícolas, frutas e ovos (Anexo XV). Classificações típicas `200003` e `200014`.
+- **Redução de 60%:** alimentos (Anexo VII), higiene pessoal e limpeza (Anexo VIII), insumos agropecuários (Anexo IX), serviços de educação e saúde. Classificações como `200034`, `200035`, `200038`, `200028`.
+- **Tributação integral:** tudo o que não tem benefício, `000001`.
+Com CBS de 11,2% e redução de 60%, a alíquota efetiva é 4,48%.
+
+F: reducao-imunidade-isencao
+A: redução de 100%, imunidade, isenção, não incidência, cst 200, cst 410, cst 400
+Q: diferente-de | todas zeram o tributo, mas por motivos e códigos diferentes, o que importa na nota e no crédito
+P: qual a diferença entre redução de 100% imunidade e isenção
+P: o que é cst 410
+P: exportação é isenta ou imune
+R: Todas zeram o tributo, mas por motivos diferentes e com códigos diferentes, o que importa na nota fiscal e para o crédito de quem compra:
+- **Redução de 100%:** a alíquota existe, mas é reduzida a zero por lei. CST `200`. Ex.: Cesta Básica Nacional.
+- **Imunidade / não incidência:** a Constituição impede a cobrança, ou a operação nem é tributável. CST `410`. Ex.: exportações (`410004`), livros e jornais (`410008`), transferências entre filiais (`410002`).
+- **Isenção:** a lei dispensa o tributo. CST `400`. Ex.: transporte público coletivo de passageiros (`400001`).
+
+F: cst-cclasstrib
+A: cst, cclasstrib, código de situação tributária
+Q: parte-de | os 3 primeiros dígitos do cClassTrib são o CST
+P: qual a diferença entre cst e cclasstrib
+P: o que é cst
+P: o que é cclasstrib
+P: preciso preencher o cst
+R: **CST** (Código de Situação Tributária), 3 dígitos: o **tipo** de tratamento, por exemplo `000` tributação integral, `200` alíquota reduzida, `410` imunidade e não incidência. Na tela é preenchido sozinho.
+**cClassTrib** (classificação tributária), 6 dígitos, dos quais os 3 primeiros são o CST: diz **qual benefício exatamente** se aplica, por exemplo `200003` para cesta básica. Na tela, você escolhe, com sugestões a partir do NCM.
+
+F: ncm-nbs
+A: ncm, nbs, código do produto, código do serviço
+Q: diferente-de | NCM classifica produtos com 8 dígitos; NBS classifica serviços com 9
+P: qual a diferença entre ncm e nbs
+P: o que é ncm
+P: o que é nbs
+P: como calcular um serviço na calculadora
+R: **NCM** (Nomenclatura Comum do Mercosul): 8 dígitos, classifica **produtos**. Na tela, tipo *Produto*, com autocompletar e sugestão de classificação.
+**NBS** (Nomenclatura Brasileira de Serviços): 9 dígitos, classifica **serviços**. Na tela, tipo *Serviço*; a classificação é escolhida na lista.
+Pelo Aprendiz, *qual o ncm do café* procura o código pelo nome na aba *Consultar códigos*.
+
+F: aliquota-efetiva
+A: alíquota nominal, alíquota efetiva, redução, 4,48%
+Q: definicao | a efetiva é a nominal depois da redução do benefício
+P: qual a diferença entre alíquota nominal e efetiva
+P: como calcular a alíquota com redução de 60%
+P: o que é alíquota efetiva
+R: **Alíquota nominal** é a alíquota antes de reduções, por exemplo CBS de 11,2%. **Alíquota efetiva** é a alíquota depois da redução: com 11,2% e redução de 60%, a efetiva é **4,48%** (11,2% × 0,4). A calculadora oficial guarda a efetiva com 4 casas decimais.
+
+F: base-de-calculo
+A: base de cálculo, base da cbs, base do ibs, valor do item, base unificada
+Q: regra | a base de CBS e IBS soma produto, frete, seguro, outras despesas, imposto de importação e IS, e subtrai desconto, ICMS, ISS e, só em 2026, PIS e Cofins
+Q: consequencia | o campo Valor do item é enviado como base de cálculo, sem descontos automáticos
+P: qual a base de cálculo da cbs e do ibs
+P: o icms entra na base da cbs
+P: o valor do item é a base de cálculo
+P: como montar a base de cálculo a partir da nota
+R: A base da CBS e do IBS **soma** valor do produto, frete, seguro, outras despesas, imposto de importação e **Imposto Seletivo**, e **subtrai** desconto, ICMS, FCP, DIFAL, ICMS monofásico, ISS e, **só em 2026**, PIS e Cofins. CBS e IBS são "por fora": não entram na própria base.
+Na tela, o campo **Valor** do item é enviado **como base de cálculo**, sem descontar nem acrescentar nada: informe o valor já com descontos e acréscimos. Para montar a base a partir dos campos da NF-e, use o endpoint oficial de **base de cálculo unificada**, no Swagger (aba *Ajuda* → *Abrir a API*).
+
+F: por-dentro-por-fora
+A: por dentro, por fora, icms por dentro, cálculo por dentro
+Q: definicao | por dentro, o tributo incide sobre si mesmo; por fora, é somado ao preço
+P: o que é cálculo por dentro e por fora
+P: a cbs é por dentro ou por fora
+P: por que o icms de 18% é mais que 18%
+R: **Por dentro:** o tributo faz parte da própria base, incidindo sobre si mesmo. ICMS de 18% "por dentro" é 18% do preço final, o que equivale a cerca de **21,95%** sobre o valor sem ICMS. É o caso do ICMS, do ISS e do PIS/Cofins.
+**Por fora:** o tributo é somado ao preço e não entra na própria base. É o caso do IPI, da **CBS** e do **IBS**.
+
+F: cbs-na-base-do-icms
+A: cbs na base do icms, ibs na base do icms, ponto em aberto
+Q: porque | a lei não diz expressamente se, de 2027 a 2032, CBS e IBS entram na base do ICMS e do ISS
+P: a cbs entra na base do icms em 2027
+P: o icms incide sobre a cbs
+R: É um **ponto em aberto**: a lei não diz expressamente se, de 2027 a 2032, a CBS e o IBS entram na base do ICMS e do ISS. Em 2026 não entram (resposta da Sefaz-SP). O padrão da ferramenta supõe que continue assim; se os estados incluírem, o ICMS fica maior do que o mostrado. Na aba *Antes e depois*, compare as duas opções de "ICMS de 2027 em diante" e acompanhe a posição do seu estado.
+
+# ======================================================================= Simples Nacional
+
+F: simples-dentro-fora
+A: simples nacional, dentro do das, fora do das, simples híbrido, regime regular
+Q: regra | de 2027 em diante a empresa do Simples pode escolher, por semestre, recolher CBS e IBS por fora (LC 214, art. 41, § 3º; Resolução CGSN 186/2026)
+Q: consequencia | dentro do DAS, o cliente empresa só aproveita como crédito a parte paga na guia
+P: recolho cbs e ibs dentro ou fora do das
+P: o que é o simples híbrido
+P: vale a pena sair do das
+P: o cliente aproveita crédito de quem é do simples
+R: A partir de 2027, a empresa do Simples pode escolher, **por semestre**, recolher **CBS e IBS por fora do DAS**, pelo regime regular, mantendo os demais tributos na guia (LC 214, art. 41, § 3º; Resolução CGSN 186/2026). Isso muda o crédito de quem compra dela:
+- **Dentro do DAS:** o cliente empresa só aproveita o valor pago na guia (Anexo I, 1ª faixa: 4% × 15,50% = **0,62%** da venda).
+- **Por fora:** o cliente aproveita a CBS e o IBS cheios, e você aproveita o que o seu fornecedor cobrou, mas paga a alíquota cheia e faz a apuração.
+Em geral, quem vende a **consumidor final** tende a ficar melhor dentro do DAS, e quem vende a **empresas do regime regular**, por fora. Compare no quadro do Simples da aba *Antes e depois* e **decida com o contador**, com os números reais: a conta não inclui o custo de apurar por fora nem o efeito no caixa.
+
+F: simples-nota-2027
+A: simples destaca cbs, das não aumenta, nota do simples 2027
+Q: porque | de 2027 em diante a parte da guia que era PIS/Cofins passa a se chamar CBS e um pouco de IBS
+Q: diferente-de | o regime regular destaca a CBS cheia, de cerca de 11%
+P: sou do simples por que a nota de 2027 destaca cbs
+P: o das vai aumentar com a reforma
+P: o simples vai pagar cbs
+R: Não é um imposto a mais. De 2027 em diante, dentro do DAS, a parte da guia que era **PIS/Cofins** passa a se chamar **CBS** (e um pouco de IBS), e a nota informa esse valor: no Anexo I, 1ª faixa, os 15,50% viram 15,33% de CBS e 0,17% de IBS. **A alíquota efetiva e o DAS não mudam.**
+Na tela, escolha *Simples Nacional* no painel *Quem emite a nota*, informe a receita dos últimos 12 meses e compare as datas: os cartões mostram o **DAS da nota**, igual nas duas. Se o painel estiver no regime regular, a tela mostra a CBS cheia, de cerca de 11%, que não é a do Simples.
+
+F: simples-limites
+A: receita dos últimos 12 meses, faixa do simples, sublimite, mei, fator r
+Q: porque | a receita dos últimos 12 meses define a faixa, a alíquota efetiva e a partilha do DAS
+P: o que preciso informar para calcular o simples
+P: a calculadora cobre o mei
+P: o que acontece acima do sublimite
+P: o que é o fator r na calculadora
+R: Para o Simples, a tela depende do que você informa no painel *Quem emite a nota*:
+- **Receita dos últimos 12 meses:** define a faixa; se estiver errada, todos os valores do Simples ficam errados. Confira a alíquota efetiva com o extrato do PGDAS. A tela não proporcionaliza o início de atividade.
+- **Atividade:** produtos e serviços podem estar em anexos diferentes; a atividade 09 depende do fator "r".
+- **Sublimite (R$ 3,6 milhões) e limite (R$ 4,8 milhões):** acima do primeiro, ICMS, ISS e IBS saem do DAS; acima do segundo, a tela calcula como regime regular.
+- **MEI não está coberto.** ICMS-ST, monofásico e outras receitas segregadas no PGDAS não são descontados no DAS da nota.
+
+# ======================================================================= conferência, centavos e erros (analistas fiscais e de ERP)
+
+F: conferir-nfe
+A: conferir nf-e, homologar erp, sistema emissor, xml da nota
+Q: porque | a calculadora oficial é a referência para saber se o sistema emissor calcula CBS, IBS e IS certo
+Q: consequencia | cada item sai como Confere, Diverge, Erro, Sem destaque, Valor do Simples ou Não se aplica | -> situacoes-conferencia
+P: como confiro se meu sistema emissor calcula a cbs e o ibs certo
+P: como homologar o erp na reforma tributária
+P: como conferir o xml de uma nota
+P: como usar a aba conferir nf-e
+R: Emita notas de teste no sistema, abra os XMLs (NF-e modelo 55 ou NFC-e modelo 65, com ou sem protocolo) na aba **Conferir NF-e** e clique em **Conferir com a calculadora oficial**. O XML é lido no navegador e não sai do computador.
+Para cada item, a calculadora monta a base com os valores da própria nota, pelas regras do ano de emissão, calcula CBS, IBS e IS com o CST e a classificação da nota e compara com o destacado. As alíquotas usadas são as de **referência** para a data da nota, para mostrar se a nota usou a alíquota certa (dá para mudar no quadro *Alíquotas da conferência*).
+**Exportar CSV** gera a planilha da homologação; **Ver JSON** mostra o que foi enviado e recebido. Anote a **versão do motor** em cada registro.
+
+F: situacoes-conferencia
+A: confere, diverge, erro, sem destaque, valor do simples, não se aplica
+Q: regra | diferenças de até 1 centavo contam como arredondamento | -> um-centavo
+P: o que significa diverge na conferência
+P: o que significa sem destaque
+P: o que significa valor do simples na conferência
+P: quais são as situações da conferência de nf-e
+R: Situações de cada item na conferência:
+- **Confere:** base, CBS, IBS e IS iguais, com até 1 centavo de diferença.
+- **Diverge:** algum valor ou a classificação é diferente; a linha de baixo mostra o da nota e o oficial. Trate como sinal para investigar, não como erro certo.
+- **Erro:** a calculadora oficial recusou o item (por exemplo, classificação que não vale para o NCM); aparece o código e a mensagem.
+- **Sem destaque:** a nota não traz o grupo de CBS e IBS; a tela mostra o que seria calculado.
+- **Valor do Simples:** emitente do Simples, de 2027 em diante, dentro do DAS. A CBS e o IBS vão no **Evento de Tributação do Simples Nacional** (tpEvento 412140, NT 2026.005), não no grupo IBSCBS da nota.
+- **Não se aplica:** Simples em 2026, ou MEI.
+
+F: limites-conferencia
+A: o que a conferência não pega, diferimento, crédito presumido, zona franca
+Q: porque | só o valor final de CBS, IBS e IS de cada item é comparado
+P: o que a conferência de nf-e não confere
+P: a conferência confere diferimento
+P: por que uma nota certa aparece como diverge
+R: A conferência compara **só o valor final** de CBS, IBS e IS de cada item. Não confere os grupos de diferimento, crédito presumido, devolução de tributo, Zona Franca de Manaus e compra governamental.
+Outros cuidados: enquanto a referência de 2027 for estimativa, uma nota correta com outra alíquota aparece como *Diverge*; o local da operação é o do **destinatário**, então em operações em que a lei manda outro local (alguns serviços, imóveis, exportação), confira na aba *Calcular nota* com o local certo; e, no Simples dentro do DAS, o valor vai no evento, que a tela não tem para comparar.
+
+F: um-centavo
+A: centavo, arredondamento, diferença de centavos, 1.7.2
+Q: porque | desde a versão oficial 1.7.2, cada valor é arredondado uma única vez, no próprio cálculo
+Q: consequencia | um ERP que arredonda só no fim pode ficar 1 centavo diferente
+P: por que dá 1 centavo de diferença do meu erp
+P: como a calculadora arredonda
+P: o total do cupom é diferente da soma dos itens
+P: diferença de centavos na cbs
+P: o total da nota não fecha com a soma dos itens
+R: Desde a versão oficial **1.7.2** (25/11/2026), a calculadora arredonda cada valor **uma única vez**, no próprio cálculo, e usa o valor arredondado na conta seguinte: base com 2 casas, alíquota efetiva com 4, o IBS do item é a soma do estadual e do municipal exibidos e cada total é a soma dos itens exibidos.
+Um ERP que faça as contas com mais casas e arredonde só no fim pode ficar **1 centavo** diferente. Para conferir, compare **item a item** (*Ver JSON* mostra o que a calculadora devolveu). Na conferência de NF-e, até 1 centavo conta como *Confere*.
+Se o total do cupom não bate com a soma dos itens, provavelmente há **item com erro**, que fica fora do total: veja a coluna *Situação*.
+
+F: reg-011
+A: reg-011, erro de classificação, ncm não vinculado
+Q: porque | a classificação escolhida tem lista própria de NCMs, e o NCM do item não está nela
+Q: consequencia | o item com erro fica fora do total da nota
+P: o que significa o erro reg-011
+P: erro reg-011 na calculadora
+P: por que meu item deu erro
+P: item com erro entra no total
+R: **REG-011:** a classificação escolhida tem uma lista própria de NCMs, e o NCM do item não está nela, por exemplo um produto que não é da cesta básica marcado como `200003`. A tela já avisa antes de calcular. Troque a classificação ou confira o NCM.
+Quando um item tem erro de dados, a nota é calculada assim mesmo e **o total exclui esse item**. Antes de usar um total, confira a coluna *Situação*: todos os itens devem estar *Calculado* ou *Simulado*.
+
+F: data-define-regras
+A: data da operação, fato gerador, dhfatogerador, data errada
+Q: porque | alíquotas, classificações e NCMs vigentes e o início do IS dependem da data
+P: que data devo usar na calculadora
+P: por que mudar a data muda o resultado
+P: o que é fato gerador
+R: A mesma nota dá resultados diferentes conforme a data: alíquotas, classificações vigentes, NCMs vigentes e o início do IS. Um dia de diferença na virada do ano muda tudo. Use a **data do fato gerador** (a data da operação; na API, o campo `dhFatoGerador`), e não a data de hoje. As listas de NCM e de classificações da tela seguem a data escolhida.
+
+F: versao-do-motor
+A: versão do motor, versão da calculadora oficial, resultado mudou, voltar versão
+Q: porque | a Receita publica versões novas com correções de regras, tabelas e alíquotas, e a ferramenta as instala sozinha
+Q: consequencia | em homologação, anote a versão do motor e compare só cálculos da mesma versão
+P: o resultado de hoje é diferente do da semana passada
+P: como volto para uma versão anterior da calculadora oficial
+P: qual versão do motor estou usando
+P: a calculadora se atualiza sozinha
+R: Provavelmente a Receita publicou uma **versão nova da calculadora oficial**, e ela foi instalada sozinha (a verificação acontece ao abrir e a cada poucas horas, sem fechar a tela). A versão em uso aparece no **canto superior direito**.
+Em homologação de ERP, **anote a versão do motor** em cada registro e compare só cálculos da mesma versão. Para repetir um cálculo antigo, inicie com `--versao` e a versão, por exemplo `--versao 1.7.2`: a ferramenta mantém a versão em uso e a anterior; outra é baixada e compilada.
+
+F: emitir-nota
+A: emitir nota fiscal, usar o resultado na nota
+Q: porque | a calculadora serve para estudo, simulação e conferência
+P: posso usar o resultado para emitir nota fiscal
+P: a calculadora substitui o contador
+R: A calculadora oficial e esta ferramenta servem para **estudo, simulação e conferência**. A emissão deve seguir o seu sistema emissor e a orientação do contador. O botão **Ver JSON** ajuda a comparar o que o ERP calcula com o que a calculadora oficial calcula.
+
+F: antes-e-depois
+A: antes e depois, carga de hoje, preço estimado, premissas
+Q: regra | os tributos novos vêm da calculadora oficial, mas os atuais são estimados por padrões
+P: como funciona a aba antes e depois
+P: o preço estimado é previsão
+P: quais as premissas do antes e depois
+R: A aba *Antes e depois* mostra a carga de hoje, a de depois e um preço estimado. Os tributos novos vêm da calculadora oficial; os atuais são **estimados** por padrões: ICMS pela alíquota geral do estado, PIS/Cofins pelo regime (zero na cesta básica e no hortifrúti, monofásico em bebidas, perfumaria, higiene e medicamentos), ICMS-ST nas bebidas, IPI igual ao IS e preço de fábrica de 60% do preço de venda. O modelo supõe **margem constante e repasse integral**.
+Escolha corretamente **quem vende** (indústria ou comércio), ajuste por item as alíquotas que a empresa aplica e leia o preço como "o que aconteceria se nada além dos tributos mudasse", não como previsão.
+
+# ======================================================================= por dentro e API (desenvolvedores)
+
+F: como-funciona
+A: arquitetura, como funciona por dentro, motor oficial, java, proxy
+Q: parte-de | a tela conversa com o painel Java, que repassa à calculadora oficial
+P: como a calculadora rtc fácil funciona por dentro
+P: qual a arquitetura da calculadora
+P: a calculadora usa a api da receita
+P: em que linguagem a calculadora é feita
+R: Um único arquivo Java (`app/CalculadoraRTC.java`), sem dependências, sobe um servidor local (porta 8090) com:
+- `/` a tela (HTML, CSS e JavaScript da pasta `web/`);
+- `/api/**` repassado ao **motor oficial**, o JAR da Receita (`api-regime-geral.jar`), que roda numa porta interna só em `127.0.0.1`;
+- `/painel/**` status, atualização, log e a Ponte Jano.
+O Java é um JDK 25 portátil, baixado na primeira vez e renovado a cada 90 dias. A calculadora do **Simples Nacional** da Receita é instalada junto. Tudo roda no seu computador.
+
+F: endpoints
+A: endpoint, api, swagger, observabilidade, regime-geral, 422
+Q: diferente-de | o endpoint com observabilidade calcula os outros itens quando um tem erro; o regime-geral recusa a nota inteira
+P: qual endpoint usar para integrar com o erp
+P: qual a diferença entre observabilidade e regime-geral
+P: onde vejo a api da calculadora
+P: como abrir o swagger
+R: A API oficial fica no **Swagger**: aba *Ajuda* → *Abrir a API* (`/api/swagger-ui.html`).
+- `/observabilidade/regime-geral` (usado pela tela): se um item tem erro, os outros são calculados e o erro aparece no item. Uso típico: simular e conferir.
+- `/regime-geral`: a nota inteira é recusada (HTTP 422). Uso típico: integrar com o emissor de notas.
+Para montar a base a partir dos campos da NF-e, há o endpoint de **base de cálculo unificada**.
+
+F: dados-e-internet
+A: dados, internet, privacidade, offline, rede, --rede
+Q: porque | os cálculos rodam no próprio computador
+P: meus dados vão para a internet
+P: a calculadora funciona sem internet
+P: posso acessar a calculadora de outro computador
+P: é seguro usar --rede
+R: Os cálculos rodam **no seu computador**. A internet só é usada para baixar o Java, a calculadora oficial e as atualizações dos dois; sem internet, a cópia atual continua em uso. O XML conferido e o link da nota também não passam por servidor nenhum.
+Para usar de outro computador (por exemplo, de fora de uma máquina virtual), inicie com `--rede` e acesse `http://IP-DA-MÁQUINA:8090`. **Não há senha**: qualquer um na rede abre e também encerra a calculadora. Use só em redes de confiança.
+
+# ======================================================================= instalação e uso no dia a dia
+
+F: instalar-ou-portatil
+A: instalar, versão portátil, zip, pendrive
+Q: diferente-de | as duas fazem os mesmos cálculos; a instalada abre pelo ícone e se encerra sozinha
+P: instalo ou uso a versão portátil
+P: como instalar a calculadora rtc
+P: onde baixo a calculadora rtc fácil
+R: Para o dia a dia, **instale**: há instaladores para Windows (`.exe`), Debian/Ubuntu (`.deb`) e Fedora (`.rpm`) na página de versões do repositório calculadora-rtc-facil. Abre pelo ícone, sem terminal, e se encerra sozinha.
+A **versão portátil** (ZIP ou `git clone`) serve para levar num pendrive, rodar sem instalar nada ou mexer no código. As duas fazem os mesmos cálculos.
+Na **primeira abertura**, a calculadora oficial é baixada e compilada no computador, o que leva de 5 a 15 minutos; depois abre em segundos.
+
+F: fechar-e-desinstalar
+A: fechar, encerrar, continua rodando, desinstalar
+Q: porque | a versão instalada se encerra sozinha 20 minutos depois da última aba fechada
+P: fechei o navegador a calculadora continua rodando
+P: como encerrar a calculadora
+P: como desinstalar a calculadora rtc
+R: Na versão instalada, ela continua por **até 20 minutos** depois que a última aba é fechada e então se encerra sozinha. Para encerrar na hora: **Encerrar a calculadora**, na aba *Ajuda*, ou o atalho *Encerrar a Calculadora RTC* do menu. Na versão portátil, ela roda enquanto o terminal estiver aberto.
+Para desinstalar: *Aplicativos instalados* no Windows; `sudo apt remove calculadora-rtc` no Debian e no Ubuntu; `sudo dnf remove calculadora-rtc` no Fedora. No Linux, apague também a pasta `~/.local/share/calculadora-rtc`.
+
+F: java-de-novo
+A: baixou o java, java de novo, 200 mb
+Q: porque | o Java portátil é renovado a cada 90 dias para receber correções de segurança
+P: por que a calculadora baixou o java de novo
+P: a abertura está demorando
+R: O Java portátil é **renovado a cada 90 dias**, para receber as correções de segurança. Isso acontece ao abrir, leva alguns minutos (~200 MB) e não muda nada nos cálculos. Sem internet, a cópia atual continua em uso. Na **primeira** abertura, a demora maior (5 a 15 minutos) é a calculadora oficial sendo baixada e compilada.
+
+F: compartilhar
+A: copiar link, compartilhar nota, pdf, exportar
+Q: porque | o link leva a nota inteira dentro do próprio endereço, sem servidor
+P: como mando uma nota para outra pessoa
+P: como salvar a nota em pdf
+P: como exportar a nota
+R: **Copiar link**: o endereço leva a nota inteira (itens, local, datas e ajustes) e abre na Calculadora RTC Fácil de quem receber; os dados vão dentro do próprio link, sem passar por servidor. Para quem não tem a ferramenta, use **Imprimir ou salvar PDF**. Também dá para salvar e abrir a nota como arquivo e exportar para planilha (CSV) ou JSON.
+
+F: aprendiz-na-calculadora
+A: aprendiz na calculadora, perguntar ao aprendiz, ponte jano, comandos
+Q: porque | pela Ponte Jano, o Aprendiz executa os pedidos na própria tela da calculadora
+P: o que o aprendiz faz na calculadora
+P: como usar o aprendiz com a calculadora rtc
+P: que comandos posso pedir na calculadora
+P: o aprendiz consegue adicionar itens na nota
+R: Com a Calculadora RTC Fácil aberta e o Aprendiz instalado, o botão **Perguntar ao Aprendiz** abre o assistente ao lado. Nele você pode:
+- **comparar datas**: *qual a diferença de imposto do chocolate entre hoje e 01/03/2027* (se o produto tiver mais de um NCM, aparecem as opções);
+- **calcular um item numa data**: *calcula o café em 01/07/2027*, já com as alíquotas de referência (1.11);
+- **montar a nota**: *adiciona o chocolate na nota com valor 12,50* ou *inclui o 0901.21.00 na nota*, e depois *calcula a nota* (1.11);
+- **ver a nota da tela**: *resume a nota* (1.10);
+- **procurar um código**: *qual o ncm do café*;
+- **tirar dúvidas** como estas, sobre a reforma e o uso da tela.
+*o que posso pedir aqui?* lista as ações da versão aberta. A nota que estava na tela fica guardada quando o Aprendiz a troca, e o botão **Restaurar a nota anterior** a devolve.
+Para números de um produto, prefira pedir o cálculo: os valores vêm da calculadora oficial, não deste addon.

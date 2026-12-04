@@ -1,0 +1,13 @@
+{
+  "abreviacoes": {
+    "rtc": "reforma tributaria consumo",
+    "cclasstrib": "classificacao tributaria",
+    "nfe": "nota fiscal eletronica",
+    "nfce": "nota fiscal consumidor eletronica",
+    "is": "imposto seletivo"
+  },
+  "sinonimos": {
+    "imposto": "tributo",
+    "impostos": "tributos"
+  }
+}
