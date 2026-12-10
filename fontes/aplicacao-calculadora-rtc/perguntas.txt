@@ -52,9 +52,10 @@ P: qual a alíquota da cbs em 2027
 P: de onde vem os 10,4% de cbs
 P: por que a cbs é 10,4
 P: a alíquota da cbs já está definida
+P: o tcu já definiu a alíquota da cbs
 P: qual a alíquota de referência da cbs
 R: Situação em 10/12/2026, pela documentação da calculadora (versão 1.14.0):
-- Em **09/12/2026**, o Senado fixou a alíquota de referência da CBS para 2027 em **10,5%** (Projeto de Resolução 76/2026). O TCU tinha calculado 11,3%.
+- Em **28/10/2026**, o TCU calculou a referência da CBS para 2027 em 11,3%, mas quem fixa é o Senado: em **09/12/2026**, ele a fixou em **10,5%** (Projeto de Resolução 76/2026).
 - Em 2027 e 2028 a CBS cobrada é a referência **menos 0,1 ponto** (LC 214, art. 347): **10,4%**, que é o valor que a tela preenche em 2027.
 - O Senado fixa a referência a cada ano. A de 2028 ainda não existe: a tela usa 10,4% e marca como **estimativa**; de 2029 em diante, 10,5%, também como estimativa.
 Confira o valor no quadro de alíquotas da tela, que mostra a origem de cada número. Quando a calculadora oficial trouxer a alíquota numa versão nova, a ferramenta se atualiza sozinha e passa a usá-la.
