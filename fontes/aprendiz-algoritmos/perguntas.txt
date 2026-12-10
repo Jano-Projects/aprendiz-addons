@@ -458,3 +458,63 @@ R: A **homologação** (2.0) instala os addons reais da loja e faz perguntas do 
 python ferramentas/homologar.py ../aprendiz-addons --busca hibrido
 ```
 Cada caso diz de onde a resposta deve vir (`q:trecho`), o tipo esperado (`tipo:desconhecido`) ou que é um resumo (`panorama`).
+
+F: esquecer-corrigir
+A: esquecer pelo chat, apagar pelo chat, corrigir pelo chat, desaprender, na verdade, mudou agora é
+Q: porque | num assistente que só sabe o que o dono ensina, desaprender precisa ser tão simples quanto aprender, senão a base acumula coisa velha
+Q: regra | nada some sem confirmação, e o que veio de addon nunca é apagado pelo chat
+Q: regra | "apaga" também é dúvida: só vira comando de esquecer quando o dono ensinou algo do assunto
+P: como o aprendiz esquece algo pelo chat
+P: como apagar uma coisa que eu ensinei
+P: como corrigir uma informação errada no aprendiz
+P: o que acontece quando digo esquece
+R: Desde a 2.20, desfazer é uma frase, como ensinar (regras em `aprendiz/capacidades/memoria_chat.py`):
+- `esquece a senha do wifi` · `apaga o que eu te ensinei sobre a farmácia` · `esquece isso` (logo depois de ensinar): o Aprendiz mostra o que achou e pergunta *Confirma?*. Responda `sim`, `todos`, os números (`1 e 3`) ou `não`; outra pergunta abandona o comando;
+- `na verdade a senha do wifi é casa456` · `corrigindo: …` · `a senha do wifi mudou, agora é casa456`: o fato novo **substitui** o antigo de mesma pergunta e a resposta mostra o que era antes.
+Como os candidatos são achados: todas as palavras de conteúdo do assunto precisam aparecer na pergunta ou no texto, comparadas por **radical** ("senhas do wi-fi" acha "senha do wifi"); a pergunta igual vem primeiro. Três cuidados que vieram da homologação:
+- **verbos fortes e fracos**: "esquece" e "desaprende" são sempre comando; "apaga/exclui/remove/deleta" só quando o dono ensinou algo do assunto, porque com esses verbos a frase também pode ser uma dúvida (de SQL, por exemplo). Verbo no infinitivo nunca é comando;
+- **"na verdade…" só corrige**: precisa existir o fato antigo, senão "na verdade eu queria saber qual é…" viraria fato;
+- **dentro de uma ferramenta**, a Ponte vem antes: "apaga o campo valor" no JasperLivre é dela.
+
+F: cofre-algoritmo
+A: cofre, itens sensíveis, segredo, senha protegida, criptografia, cifrar, aes-gcm, scrypt
+Q: porque | sem o cofre, quem tivesse o arquivo aprendiz.db leria tudo, inclusive as senhas ensinadas
+Q: regra | a senha do cofre nunca passa pelo chat, porque tudo o que vai no chat fica gravado no histórico
+Q: regra | o segredo não entra no índice de busca: a pergunta é achada, o valor não
+P: como funciona o cofre do aprendiz
+P: como o aprendiz protege senhas
+P: o que é aprenda em segredo
+P: por que o cofre usa scrypt e aes-gcm
+R: O **cofre** (2.20, `aprendiz/memoria/cofre.py`) cifra o **conteúdo** do que o dono marca como sensível (`aprenda em segredo que…`, `segredo: …`, `proteja isso` ou o cadeado da *Base de conhecimento*):
+1. **Chave**: a senha passa pelo **scrypt** com um **sal** aleatório guardado no `aprendiz.db`. O scrypt é caro de propósito (tempo e ~16 MB por tentativa), o que torna lento adivinhar a senha por força bruta; o sal faz a mesma senha gerar chaves diferentes em arquivos diferentes. A chave vive só na memória, e o cofre fecha sozinho depois de 5 minutos sem uso.
+2. **Cifra**: **AES-GCM**, com um *nonce* aleatório por item. O GCM é *autenticado*: um conteúdo mexido no arquivo não abre, em vez de virar outro texto.
+3. **Marca**: o conteúdo gravado começa com `cofre:v1:`; é esse prefixo que diz que o item é sensível, sem coluna nova na tabela.
+O segredo também fica fora de tudo o que é gravado: só a **pergunta** vai para o índice; no histórico, no Monitor e no título da conversa o valor vira `••••••`; exportações de addon deixam o item de fora. Com o cofre fechado, a pergunta ainda é achada e a resposta oferece o botão *Abrir o cofre*. Senha esquecida = itens do cofre perdidos: *Esqueci a senha* apaga só o cofre.
+
+F: copia-completa
+A: levar para outro aparelho, exportar tudo, restaurar cópia, backup completo, aprendiz-backup
+Q: porque | levar o conhecimento entre dispositivos é um requisito desde o início do projeto
+Q: regra | restaurar confere tudo antes e guarda o banco atual em backups, porque substitui tudo
+P: como levar o aprendiz para outro computador
+P: como funciona a cópia completa do aprendiz
+P: como restaurar uma cópia do aprendiz
+R: A **cópia completa** (2.21, `aprendiz/memoria/copia_completa.py`), em *Configurações → Levar para outro aparelho*:
+- **Exportar tudo** gera um `.aprendiz-backup`: um `.zip` com `manifesto.json` (versões, data, contagens) e o `aprendiz.db` inteiro, copiado pela API de backup do SQLite. Vai tudo: conhecimento, conversas, addons, configurações, ajuste pessoal e o cofre, que continua cifrado e abre do outro lado com a mesma senha. Com **senha na cópia**, o zip inteiro vai cifrado (AES-GCM + scrypt, como o cofre);
+- **Restaurar** confere antes de tocar em qualquer coisa: formato, senha, `PRAGMA integrity_check` e versão (cópia de versão **mais nova** é recusada; mais antiga passa pelas migrações). Mostra lado a lado o que vem e o que há hoje, exige `RESTAURAR` e guarda o banco atual em `backups/`.
+A troca usa a API de backup **ao contrário**, da cópia para a conexão aberta: o arquivo do banco é o mesmo e só o conteúdo muda, então o servidor não reinicia. Depois, `Assistente.recarregar()` relê caches, addons e cofre (que volta fechado).
+
+F: desempenho
+A: medir desempenho, máquina fraca, benchmark, memória, tempo de resposta
+Q: porque | o Aprendiz promete rodar até em máquina muito limitada, e promessa sem número não se confere
+Q: regra | as metas valem para a máquina de referência: 1 núcleo e 2 GB de RAM
+P: como medir o desempenho do aprendiz
+P: o aprendiz roda em computador fraco
+P: quanta memória o aprendiz usa
+R: `ferramentas/medir.py` (2.21) mede sempre o mesmo cenário (os addons da homologação e as 249 perguntas dela) e compara com metas para a **máquina de referência** (1 núcleo, 2 GB):
+| Medida | Meta |
+|---|---|
+| Abertura (do lançamento do processo até a API pronta) | ≤ 6 s |
+| 1ª resposta (caches vazios) | ≤ 1,5 s |
+| Resposta: mediana / p95 nas 249 | ≤ 150 ms / ≤ 600 ms |
+| Memória no uso (pico) | ≤ 300 MB |
+Instalar os addons e o tamanho do banco aparecem só como informação. Cada medida que depende de abrir o app roda num **processo novo**, como na vida real. Uma lição da própria ferramenta: no Linux, o pico de memória vem do `VmHWM` de `/proc/self/status`, porque o `ru_maxrss` do `getrusage` atravessa o `exec` e o filho herdaria o pico do pai. O registro por versão fica em `docs/referencia/desempenho.md`.

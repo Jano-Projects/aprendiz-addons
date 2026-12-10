@@ -406,3 +406,17 @@ R: Antes de seguir para o próximo addon da trilha, confira:
 - [ ] o VS Code abre o projeto com o interpretador do `.venv`, e você parou num breakpoint em `_pipeline`;
 - [ ] você criou uma branch de estudo.
 Tudo certo? Siga para **Aprendiz por dentro 2 · Arquitetura e arquivos**.
+
+F: medir
+A: rodar a medição, medir.py, máquina de referência, virtualbox fraco
+Q: porque | medir numa máquina folgada diz pouco: a promessa é rodar em computador antigo
+P: como rodar a medição de desempenho do aprendiz
+P: como simular uma máquina fraca no virtualbox
+R: Com a loja de addons ao lado do projeto:
+```bash
+python ferramentas/medir.py ../aprendiz-addons --registro
+```
+Para a **máquina de referência**, desligue a VM e, no VirtualBox, em *Configurações*:
+1. *Sistema → Placa-mãe*: **2048 MB** de memória;
+2. *Sistema → Processador*: **1** CPU e *Limite de execução* em **50%** (simula um processador antigo).
+Ligue, rode o comando e cole a linha que o `--registro` imprime na tabela de `docs/referencia/desempenho.md`. Depois, volte a VM às configurações normais. `--estrito` faz a ferramenta sair com erro se alguma meta estourar.
