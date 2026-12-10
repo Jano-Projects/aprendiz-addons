@@ -44,21 +44,20 @@ R: A transição (EC 132/2023, ADCT arts. 125 a 129, e LC 214/2025):
 Na calculadora, 2026 sai como *Calculado* (alíquotas da base oficial) e de 2027 em diante como *Simulado* (alíquotas informadas).
 
 F: aliquota-cbs-2027
-A: alíquota da cbs, 11,2%, 11,3%, tcu, senado, alíquota de referência
-Q: porque | o TCU calculou a referência de 11,3% e a LC 214 (art. 347) reduz 0,1 ponto em 2027 e 2028
-Q: regra | o Senado tem até 15/12/2026 para fixar a referência por resolução; sem resolução, vale a do TCU
-Q: consequencia | o resultado de 2027 é uma simulação com alíquota estimada | -> simulado
+A: alíquota da cbs, 10,4%, 10,5%, 11,3%, tcu, senado, alíquota de referência
+Q: porque | o Senado fixou a referência de 10,5% para 2027 e a LC 214 (art. 347) reduz 0,1 ponto em 2027 e 2028
+Q: regra | o Senado fixa a referência a cada ano; enquanto um ano não tem a sua, a tela repete a do último ano fixado e avisa que é estimativa
+Q: consequencia | o resultado de 2027 é uma simulação com as alíquotas informadas pela tela | -> simulado
 P: qual a alíquota da cbs em 2027
-P: de onde vem os 11,2% de cbs
-P: por que a cbs é 11,2
+P: de onde vem os 10,4% de cbs
+P: por que a cbs é 10,4
 P: a alíquota da cbs já está definida
 P: qual a alíquota de referência da cbs
-R: Situação em 3/12/2026, pela documentação da calculadora:
-- Em **28/10/2026**, o TCU calculou a alíquota de referência da CBS para 2027 em **11,3%** (11,3468%, arredondada a uma casa como manda a LC 214).
-- Em 2027 e 2028 a CBS cobrada é a referência **menos 0,1 ponto** (LC 214, art. 347): **11,2%**, que é o valor que a tela preenche.
-- O **Senado tem até 15/12/2026** para fixar a referência por resolução; se não fixar, vale a do TCU. Até 27/11/2026 a resolução não tinha sido votada.
-- A referência é recalculada a cada ano. Para 2029 em diante, a tela usa 11,3% só como ponto de partida.
-Confira o valor no quadro de alíquotas da tela, que mostra a origem de cada número. Quando a resolução sair, a calculadora oficial deve trazer a alíquota numa versão nova, e a ferramenta se atualiza sozinha.
+R: Situação em 10/12/2026, pela documentação da calculadora (versão 1.14.0):
+- Em **09/12/2026**, o Senado fixou a alíquota de referência da CBS para 2027 em **10,5%** (Projeto de Resolução 76/2026). O TCU tinha calculado 11,3%.
+- Em 2027 e 2028 a CBS cobrada é a referência **menos 0,1 ponto** (LC 214, art. 347): **10,4%**, que é o valor que a tela preenche em 2027.
+- O Senado fixa a referência a cada ano. A de 2028 ainda não existe: a tela usa 10,4% e marca como **estimativa**; de 2029 em diante, 10,5%, também como estimativa.
+Confira o valor no quadro de alíquotas da tela, que mostra a origem de cada número. Quando a calculadora oficial trouxer a alíquota numa versão nova, a ferramenta se atualiza sozinha e passa a usá-la.
 
 F: simulado
 A: simulado, calculado, resultado simulado, alíquotas informadas
@@ -69,7 +68,7 @@ P: qual a diferença entre calculado e simulado
 P: o que significa simulado na calculadora
 P: por que tenho que informar alíquota em 2027
 R: **Calculado** usa só dados da base oficial (2026). **Simulado** usa alíquotas que você informou (2027 em diante): a partir de 2027 a calculadora oficial **exige** que as alíquotas sejam informadas e marca o resultado como simulação.
-A base oficial ainda não traz as alíquotas de referência desses anos, então a tela preenche estimativas e mostra de onde vem cada uma: CBS de 11,2% em 2027 e 2028, IBS de 0,05% + 0,05% (fixado pela EC 132) e, de 2029 em diante, CBS de 11,3% como ponto de partida e IBS em branco, porque não há valor publicado. Confira o quadro antes de usar um resultado.
+A base oficial ainda não traz as alíquotas de referência desses anos, então a tela preenche estimativas e mostra de onde vem cada uma: CBS de 10,4% em 2027 (referência fixada pelo Senado, menos 0,1 ponto) e, como estimativa, em 2028, IBS de 0,05% + 0,05% (fixado pela EC 132) e, de 2029 em diante, CBS de 10,5% como ponto de partida e IBS em branco, porque não há valor publicado. Confira o quadro antes de usar um resultado.
 
 F: valores-2026
 A: 2026, ano de teste, centavos, 0,9%, 0,1%, destaque
@@ -120,8 +119,8 @@ P: vai ficar tudo mais caro com a reforma
 P: a reforma aumenta o preço dos produtos
 R: Depende do produto, de quem vende e do ano: a reforma mantém a arrecadação total e redistribui o peso.
 - **Tendem a cair ou ficar estáveis:** cesta básica e hortifrúti (alíquota zero), medicamentos da lista oficial e bens industrializados de cadeia longa, que hoje acumulam imposto sobre imposto.
-- **Tendem a subir:** serviços, sobretudo de empresas do lucro presumido (PIS/Cofins de 3,65% vira CBS de 11,2%), e produtos do Imposto Seletivo.
-- **Em 2027**, produtos do comércio do lucro real tendem a ficar parecidos: a CBS de 11,2% sobre a base sem ICMS pesa quase o mesmo que o PIS/Cofins de 9,25%.
+- **Tendem a subir:** serviços, sobretudo de empresas do lucro presumido (PIS/Cofins de 3,65% vira CBS de 10,4%), e produtos do Imposto Seletivo.
+- **Em 2027**, produtos do comércio do lucro real tendem a mudar pouco: a CBS de 10,4% sobre a base sem ICMS fica perto do PIS/Cofins de 9,25%.
 - **O teste maior vem de 2029 a 2033**, quando o IBS cheio substitui o ICMS e o ISS.
 O repasse não é automático. Simule os seus itens na aba *Antes e depois*.
 
@@ -186,7 +185,7 @@ R: A LC 214 lista os tratamentos favorecidos em **anexos**, cada um ligado a cla
 - **Redução de 100% (alíquota zero):** Cesta Básica Nacional (Anexo I) e hortícolas, frutas e ovos (Anexo XV). Classificações típicas `200003` e `200014`.
 - **Redução de 60%:** alimentos (Anexo VII), higiene pessoal e limpeza (Anexo VIII), insumos agropecuários (Anexo IX), serviços de educação e saúde. Classificações como `200034`, `200035`, `200038`, `200028`.
 - **Tributação integral:** tudo o que não tem benefício, `000001`.
-Com CBS de 11,2% e redução de 60%, a alíquota efetiva é 4,48%.
+Com CBS de 10,4% e redução de 60%, a alíquota efetiva é 4,16%.
 
 F: reducao-imunidade-isencao
 A: redução de 100%, imunidade, isenção, não incidência, cst 200, cst 410, cst 400
@@ -226,7 +225,7 @@ Q: definicao | a efetiva é a nominal depois da redução do benefício
 P: qual a diferença entre alíquota nominal e efetiva
 P: como calcular a alíquota com redução de 60%
 P: o que é alíquota efetiva
-R: **Alíquota nominal** é a alíquota antes de reduções, por exemplo CBS de 11,2%. **Alíquota efetiva** é a alíquota depois da redução: com 11,2% e redução de 60%, a efetiva é **4,48%** (11,2% × 0,4). A calculadora oficial guarda a efetiva com 4 casas decimais.
+R: **Alíquota nominal** é a alíquota antes de reduções, por exemplo CBS de 10,4%. **Alíquota efetiva** é a alíquota depois da redução: com 10,4% e redução de 60%, a efetiva é **4,16%** (10,4% × 0,4). A calculadora oficial guarda a efetiva com 4 casas decimais.
 
 F: base-de-calculo
 A: base de cálculo, base da cbs, base do ibs, valor do item, base unificada

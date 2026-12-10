@@ -1,6 +1,6 @@
 {
   "formato": 2,
-  "gerado_em": "2026-12-10T16:36:33+00:00",
+  "gerado_em": "2026-12-10T16:44:48+00:00",
   "total": 42,
   "addons": [
     {
@@ -56,7 +56,7 @@
       "arquivo": "addons/aprendiz-preparar-ambiente.aprendiz",
       "tamanho": 10823,
       "sha256": "165de071a242384e2eab636df19a6eb35a7a8d4f16f1b504f9109eac19806252",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-12-10",
       "amostra": [
         {
           "pergunta": "como estudar o código do aprendiz",
@@ -136,7 +136,7 @@
       "arquivo": "addons/aprendiz-arquitetura.aprendiz",
       "tamanho": 17150,
       "sha256": "0c129cb9450351739223a39e194e5c0b1c91713daa9a01a9d9ddf0009999b704",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-12-10",
       "amostra": [
         {
           "pergunta": "como o aprendiz funciona por dentro",
@@ -217,7 +217,7 @@
       "arquivo": "addons/aprendiz-codigo.aprendiz",
       "tamanho": 19725,
       "sha256": "b9e8e64d54eb3f9b522657d40e5d8e425b8bba77bc409547debee2f04958c343",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-12-10",
       "amostra": [
         {
           "pergunta": "como o aprendiz descobre onde guardar os dados",
@@ -299,7 +299,7 @@
       "arquivo": "addons/aprendiz-algoritmos.aprendiz",
       "tamanho": 18971,
       "sha256": "fe128f82f4d7e3199d8960a554745ed0ba72a71a21211af03c1f4e755a21d0b6",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-12-10",
       "amostra": [
         {
           "pergunta": "como o aprendiz pensa",
@@ -1054,7 +1054,7 @@
     {
       "id": "aplicacao-calculadora-rtc",
       "nome": "Calculadora RTC Fácil · dúvidas e uso",
-      "versao": "1.1.0",
+      "versao": "1.2.0",
       "autor": "Jano Projects",
       "descricao": "Dúvidas de contadores, analistas fiscais e de ERP e desenvolvedores sobre a Calculadora RTC Fácil e a Reforma Tributária do Consumo: CBS, IBS, Imposto Seletivo, transição, Simples Nacional, classificação tributária, conferência de NF-e, centavos, erros, API e instalação. Tirado da documentação da Calculadora 1.9, com os comandos do Aprendiz até a 1.11; informações datadas de 4/12/2026.",
       "licenca": "CC-BY-4.0",
@@ -1080,7 +1080,7 @@
         "linguagem"
       ],
       "versao_minima_app": "2.0.0",
-      "criado_com": "2.12.0",
+      "criado_com": "2.21.0",
       "dependencias": [],
       "recomendado": {
         "busca": "fuzzy",
@@ -1098,8 +1098,8 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/aplicacao-calculadora-rtc.aprendiz",
-      "tamanho": 15391,
-      "sha256": "571bbd5f8010c135b82f6daeb035ca757005d884bde297c7b7fc3e2681e91035",
+      "tamanho": 15416,
+      "sha256": "8422f09f5a773120adac2198922f9fd9f321885f8389b61b3456db7102d22678",
       "atualizado_em": "2026-12-04",
       "amostra": [
         {
@@ -1112,7 +1112,7 @@
         },
         {
           "pergunta": "qual a alíquota da cbs em 2027",
-          "conteudo": "Situação em 3/12/2026, pela documentação da calculadora:\n- Em **28/10/2026**, o TCU calculou a alíquota de referência da CBS para 2027 em **11,3%** (11,3468%, arredondada a uma casa como manda a LC 214).\n- Em 2027 e 2…"
+          "conteudo": "Situação em 10/12/2026, pela documentação da calculadora (versão 1.14.0):\n- Em **09/12/2026**, o Senado fixou a alíquota de referência da CBS para 2027 em **10,5%** (Projeto de Resolução 76/2026). O TCU tinha calculad…"
         },
         {
           "pergunta": "por que o resultado de 2027 aparece como simulado",

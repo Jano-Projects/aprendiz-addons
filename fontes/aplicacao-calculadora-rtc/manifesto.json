@@ -1,7 +1,7 @@
 {
   "id": "aplicacao-calculadora-rtc",
   "nome": "Calculadora RTC Fácil · dúvidas e uso",
-  "versao": "1.1.0",
+  "versao": "1.2.0",
   "autor": "Jano Projects",
   "descricao": "Dúvidas de contadores, analistas fiscais e de ERP e desenvolvedores sobre a Calculadora RTC Fácil e a Reforma Tributária do Consumo: CBS, IBS, Imposto Seletivo, transição, Simples Nacional, classificação tributária, conferência de NF-e, centavos, erros, API e instalação. Tirado da documentação da Calculadora 1.9, com os comandos do Aprendiz até a 1.11; informações datadas de 4/12/2026.",
   "licenca": "CC-BY-4.0",
