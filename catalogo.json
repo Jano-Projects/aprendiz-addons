@@ -1,6 +1,6 @@
 {
   "formato": 2,
-  "gerado_em": "2026-12-10T16:44:48+00:00",
+  "gerado_em": "2026-12-10T17:33:04+00:00",
   "total": 42,
   "addons": [
     {
@@ -1054,7 +1054,7 @@
     {
       "id": "aplicacao-calculadora-rtc",
       "nome": "Calculadora RTC Fácil · dúvidas e uso",
-      "versao": "1.2.0",
+      "versao": "1.2.1",
       "autor": "Jano Projects",
       "descricao": "Dúvidas de contadores, analistas fiscais e de ERP e desenvolvedores sobre a Calculadora RTC Fácil e a Reforma Tributária do Consumo: CBS, IBS, Imposto Seletivo, transição, Simples Nacional, classificação tributária, conferência de NF-e, centavos, erros, API e instalação. Tirado da documentação da Calculadora 1.9, com os comandos do Aprendiz até a 1.11; informações datadas de 4/12/2026.",
       "licenca": "CC-BY-4.0",
@@ -1098,9 +1098,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/aplicacao-calculadora-rtc.aprendiz",
-      "tamanho": 15416,
-      "sha256": "8422f09f5a773120adac2198922f9fd9f321885f8389b61b3456db7102d22678",
-      "atualizado_em": "2026-12-04",
+      "tamanho": 15450,
+      "sha256": "4a112363dfba4a873b6c42e408c11d2d5a466fcd4dd2a9a0a990d3076a47cc53",
+      "atualizado_em": "2026-12-10",
       "amostra": [
         {
           "pergunta": "o que muda com a reforma tributária",
@@ -1112,7 +1112,7 @@
         },
         {
           "pergunta": "qual a alíquota da cbs em 2027",
-          "conteudo": "Situação em 10/12/2026, pela documentação da calculadora (versão 1.14.0):\n- Em **09/12/2026**, o Senado fixou a alíquota de referência da CBS para 2027 em **10,5%** (Projeto de Resolução 76/2026). O TCU tinha calculad…"
+          "conteudo": "Situação em 10/12/2026, pela documentação da calculadora (versão 1.14.0):\n- Em **28/10/2026**, o TCU calculou a referência da CBS para 2027 em 11,3%, mas quem fixa é o Senado: em **09/12/2026**, ele a fixou em **10,5%…"
         },
         {
           "pergunta": "por que o resultado de 2027 aparece como simulado",
