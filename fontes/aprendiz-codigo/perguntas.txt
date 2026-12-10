@@ -835,3 +835,66 @@ R: `aprendiz/core/teia.py` tem duas partes:
 - `Teia._atualizar()` monta um índice `(addon, ref) → conhecimento` com os conhecimentos ativos que têm teia, e só refaz quando `versao_conhecimento` muda;
 - `Teia.percorrer()` faz uma **busca em largura**: uma fila começa no fragmento achado; para cada porquê, resolve a ligação, marca como visto, aplica os freios (profundidade, raiz, assunto, causa x lado) e põe na fila o destino que pode descer.
 O resultado é um `Caminho` com uma lista de `Passo` (nível, relação, texto, destino e o motivo do corte, quando houver), que a resposta Trabalhada transforma em texto.
+
+F: codigo-cofre
+A: cifrar no cofre, aesgcm, scrypt em python, cryptography
+Q: porque | criptografia caseira costuma falhar em detalhes; a biblioteca cryptography é auditada, e o estudo fica em como usá-la
+P: explica o código do cofre
+P: como o cofre cifra em python
+R: Em `aprendiz/memoria/cofre.py`:
+```python
+def _derivar(senha: str, sal: bytes) -> bytes:
+    return Scrypt(salt=sal, length=32, n=SCRYPT_N, r=SCRYPT_R, p=SCRYPT_P).derive(senha.encode("utf-8"))
+
+@staticmethod
+def _cifrar_com(chave: bytes, dados: bytes) -> str:
+    nonce = os.urandom(12)
+    cifrado = AESGCM(chave).encrypt(nonce, dados, _DADOS_ASSOCIADOS)
+    return PREFIXO + base64.urlsafe_b64encode(nonce + cifrado).decode()
+```
+- `Scrypt(...).derive(...)`: transforma a senha em 32 bytes de chave; `n=2**14` controla o custo (memória e tempo) de cada tentativa;
+- `os.urandom(12)`: 12 bytes aleatórios do sistema, o *nonce*; nunca pode se repetir com a mesma chave, por isso é novo a cada item;
+- `AESGCM(chave).encrypt(nonce, dados, aad)`: cifra e acrescenta uma etiqueta de autenticação; os *dados associados* (`aad`) amarram a cifra a este uso;
+- `base64.urlsafe_b64encode`: transforma bytes em texto, para caber na coluna `conteudo`;
+- na volta, `decrypt` lança `InvalidTag` se a senha estiver errada **ou** se o conteúdo foi mexido, e o cofre traduz isso em `ErroCofre`.
+
+F: codigo-copia
+A: backup do sqlite ao contrário, restaurar com connection.backup
+Q: porque | copiar o arquivo .db na mão com o app aberto pode pegar o banco no meio de uma escrita
+P: explica o código que restaura a cópia completa
+P: como restaurar um banco sqlite sem reiniciar o servidor
+R: Em `aprendiz/memoria/copia_completa.py`:
+```python
+origem = sqlite3.connect(caminho_copia)
+try:
+    with banco._trava:
+        origem.backup(banco._con)
+        banco._con.executescript(ESQUEMA)
+        banco._con.commit()
+        banco._migrar()
+finally:
+    origem.close()
+```
+- `Connection.backup(destino)`: copia o banco **página por página** de forma consistente; aqui roda ao contrário do backup comum, da cópia **para** a conexão que o servidor já tem aberta;
+- `with banco._trava`: a mesma trava (`RLock`) que o `Banco` usa em toda escrita, para nenhuma thread do servidor escrever no meio da troca;
+- `executescript(ESQUEMA)` + `_migrar()`: uma cópia de versão antiga ganha as tabelas e colunas que não tinha;
+- antes de tudo isso, `banco.fazer_backup(...)` guarda o banco atual em `backups/`, e depois `Assistente.recarregar()` relê tudo.
+
+F: codigo-ctypes
+A: ctypes, chamar o windows pelo python, argtypes, restype
+Q: porque | sem os tipos declarados, o ctypes passa números como int de 32 bits, e o Windows 64 bits recebe um identificador cortado
+P: como o medir.py lê a memória no windows
+P: por que declarar argtypes no ctypes
+R: Em `ferramentas/medir.py`, o pico de memória no Windows vem da API do sistema, chamada direto pelo `ctypes`:
+```python
+kernel32, psapi = ctypes.WinDLL("kernel32"), ctypes.WinDLL("psapi")
+kernel32.GetCurrentProcess.restype = wintypes.HANDLE
+psapi.GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.POINTER(Contadores), wintypes.DWORD]
+c = Contadores()
+c.cb = ctypes.sizeof(c)
+if not psapi.GetProcessMemoryInfo(kernel32.GetCurrentProcess(), ctypes.byref(c), c.cb):
+    raise OSError("GetProcessMemoryInfo falhou")
+```
+- `Contadores` é uma `ctypes.Structure` com os mesmos campos, na mesma ordem, da struct C do Windows;
+- `restype` e `argtypes` dizem ao `ctypes` os tipos de verdade. Sem eles, a versão 2.21.0 passava o HANDLE como `int` de 32 bits: a chamada falhava em silêncio e a memória saía 0 MB, o que o teste pegou no CI do Windows;
+- conferir o retorno (`if not ...`) transforma uma falha silenciosa num erro visível.

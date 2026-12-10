@@ -1,12 +1,12 @@
 {
   "formato": 2,
-  "gerado_em": "2026-12-04T14:34:36+00:00",
+  "gerado_em": "2026-12-10T16:36:33+00:00",
   "total": 42,
   "addons": [
     {
       "id": "aprendiz-preparar-ambiente",
       "nome": "Aprendiz por dentro 1 · Preparar o ambiente",
-      "versao": "2.0.2",
+      "versao": "2.1.0",
       "autor": "Jano Projects",
       "descricao": "Passo a passo manual, do zero, no Ubuntu, no Fedora e no Windows: terminal, Python, pip, Git, VS Code, baixar o código do Aprendiz, criar o ambiente virtual, instalar as dependências, rodar o app e os testes.",
       "licenca": "CC-BY-4.0",
@@ -30,7 +30,7 @@
         "linguagem"
       ],
       "versao_minima_app": "2.0.0",
-      "criado_com": "2.5.0",
+      "criado_com": "2.21.0",
       "dependencias": [
         {
           "id": "python-basico",
@@ -43,7 +43,7 @@
         "resposta": "trabalhada",
         "acerto": 1.0
       },
-      "conhecimentos": 22,
+      "conhecimentos": 23,
       "verbetes": 0,
       "palavras": [],
       "traducoes": [],
@@ -54,9 +54,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/aprendiz-preparar-ambiente.aprendiz",
-      "tamanho": 10480,
-      "sha256": "8e7389f8028dc711d0ecdd4771be5d44404f82b60d567d627ed10ee553b04392",
-      "atualizado_em": "2026-12-01",
+      "tamanho": 10823,
+      "sha256": "165de071a242384e2eab636df19a6eb35a7a8d4f16f1b504f9109eac19806252",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "como estudar o código do aprendiz",
@@ -87,7 +87,7 @@
     {
       "id": "aprendiz-arquitetura",
       "nome": "Aprendiz por dentro 2 · Arquitetura e arquivos",
-      "versao": "2.2.0",
+      "versao": "2.3.0",
       "autor": "Jano Projects",
       "descricao": "O mapa do projeto: o caminho de uma pergunta até a resposta, as camadas e o que faz cada pasta e cada arquivo do Aprendiz, dos instaladores aos testes.",
       "licenca": "CC-BY-4.0",
@@ -110,7 +110,7 @@
         "linguagem"
       ],
       "versao_minima_app": "2.0.0",
-      "criado_com": "2.5.0",
+      "criado_com": "2.21.0",
       "dependencias": [
         {
           "id": "aprendiz-preparar-ambiente",
@@ -123,7 +123,7 @@
         "resposta": "trabalhada",
         "acerto": 0.992
       },
-      "conhecimentos": 31,
+      "conhecimentos": 32,
       "verbetes": 0,
       "palavras": [],
       "traducoes": [],
@@ -134,9 +134,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/aprendiz-arquitetura.aprendiz",
-      "tamanho": 16528,
-      "sha256": "81e0cc8a2e8a1477a1f8a6df0e99d62593dbd8d45e7cad20f92de15fc83fdd16",
-      "atualizado_em": "2026-12-01",
+      "tamanho": 17150,
+      "sha256": "0c129cb9450351739223a39e194e5c0b1c91713daa9a01a9d9ddf0009999b704",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "como o aprendiz funciona por dentro",
@@ -167,7 +167,7 @@
     {
       "id": "aprendiz-codigo",
       "nome": "Aprendiz por dentro 3 · O código explicado",
-      "versao": "2.0.2",
+      "versao": "2.1.0",
       "autor": "Jano Projects",
       "descricao": "Módulo por módulo: as classes, funções e comandos de Python que o Aprendiz usa (dataclasses, sqlite3, FastAPI, rapidfuzz, zipfile, re…), com trechos do código real e o porquê de cada escolha.",
       "licenca": "CC-BY-4.0",
@@ -191,7 +191,7 @@
         "linguagem"
       ],
       "versao_minima_app": "2.0.0",
-      "criado_com": "2.5.0",
+      "criado_com": "2.21.0",
       "dependencias": [
         {
           "id": "aprendiz-arquitetura",
@@ -204,7 +204,7 @@
         "resposta": "trabalhada",
         "acerto": 1.0
       },
-      "conhecimentos": 31,
+      "conhecimentos": 34,
       "verbetes": 0,
       "palavras": [],
       "traducoes": [],
@@ -215,9 +215,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/aprendiz-codigo.aprendiz",
-      "tamanho": 18143,
-      "sha256": "c8d6501bf062f5874962482ade93236461cf1b116bc1f7b7a5fa0d38043a3277",
-      "atualizado_em": "2026-12-01",
+      "tamanho": 19725,
+      "sha256": "b9e8e64d54eb3f9b522657d40e5d8e425b8bba77bc409547debee2f04958c343",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "como o aprendiz descobre onde guardar os dados",
@@ -248,7 +248,7 @@
     {
       "id": "aprendiz-algoritmos",
       "nome": "Aprendiz por dentro 4 · Como os algoritmos pensam",
-      "versao": "2.2.1",
+      "versao": "2.3.0",
       "autor": "Jano Projects",
       "descricao": "Como o Aprendiz entende e responde: normalização, radicais, intenções com Naive Bayes, BM25, TF-IDF, Fuzzy, Híbrido, Calibrado (pesos aprendidos), resposta Direta e Extrativa, prioridade do dono, dicionários, compreensão, vetores, revisão de texto e recomendação.",
       "licenca": "CC-BY-4.0",
@@ -273,7 +273,7 @@
         "linguagem"
       ],
       "versao_minima_app": "2.1.0",
-      "criado_com": "2.5.0",
+      "criado_com": "2.21.0",
       "dependencias": [
         {
           "id": "aprendiz-codigo",
@@ -286,7 +286,7 @@
         "resposta": "trabalhada",
         "acerto": 1.0
       },
-      "conhecimentos": 31,
+      "conhecimentos": 35,
       "verbetes": 0,
       "palavras": [],
       "traducoes": [],
@@ -297,9 +297,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/aprendiz-algoritmos.aprendiz",
-      "tamanho": 16337,
-      "sha256": "1736b2066acedc47f4582777e4a59e475d17b05d6ef813a16c08b62a4bb96fa6",
-      "atualizado_em": "2026-12-01",
+      "tamanho": 18971,
+      "sha256": "fe128f82f4d7e3199d8960a554745ed0ba72a71a21211af03c1f4e755a21d0b6",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "como o aprendiz pensa",
@@ -379,7 +379,7 @@
       "arquivo": "addons/aprendiz-do-zero.aprendiz",
       "tamanho": 14371,
       "sha256": "71c4210b53b54947603fca4406bfae292e4db64148b43a3e76b3423f8e371c96",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "como criar um assistente como o aprendiz do zero",
@@ -452,7 +452,7 @@
       "arquivo": "addons/atalhos-windows.aprendiz",
       "tamanho": 4607,
       "sha256": "c7c55c39be5ee5e06ed6796d2aa89a8a134244a8afd0d297724c304b40860018",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "como abrir o explorador de arquivos no windows",
@@ -565,7 +565,7 @@
       "arquivo": "addons/boas-vindas-lusofonia.aprendiz",
       "tamanho": 886,
       "sha256": "503b6e866fbdf013a0942a323ebf725c94fc4b3bf10fb9ba517f8d94dac5023e",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": []
     },
     {
@@ -620,7 +620,7 @@
       "arquivo": "addons/c-basico.aprendiz",
       "tamanho": 10978,
       "sha256": "46b14fa6e77fb9e22b3d2f68921c354b736578066f935072cdb8cec412975471",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "o que é a linguagem c",
@@ -700,7 +700,7 @@
       "arquivo": "addons/c-intermediario.aprendiz",
       "tamanho": 10353,
       "sha256": "399836f94c0c7bfb6c47b1c22541dfd026009aeb39d39f873305ffabc107f011",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "o que é ponteiro em c",
@@ -781,7 +781,7 @@
       "arquivo": "addons/c-avancado.aprendiz",
       "tamanho": 10819,
       "sha256": "127beec8a7b48733ff3995831dc9402d7447c35e022df51b60f6a64a4362d061",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "o que é ponteiro de função em c",
@@ -861,7 +861,7 @@
       "arquivo": "addons/cpp-basico.aprendiz",
       "tamanho": 9897,
       "sha256": "87c925085a385b6fbba7e6923f53d7b4450eedd4daf7b01b7b1d1d55fadc8583",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "o que é c++",
@@ -942,7 +942,7 @@
       "arquivo": "addons/cpp-intermediario.aprendiz",
       "tamanho": 9779,
       "sha256": "a05ce906eb3beabb38bb038b50b305c46c7df2ca8a774a98dc2c6c7fb3890052",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "como fazer herança em c++",
@@ -1023,7 +1023,7 @@
       "arquivo": "addons/cpp-avancado.aprendiz",
       "tamanho": 10995,
       "sha256": "ea1fa096056e0f512a465bf999f613f614238368cf846473e6c82bc23cda8c6e",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "o que é semântica de movimento em c++",
@@ -1173,7 +1173,7 @@
       "arquivo": "addons/atalhos-terminal-linux.aprendiz",
       "tamanho": 5140,
       "sha256": "04f591d998aadf53338eddf6005106eae56165e6c59dd51916544beadbccf64d",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "como listar os arquivos de uma pasta no terminal linux",
@@ -1249,7 +1249,7 @@
       "arquivo": "addons/compreensao-portugues.aprendiz",
       "tamanho": 861872,
       "sha256": "098eac5596d303a9f7249585c55660bcbedf4067214e17d108e05a3be1637c70",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": []
     },
     {
@@ -1297,7 +1297,7 @@
       "arquivo": "addons/conversoes-medidas.aprendiz",
       "tamanho": 4415,
       "sha256": "c495bebe59282212de01e1194e3d7cceb0c31e700a13fefb8e62ba0bea8d432a",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "quantos ml tem uma xícara de chá",
@@ -1378,7 +1378,7 @@
       "arquivo": "addons/dialogo-portugues.aprendiz",
       "tamanho": 5448,
       "sha256": "994e48d97633ee2eb1b48eb95a139d3011a2e9f6fd1316072b4638d314239d1e",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": []
     },
     {
@@ -1617,7 +1617,7 @@
       "arquivo": "addons/expressoes-guine-bissau.aprendiz",
       "tamanho": 1079099,
       "sha256": "3a282e0f11ee9fb9e1686f398b8bec13fba9b81fc31f0ac0ae96cbacb4019cec",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "qual a ortografia da guine bissau",
@@ -1829,7 +1829,7 @@
       "arquivo": "addons/girias-angola.aprendiz",
       "tamanho": 1119859,
       "sha256": "9beffb6805f036a5c21656c5c688f29e54257488d37f2e89044c1cf0a817d709",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "qual a ortografia de angola",
@@ -2014,7 +2014,7 @@
       "arquivo": "addons/expressoes-cabo-verde.aprendiz",
       "tamanho": 1113981,
       "sha256": "ea8408b069bb1b9efd025ff0ea7c46eebefbad1687e6393883d4674df8fe7ef8",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "qual a ortografia de cabo verde",
@@ -2195,7 +2195,7 @@
       "arquivo": "addons/girias-mocambique.aprendiz",
       "tamanho": 1118863,
       "sha256": "99232effee00d420cc40574f0858be8a7245970ba3b684e45dcede32d21536fb",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "qual a ortografia de mocambique",
@@ -2423,7 +2423,7 @@
       "arquivo": "addons/girias-portugal.aprendiz",
       "tamanho": 1116902,
       "sha256": "db8aa00849a3a4ab79344d95248210c1e7c71ddccab7af8d79b5a35c78336ec6",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "qual a ortografia oficial de portugal",
@@ -2559,7 +2559,7 @@
       "arquivo": "addons/expressoes-sao-tome-e-principe.aprendiz",
       "tamanho": 1112390,
       "sha256": "1bea7c5ce5526f052c6ab47f51539372f5874c02239b1d259b2c532f04aee66f",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "qual a ortografia de sao tome e principe",
@@ -2782,7 +2782,7 @@
       "arquivo": "addons/expressoes-timor-leste.aprendiz",
       "tamanho": 1113811,
       "sha256": "a58f2529d090391b0c22db99a62d25190e3f0b45e146e235a6729fdf85e9a52a",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "quais as linguas oficiais de timor leste",
@@ -3078,7 +3078,7 @@
       "arquivo": "addons/girias-brasil.aprendiz",
       "tamanho": 8105498,
       "sha256": "d2510304d04816aa510c07f9e03a1b3a7c58aac08946e45b050a04ef4d5233cc",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "qual a ortografia oficial do brasil",
@@ -3152,7 +3152,7 @@
       "arquivo": "addons/prog-logica.aprendiz",
       "tamanho": 15472,
       "sha256": "38471868421da2e521df02bdd098fb5de67e70cfc9371a0c6edec7c4283b8245",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "o que é programação",
@@ -3233,7 +3233,7 @@
       "arquivo": "addons/prog-vocabulario.aprendiz",
       "tamanho": 15451,
       "sha256": "3deff40f2e918f63ee195b64961e750ecb60ef5f26222fdc743082578bfd5ad8",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "o que é camelcase",
@@ -3313,7 +3313,7 @@
       "arquivo": "addons/prog-estruturas-dados.aprendiz",
       "tamanho": 13508,
       "sha256": "f59b0f824efcfdc900721fc3a0772869f2b53213ee62e1838021cb1a843eb2db",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "o que é estrutura de dados",
@@ -3394,7 +3394,7 @@
       "arquivo": "addons/prog-banco-dados.aprendiz",
       "tamanho": 10725,
       "sha256": "c87d332c212ceef81af2a0048ab2ca8c2b75fd2a2a2c5237975904508ac4bb39",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "o que é banco de dados",
@@ -3472,7 +3472,7 @@
       "arquivo": "addons/python-basico.aprendiz",
       "tamanho": 13618,
       "sha256": "95e85eb86285057f66b297d5061938891283acb1940408ec2fd6d07be6af7834",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "o que é python",
@@ -3553,7 +3553,7 @@
       "arquivo": "addons/python-avancado.aprendiz",
       "tamanho": 17137,
       "sha256": "2c451bab1f1f471239c85df242a466f97539526fba9e4dd16c239f7f575119a1",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "o que é ambiente virtual em python",
@@ -3633,7 +3633,7 @@
       "arquivo": "addons/sql-basico.aprendiz",
       "tamanho": 12475,
       "sha256": "ebd5a70b025401e7c87a3e0925b20fefeeb071df1b7b609d940a1f4f7eda9573",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "como começar a aprender sql",
@@ -3714,7 +3714,7 @@
       "arquivo": "addons/sql-avancado.aprendiz",
       "tamanho": 10348,
       "sha256": "36e383fbf047191e6e50edf906f5491352f2ad96595e0cff6dfc15a6e42e22eb",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "o que é subconsulta em sql",
@@ -3795,7 +3795,7 @@
       "arquivo": "addons/sql-teoria-pratica.aprendiz",
       "tamanho": 11952,
       "sha256": "1722202cb4de757141a4cb0ca7b379281d7734e0aa836abe56e052d3acecfbee",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": [
         {
           "pergunta": "o que é o modelo relacional de codd",
@@ -3867,7 +3867,7 @@
       "arquivo": "addons/tema-floresta.aprendiz",
       "tamanho": 588,
       "sha256": "019c01889193afc7f505c97d94aa5ae1997613a91b2636de98944ba72b47fd24",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": []
     },
     {
@@ -3914,7 +3914,7 @@
       "arquivo": "addons/tema-grafite.aprendiz",
       "tamanho": 604,
       "sha256": "2eda6b70602b39bd856793f1a18035bfcc22d3f8cc2b3cd610f8889a0dcbaf61",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": []
     },
     {
@@ -3961,7 +3961,7 @@
       "arquivo": "addons/tema-ipe.aprendiz",
       "tamanho": 590,
       "sha256": "1154c252d57b4fa1cd3c02b8f4a941bf85084d6cf5200231c20164a1191a44d4",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": []
     },
     {
@@ -4008,7 +4008,7 @@
       "arquivo": "addons/tema-oceano.aprendiz",
       "tamanho": 599,
       "sha256": "64b0fc02d0ed79f7f2b3c01154ed5b72db068081a0fafa1c801f098c77dcca89",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": []
     },
     {
@@ -4055,7 +4055,7 @@
       "arquivo": "addons/tema-por-do-sol.aprendiz",
       "tamanho": 601,
       "sha256": "86154fc5fca5d8302348294373de2dca0cd709d68fd061b53c8b872d5aabcb65",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": []
     },
     {
@@ -4110,7 +4110,7 @@
       "arquivo": "addons/vetores-portugues.aprendiz",
       "tamanho": 1711006,
       "sha256": "ad2e62bb8e5876d9feab5a0e6311f2f5c09b64c54636445d43b3d7cf36f3aa12",
-      "atualizado_em": "2026-12-01",
+      "atualizado_em": "2026-12-04",
       "amostra": []
     }
   ]

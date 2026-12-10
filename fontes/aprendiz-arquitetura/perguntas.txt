@@ -246,6 +246,7 @@ P: o que faz o banco.py
 P: o que faz o sementes.py
 R: A pasta `aprendiz/memoria/` cuida da persistência:
 - `banco.py`: a classe `Banco`, a **única** que fala SQL. Cria o esquema, faz as **migrações** de bancos antigos, mantém o índice FTS5, guarda conhecimentos, linguagem, addons, configurações e conversas, faz backup (`Connection.backup`) e o reset. Usa uma trava (`RLock`) para as várias threads do servidor não escreverem ao mesmo tempo, e dois contadores (`versao_conhecimento`, `versao_linguagem`) que avisam os caches quando algo mudou;
+- `cofre.py` (2.20) e `copia_completa.py` (2.21): o cofre dos itens sensíveis e a cópia completa para outro aparelho (veja *arquivos novos da 2.20 e 2.21*);
 - `sementes.py`: os dados iniciais do banco de linguagem, gravados na primeira execução: abreviações (`vc → voce`), sinônimos (`automovel → carro`), stopwords, frases de exemplo de cada intenção e as respostas sociais prontas. Tudo sem acento e em minúsculas, como o normalizador deixa o texto.
 
 F: tabelas
@@ -507,3 +508,18 @@ R: A ordem sugerida pelo README, do geral para o específico:
 10. `addons/recomendacao.py`: escolher um algoritmo medindo;
 11. `api/servidor.py`, `web/app.js` e `web/monitor.js`: como a interface conversa com o núcleo.
 Dica: leia com o app rodando em `--modo servidor` e um breakpoint no `_pipeline`; mande mensagens e acompanhe as variáveis. O próximo addon da trilha, **O código explicado**, comenta cada um desses arquivos.
+
+F: arquivos-220-221
+A: memoria_chat.py, cofre.py, copia_completa.py, medir.py, arquivos novos
+Q: porque | cada recurso novo ganhou seu próprio arquivo, para o assistente.py só costurar as peças
+P: o que faz o arquivo cofre.py
+P: o que faz o arquivo copia_completa.py
+P: o que faz o arquivo memoria_chat.py
+P: o que faz o arquivo medir.py
+P: onde fica o código do cofre e da cópia completa
+R: Arquivos que chegaram na 2.20 e na 2.21:
+- `aprendiz/capacidades/memoria_chat.py`: **só lê frases**, sem tocar no banco: comandos de esquecer (verbos fortes e fracos), a resposta a *Confirma?*, correções ("na verdade…", "X mudou, agora é Y"), a marca de segredo e os comandos do cofre ("proteja isso", "fecha o cofre");
+- `aprendiz/memoria/cofre.py`: a classe `Cofre` (criar, abrir, fechar, cifrar, decifrar, redefinir) e a função `protegido()`, que reconhece um conteúdo cifrado pelo prefixo `cofre:v1:`;
+- `aprendiz/memoria/copia_completa.py`: exportar, ler (conferir sem aplicar) e restaurar a cópia completa `.aprendiz-backup`;
+- `ferramentas/medir.py`: a medição de desempenho em máquina fraca, com as metas e a linha de registro.
+No `assistente.py`, o pipeline ganhou dois passos depois da Ponte: comandos do cofre e comandos de esquecer; a confirmação pendente é conferida antes do ensino. O `servidor.py` ganhou as rotas `/api/cofre/*`, `/api/conhecimentos/{id}/proteger` e `/api/copia/*`. A dependência nova é a biblioteca `cryptography`.
