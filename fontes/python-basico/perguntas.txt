@@ -49,11 +49,13 @@ R: Duas formas:
 No VS Code, instale a extensão "Python" e use o botão ▶ no canto superior direito.
 
 F: hello-world
-A: hello world, primeiro programa, print
+A: hello world, primeiro programa, print, mostrar na tela, imprimir
 Q: porque | o menor programa possível testa se a instalação e o editor estão funcionando | -> rodar
 P: hello world em python
 P: primeiro programa em python
 P: como usar print em python
+P: como imprimir na tela em python
+P: como mostrar uma mensagem na tela em python
 R: ```python
 print("Olá, mundo!")
 ```

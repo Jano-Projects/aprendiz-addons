@@ -1,6 +1,6 @@
 {
   "formato": 2,
-  "gerado_em": "2026-12-10T17:33:04+00:00",
+  "gerado_em": "2026-12-14T13:41:33+00:00",
   "total": 42,
   "addons": [
     {
@@ -3425,7 +3425,7 @@
     {
       "id": "python-basico",
       "nome": "Python 1 · Básico",
-      "versao": "2.0.1",
+      "versao": "2.0.2",
       "autor": "Jano Projects",
       "descricao": "Python do zero: instalar, rodar, print e input, variáveis, tipos, strings, f-strings, listas, tuplas, dicionários, conjuntos, if, for, while, funções, módulos, erros e arquivos.",
       "licenca": "CC-BY-4.0",
@@ -3446,7 +3446,7 @@
         "linguagem"
       ],
       "versao_minima_app": "2.0.0",
-      "criado_com": "2.5.0",
+      "criado_com": "2.21.1",
       "dependencias": [
         {
           "id": "prog-logica",
@@ -3470,9 +3470,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/python-basico.aprendiz",
-      "tamanho": 13618,
-      "sha256": "95e85eb86285057f66b297d5061938891283acb1940408ec2fd6d07be6af7834",
-      "atualizado_em": "2026-12-04",
+      "tamanho": 13643,
+      "sha256": "4b9f74aa8aa6b6939d7bafbe9dc58ec2980718af26b95d4d56b4c194d70f92a2",
+      "atualizado_em": "2026-12-14",
       "amostra": [
         {
           "pergunta": "o que é python",
