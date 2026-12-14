@@ -1,6 +1,6 @@
 {
   "formato": 2,
-  "gerado_em": "2026-12-14T13:41:33+00:00",
+  "gerado_em": "2026-12-14T13:51:37+00:00",
   "total": 42,
   "addons": [
     {
@@ -87,7 +87,7 @@
     {
       "id": "aprendiz-arquitetura",
       "nome": "Aprendiz por dentro 2 · Arquitetura e arquivos",
-      "versao": "2.3.0",
+      "versao": "2.4.0",
       "autor": "Jano Projects",
       "descricao": "O mapa do projeto: o caminho de uma pergunta até a resposta, as camadas e o que faz cada pasta e cada arquivo do Aprendiz, dos instaladores aos testes.",
       "licenca": "CC-BY-4.0",
@@ -110,7 +110,7 @@
         "linguagem"
       ],
       "versao_minima_app": "2.0.0",
-      "criado_com": "2.21.0",
+      "criado_com": "2.22.0",
       "dependencias": [
         {
           "id": "aprendiz-preparar-ambiente",
@@ -134,9 +134,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/aprendiz-arquitetura.aprendiz",
-      "tamanho": 17150,
-      "sha256": "0c129cb9450351739223a39e194e5c0b1c91713daa9a01a9d9ddf0009999b704",
-      "atualizado_em": "2026-12-10",
+      "tamanho": 17341,
+      "sha256": "0df886286e10060fa28dda71c6e0c976041b0d7b68bd33cf37ad44df36d2d959",
+      "atualizado_em": "2026-12-14",
       "amostra": [
         {
           "pergunta": "como o aprendiz funciona por dentro",
@@ -167,7 +167,7 @@
     {
       "id": "aprendiz-codigo",
       "nome": "Aprendiz por dentro 3 · O código explicado",
-      "versao": "2.1.0",
+      "versao": "2.1.1",
       "autor": "Jano Projects",
       "descricao": "Módulo por módulo: as classes, funções e comandos de Python que o Aprendiz usa (dataclasses, sqlite3, FastAPI, rapidfuzz, zipfile, re…), com trechos do código real e o porquê de cada escolha.",
       "licenca": "CC-BY-4.0",
@@ -191,7 +191,7 @@
         "linguagem"
       ],
       "versao_minima_app": "2.0.0",
-      "criado_com": "2.21.0",
+      "criado_com": "2.22.0",
       "dependencias": [
         {
           "id": "aprendiz-arquitetura",
@@ -215,9 +215,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/aprendiz-codigo.aprendiz",
-      "tamanho": 19725,
-      "sha256": "b9e8e64d54eb3f9b522657d40e5d8e425b8bba77bc409547debee2f04958c343",
-      "atualizado_em": "2026-12-10",
+      "tamanho": 19762,
+      "sha256": "b16b2d2a4374aa93ad97f8aeb8428ab4196ce1c679ac21442ab67e1748b29b5b",
+      "atualizado_em": "2026-12-14",
       "amostra": [
         {
           "pergunta": "como o aprendiz descobre onde guardar os dados",

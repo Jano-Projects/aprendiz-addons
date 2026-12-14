@@ -172,15 +172,16 @@ P: o que faz o arquivo assistente.py do aprendiz
 P: o que é a classe assistente
 P: o que faz o assistente.py
 R: `aprendiz/core/assistente.py` é o **coração**: a classe `Assistente` junta linguagem, memória e algoritmos. É o primeiro arquivo da trilha de estudo do README.
-O que ela faz:
-- `ensinar()` / `importar_texto()`: grava conhecimentos já com o texto de busca (radicais);
-- `reindexar()`: recalcula os radicais de toda a base (quando sinônimos, abreviações ou addons de compreensão mudam);
-- `responder()` e `_pipeline()`: o caminho de uma mensagem, etapa por etapa;
-- `buscar()`: roda o algoritmo de busca, aplica o limiar e a **prioridade do dono** sobre os addons;
-- `inspecionar_addon()`, `instalar_addon()`, ativar, remover, grupos e padrão de addons;
-- `corrigir()`: transforma uma correção do dono num ensinamento;
-- `revisar_texto()`: a revisão pela norma de um país.
-No começo do arquivo ficam as constantes do pipeline: as expressões regulares do ensino pelo chat (`PADRAO_PAR`, `PADRAO_FATO`, `PADRAO_NOTA`) e os critérios da resposta social (probabilidade mínima 0,45, margem de 2× sobre a segunda intenção, até 6 palavras).
+Nele ficam a criação do assistente, `responder()` e `_pipeline()`: o caminho de uma mensagem, etapa por etapa. Desde a 2.22 o resto da classe está em partes (*mixins*), um arquivo por assunto, todos em `core/`:
+- `assistente_ensino.py`: `ensinar()`, `importar_texto()`, `reindexar()` e o ensino pelo chat;
+- `assistente_addons.py`: `inspecionar_addon()`, `instalar_addon()`, ativar, remover, grupos e padrão de addons;
+- `assistente_cofre.py`: o cofre e o "esquece X" pelo chat;
+- `assistente_busca.py`: `buscar()`, que roda o algoritmo, aplica o limiar, a **prioridade do dono** e o desempate pelo **assunto da conversa**;
+- `assistente_dialogo.py`: juntar respostas e o diálogo ("não entendi", "e em...?");
+- `assistente_ponte.py`: `revisar_texto()` e os pedidos às ferramentas pela Ponte Jano;
+- `assistente_ajuste.py`: `corrigir()` e o ajuste pessoal da busca Calibrada.
+A classe declara as partes assim: `class Assistente(EnsinoMixin, AddonsMixin, ...)`. Cada parte usa `self` como se estivesse no mesmo arquivo.
+As constantes do pipeline ficam em `core/comum.py`: as expressões regulares do ensino pelo chat (`PADRAO_PAR`, `PADRAO_FATO`, `PADRAO_NOTA`) e os critérios da resposta social (probabilidade mínima 0,45, margem de 2× sobre a segunda intenção, até 6 palavras).
 
 F: pasta-core
 A: pasta core, núcleo do assistente
@@ -189,7 +190,7 @@ P: o que tem na pasta core do aprendiz
 P: o que fazem dicionario.py compreensao.py revisao.py
 P: o que tem na pasta capacidades do aprendiz
 R: A pasta `aprendiz/core/` é o núcleo do raciocínio (2.5):
-- `assistente.py`: o pipeline (veja "o que faz o arquivo assistente.py");
+- `assistente.py`: o pipeline (veja "o que faz o arquivo assistente.py"), com as partes `assistente_*.py` e as constantes em `comum.py`;
 - `teia.py`: o caminho de porquês a partir do conhecimento achado;
 - `padroes.py`: o sentido pela estrutura da frase ("quantos * cada *");
 - `expressao.py`: o jeito humano de dizer cada parte da resposta;

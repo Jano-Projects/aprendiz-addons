@@ -562,7 +562,7 @@ return nota_sentido + gerada.texto, "conhecimento", fontes
 - cada etapa chama `etapas.marcar(nome, dados)`, que mede o tempo desde a etapa anterior com `time.perf_counter()` e guarda os dados;
 - o `tipo` devolvido (`ensino`, `social`, `conhecimento`, `desconhecido`, `limite`…) diz à interface como mostrar a resposta;
 - `responder()` empacota tudo: grava a mensagem, monta o `meta` com a explicação e devolve o dicionário para a API.
-**Na 2.0:** procure no `_pipeline` as etapas "Padrão de frase" (antes da busca) e "Teia de porquês" (antes da resposta), e no `buscar` as regras do assunto declarado.
+**Na 2.0:** procure no `_pipeline` as etapas "Padrão de frase" (antes da busca) e "Teia de porquês" (antes da resposta), e no `buscar` (em `core/assistente_busca.py` desde a 2.22) as regras do assunto declarado.
 
 F: etapas
 A: classe etapas, explicação, tempos
@@ -597,7 +597,7 @@ A: expressões regulares de ensino, aprenda que
 Q: porque | cada jeito de ensinar tem um padrão de texto | -> python-avancado:regex
 P: explica as expressões regulares de ensino do aprendiz
 P: como o aprendiz entende aprenda que
-R: No topo de `core/assistente.py`:
+R: Em `core/comum.py` (até a 2.21, no topo de `core/assistente.py`):
 ```python
 _VERBOS_ENSINO = r"(?:aprenda|aprende|memorize|memoriza|lembre(?:-se)?|anote|guarde|grave|registre)"
 
