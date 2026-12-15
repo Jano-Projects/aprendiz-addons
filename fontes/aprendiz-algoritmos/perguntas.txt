@@ -518,3 +518,25 @@ R: `ferramentas/medir.py` (2.21) mede sempre o mesmo cenário (os addons da homo
 | Resposta: mediana / p95 nas 249 | ≤ 150 ms / ≤ 600 ms |
 | Memória no uso (pico) | ≤ 300 MB |
 Instalar os addons e o tamanho do banco aparecem só como informação. Cada medida que depende de abrir o app roda num **processo novo**, como na vida real. Uma lição da própria ferramenta: no Linux, o pico de memória vem do `VmHWM` de `/proc/self/status`, porque o `ru_maxrss` do `getrusage` atravessa o `exec` e o filho herdaria o pico do pai. O registro por versão fica em `docs/referencia/desempenho.md`.
+
+F: assunto-da-conversa
+A: assunto da conversa, contexto da conversa, seguir o assunto
+Q: porque | a pergunta seguinte costuma continuar o assunto da resposta anterior, mesmo sem repetir o nome dele
+Q: regra | só desempata: quem nomeia outro assunto muda de assunto | -> prioridade-dono
+P: como o aprendiz usa o assunto da conversa
+P: por que o aprendiz segue o assunto da pergunta anterior
+R: Desde a 2.22, a resposta anterior diz de que se está falando. Depois de "como criar uma lista em python", a pergunta "como declarar uma variável?" vai para **Python**, e não para C, que também tem essa pergunta.
+É só um desempate: se o primeiro lugar da busca não segue o assunto da resposta anterior e outro aceito segue (o mesmo addon, ou um da mesma família, como C 1 e C 2), este passa à frente.
+Para saber se a pessoa **mudou** de assunto, cada addon tem uma **marca**: as palavras que estão em pelo menos metade das perguntas dele e em menos de um quarto das da base toda ("c", "python", "sql"). Quem escreve "... em c" mudou de assunto, e a busca não segura o anterior.
+O código está em `core/assistente_busca.py` (`_seguir_a_conversa` e `_marcas_dos_addons`).
+
+F: assunto-exato
+A: assunto exato, assunto declarado, linha A:
+Q: porque | as linhas A: dizem como as pessoas chamam um assunto; quando a pergunta traz uma delas inteira, ela fala daquele assunto
+Q: parte-de | só age na busca Calibrada, que dá uma confiança de verdade | -> calibrado
+P: o que é o assunto exato do aprendiz
+P: como o aprendiz usa as linhas A dos addons
+R: Desde a 2.23, a busca Calibrada olha também os **assuntos declarados** dos addons (as linhas `A:`, como "python lento" ou "salvar versão"). Quando as palavras de um desses assuntos estão na pergunta, na mesma ordem, ela fala dele, mesmo que a busca, palavra por palavra, prefira outro: em "meu python está lento", a palavra "python" puxaria "o que é python", mas a pessoa quer deixar o Python mais rápido.
+A troca só acontece quando o primeiro lugar não está seguro (confiança abaixo de 0,75), não declarou a pergunta exata e não casou ele mesmo um assunto do mesmo tamanho. Num empate, vale o assunto de palavras mais raras.
+As palavras são comparadas pelo radical quando ele tem 4 letras ou mais ("salvo" = "salvar"); radicais curtos se confundem ("como" e "comando" viram "com"), e aí vale a palavra inteira. E só contam as palavras que a pessoa escreveu, não as de uma reescrita.
+O código está em `core/assistente_busca.py` (`_preferir_assunto_exato`).

@@ -311,7 +311,7 @@ valgrind --leak-check=full ./programa
 "definitely lost" no resumo é vazamento de verdade. Rode os dois nos testes e só considere o programa pronto com zero avisos.
 
 F: gdb
-A: gdb, depurador, depurar c, passo a passo
+A: gdb, depurador, depurar c, passo a passo, onde o programa trava, executar linha por linha
 Q: porque | para o programa num ponto e mostra as variáveis, linha por linha | -> prog-logica:depurar
 P: como usar o gdb
 P: como depurar programa c

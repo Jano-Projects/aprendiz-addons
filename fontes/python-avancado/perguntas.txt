@@ -752,7 +752,7 @@ if __name__ == "__main__":
 Esse é o `main()` real do Aprendiz (`aplicativo/desktop.py`): `python -m aprendiz --modo servidor --porta 9000`. O argparse gera o `--help` sozinho e valida os tipos e as escolhas. Receber `argv` como parâmetro facilita testar. Alternativas: **click** e **typer**.
 
 F: executavel
-A: executável, pyinstaller, .exe, empacotar programa
+A: executável, pyinstaller, .exe, empacotar programa, transformar em exe, gerar exe do script
 Q: porque | junta o programa e o Python num arquivo que roda sem instalar nada | -> prog-vocabulario:deploy
 P: como empacotar um programa python em executável
 P: o que é pyinstaller

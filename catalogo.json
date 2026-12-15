@@ -1,6 +1,6 @@
 {
   "formato": 2,
-  "gerado_em": "2026-12-14T13:51:37+00:00",
+  "gerado_em": "2026-12-15T12:24:46+00:00",
   "total": 42,
   "addons": [
     {
@@ -248,9 +248,9 @@
     {
       "id": "aprendiz-algoritmos",
       "nome": "Aprendiz por dentro 4 · Como os algoritmos pensam",
-      "versao": "2.3.0",
+      "versao": "2.4.0",
       "autor": "Jano Projects",
-      "descricao": "Como o Aprendiz entende e responde: normalização, radicais, intenções com Naive Bayes, BM25, TF-IDF, Fuzzy, Híbrido, Calibrado (pesos aprendidos), resposta Direta e Extrativa, prioridade do dono, dicionários, compreensão, vetores, revisão de texto e recomendação.",
+      "descricao": "Como o Aprendiz entende e responde: normalização, radicais, intenções com Naive Bayes, BM25, TF-IDF, Fuzzy, Híbrido, Calibrado (pesos aprendidos), resposta Direta e Extrativa, prioridade do dono, assunto da conversa, assunto exato, dicionários, compreensão, vetores, revisão de texto e recomendação.",
       "licenca": "CC-BY-4.0",
       "site": null,
       "categoria": "Programação",
@@ -273,7 +273,7 @@
         "linguagem"
       ],
       "versao_minima_app": "2.1.0",
-      "criado_com": "2.21.0",
+      "criado_com": "2.22.0",
       "dependencias": [
         {
           "id": "aprendiz-codigo",
@@ -297,9 +297,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/aprendiz-algoritmos.aprendiz",
-      "tamanho": 18971,
-      "sha256": "fe128f82f4d7e3199d8960a554745ed0ba72a71a21211af03c1f4e755a21d0b6",
-      "atualizado_em": "2026-12-10",
+      "tamanho": 19886,
+      "sha256": "976da9b495ab6cc1e53c8e601b215e6e23475e247929da1b145e036ef0e3e60c",
+      "atualizado_em": "2026-12-15",
       "amostra": [
         {
           "pergunta": "como o aprendiz pensa",
@@ -731,7 +731,7 @@
     {
       "id": "c-avancado",
       "nome": "C 3 · Avançado",
-      "versao": "2.0.0",
+      "versao": "2.0.1",
       "autor": "Jano Projects",
       "descricao": "Ponteiros de função, ponteiro para ponteiro, listas ligadas em C, union, operações de bits, const e volatile, comportamento indefinido, Valgrind e sanitizers, gdb, static e extern, bibliotecas e padrões C11/C17/C23.",
       "licenca": "CC-BY-4.0",
@@ -755,7 +755,7 @@
         "linguagem"
       ],
       "versao_minima_app": "2.0.0",
-      "criado_com": "2.0.1",
+      "criado_com": "2.22.0",
       "dependencias": [
         {
           "id": "c-intermediario",
@@ -779,9 +779,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/c-avancado.aprendiz",
-      "tamanho": 10819,
-      "sha256": "127beec8a7b48733ff3995831dc9402d7447c35e022df51b60f6a64a4362d061",
-      "atualizado_em": "2026-12-04",
+      "tamanho": 10841,
+      "sha256": "76b04195020f2034907fcc49c8f6be3a820e2b0fc51e2d3d80a58f92a417d950",
+      "atualizado_em": "2026-12-15",
       "amostra": [
         {
           "pergunta": "o que é ponteiro de função em c",
@@ -3503,7 +3503,7 @@
     {
       "id": "python-avancado",
       "nome": "Python 2 · Avançado",
-      "versao": "2.0.2",
+      "versao": "2.0.3",
       "autor": "Jano Projects",
       "descricao": "Compreensões, geradores, decoradores, gerenciadores de contexto, classes e dunder methods, dataclasses, type hints, ambientes virtuais e pip, pacotes, testes com pytest, async, threads e processos, sqlite3, performance e o que o Aprendiz usa.",
       "licenca": "CC-BY-4.0",
@@ -3527,7 +3527,7 @@
         "linguagem"
       ],
       "versao_minima_app": "2.0.0",
-      "criado_com": "2.5.0",
+      "criado_com": "2.22.0",
       "dependencias": [
         {
           "id": "python-basico",
@@ -3551,9 +3551,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/python-avancado.aprendiz",
-      "tamanho": 17137,
-      "sha256": "2c451bab1f1f471239c85df242a466f97539526fba9e4dd16c239f7f575119a1",
-      "atualizado_em": "2026-12-04",
+      "tamanho": 17151,
+      "sha256": "1c2f1b0ee4d101867bab8ffa240b1b82c43fc1d5ad4c34edacc258c36ec7f9ac",
+      "atualizado_em": "2026-12-15",
       "amostra": [
         {
           "pergunta": "o que é ambiente virtual em python",
