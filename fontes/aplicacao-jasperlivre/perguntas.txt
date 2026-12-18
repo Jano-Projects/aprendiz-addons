@@ -1,7 +1,11 @@
 
 # JasperLivre · dúvidas e uso
-# Respostas tiradas da ajuda do JasperLivre 0.13 (src/main/resources/jano/jasperlivre/ajuda.html do repositório jasperlivre).
+# Respostas tiradas da ajuda (F1) e do README do JasperLivre 0.19.0 (repositório jasperlivre).
 # Para mexer no relatório aberto, peça ao Aprendiz no modo ferramenta (botão Perguntar ao Aprendiz do editor).
+#
+# Para o raciocínio do Aprendiz (docs/guias/addons.md do aprendiz-dev):
+#   B: resposta breve (pergunta com várias partes)   E: próximo passo no editor   C: pedido pronto para o editor
+#   D: dado do caso e como a pessoa o diz            S: regra que só vale com aqueles dados
 
 # ======================================================================= o básico
 
@@ -9,10 +13,15 @@ F: jrxml-e-jasper
 A: jrxml, jasper, arquivo fonte, relatório compilado, diferença entre jrxml e jasper
 Q: definicao | o .jrxml é o fonte em XML que se edita; o .jasper é o compilado que o sistema usa para imprimir
 Q: consequencia | depois de mudar o .jrxml é preciso compilar e levar o .jasper novo ao sistema | -> compilar
+B: O **.jrxml** é o fonte em XML, que você edita; o **.jasper** é o compilado, que o sistema usa para imprimir. Depois de mudar o .jrxml, compile e leve o .jasper novo ao sistema.
+E: Abra o .jrxml (Ctrl+O), edite, salve com *Compilar ao salvar* ligado e copie o .jasper gerado ao lado.
 P: qual a diferença entre jrxml e jasper
 P: o que é um arquivo jrxml
 P: o que é o arquivo .jasper
 P: qual arquivo eu edito e qual o sistema usa
+P: o que é jrxml
+P: pra que serve o arquivo jasper
+P: o sistema usa o jrxml ou o jasper
 R: Um relatório JasperReports tem dois arquivos:
 - **.jrxml**: o fonte, em XML. É ele que você abre e edita no JasperLivre.
 - **.jasper**: o relatório compilado, gerado a partir do .jrxml. É o que o sistema (o ERP, o visualizador de relatórios) usa para imprimir.
@@ -21,16 +30,27 @@ O caminho de sempre: abrir o .jrxml (Ctrl+O), editar, salvar (Ctrl+S, com *Compi
 F: compilar
 A: compilar, gerar jasper, compilação, f9, compilar tudo, ctrl+f9
 Q: regra | compile com a mesma versão do JasperReports do sistema que imprime | -> versao-jasperreports
+D: sistema=erp | relatório de um sistema | erp, sistema da empresa, meu sistema, nosso sistema, sistema que imprime
+S: sistema=erp | Depois de compilar, copie o .jasper para a pasta do sistema, **no lugar do antigo** (guarde o original antes), e compile com a **mesma versão** do JasperReports que o sistema usa.
+B: **F9** gera o .jasper com a versão do JasperReports escolhida na barra; **Ctrl+F9** compila também os sub-relatórios. Com *Compilar ao salvar*, cada Ctrl+S já gera o .jasper.
+E: Escolha a versão do sistema na barra de ferramentas e aperte **F9**.
+C: compila o relatório
 P: como compilar o relatório
 P: como gerar o arquivo jasper
 P: como compilar o relatório e os sub-relatórios juntos
 P: compilar ao salvar
+P: onde fica o jasper depois de compilar
+P: como compilar com outra versão
 R: **F9** (ou *Compilar*) gera o .jasper com a versão do JasperReports escolhida na barra de ferramentas. **Ctrl+F9** (*Compilar tudo*) compila o relatório aberto e todos os sub-relatórios .jrxml que ele usa, inclusive os sub-relatórios dos sub-relatórios. Com *Compilar ao salvar* ligado, cada Ctrl+S já gera o .jasper ao lado do .jrxml. Pelo Aprendiz: *compila o relatório* (ele pede confirmação antes).
 
 F: versao-jasperreports
 A: versão do jasperreports, sistema não abre o jasper, jasperreports-x.y.z.jar, versão incompatível, gerenciar versões, importar versão
 Q: porque | um .jasper compilado numa versão diferente da do sistema pode não abrir
 Q: consequencia | o sistema dá erro ao abrir o relatório novo, mesmo sem erro de compilação
+D: formato=jr7 | relatório do JasperReports 7 | jasperreports 7, formato 7, versao 7, jaspersoft studio 7, jr 7, relatorio do 7, studio 7, versao 7.0
+S: formato=jr7 | Relatório no **formato 7** só compila com uma versão **7.x** do JasperReports (importe em *Compilar → Gerenciar versões*, se faltar); uma 6.x não lê esse formato.
+B: Compile com a **mesma versão** do JasperReports do sistema que imprime: procure o **jasperreports-X.Y.Z.jar** na pasta dele e escolha essa versão na barra (ou importe em *Compilar → Gerenciar versões*).
+E: Em **Compilar → Gerenciar versões**, importe a pasta onde está o jasperreports-X.Y.Z.jar do sistema e escolha a versão na barra.
 P: o sistema não abre o jasper novo
 P: qual versão do jasperreports devo usar
 P: como descobrir a versão do jasperreports do meu sistema
@@ -38,6 +58,11 @@ P: como importar uma versão do jasperreports
 P: o relatório compila mas o erp não abre
 P: o sistema não consegue carregar o jasper que gerei
 P: erro ao carregar o relatório no sistema
+P: o relatório abre no meu pc mas não no erp
+P: deu erro de versão ao abrir o jasper
+P: como saber com qual versão o jasper foi compilado
+P: compilo com qual versão
+P: qual versão eu uso para compilar
 R: O .jasper precisa ser compilado com a **mesma versão** (ou compatível) do JasperReports usada pelo sistema que imprime. Para descobrir qual é, procure o arquivo **jasperreports-X.Y.Z.jar** na pasta de instalação do sistema (ou do visualizador de relatórios dele).
 - Escolha a versão na barra de ferramentas. Ao abrir um .jrxml, o JasperLivre lê a versão registrada no cabeçalho e a seleciona, se estiver instalada.
 - Em **Compilar → Gerenciar versões** você importa uma versão a partir de uma pasta com o jasperreports-X.Y.Z.jar e as dependências (a própria pasta do sistema serve).
@@ -45,20 +70,35 @@ R: O .jasper precisa ser compilado com a **mesma versão** (ou compatível) do J
 
 F: onde-ficam-versoes
 A: pasta das versões, onde ficam as versões importadas, appdata, config jasperlivre
+B: Ficam na pasta do usuário: **%APPDATA%\JasperLivre** no Windows, **~/.config/jasperlivre** no Linux e **~/Library/Application Support/JasperLivre** no macOS.
 P: onde ficam as versões importadas do jasperreports
 P: em que pasta o jasperlivre guarda as versões
-R: Na pasta do usuário: **%APPDATA%\JasperLivre** no Windows e **~/.config/jasperlivre** no Linux. Os modelos de relatório salvos por você ficam em **.jasperlivre/modelos**, também na pasta do usuário.
+R: Na pasta do usuário: **%APPDATA%\JasperLivre** no Windows, **~/.config/jasperlivre** no Linux e **~/Library/Application Support/JasperLivre** no macOS. Os modelos de relatório salvos por você ficam em **.jasperlivre/modelos**, também na pasta do usuário.
 
 F: formato-7
 A: jasperreports 7, formato 7, relatório novo do jaspersoft, designer não abre
+S: formato=jr7 | No **formato 7**, gráficos, tabelas, listas, tabelas cruzadas e códigos de barras aparecem como caixas com o nome do tipo: mova e redimensione no designer, e edite o conteúdo na aba **XML**.
+B: Desde a 0.17, relatórios do **JasperReports 7** abrem no designer e são gravados de volta no formato 7. Gráficos, tabelas, listas, tabelas cruzadas e códigos de barras desse formato se movem no designer, mas o conteúdo é editado na aba XML. Para compilar, use uma versão 7.x.
+E: Escolha uma versão **7.x** na barra antes de compilar.
 P: o jasperlivre edita relatórios do jasperreports 7
 P: por que o designer não mostra meu relatório do formato 7
-R: Relatórios no formato do **JasperReports 7** podem ser editados na aba **XML**, mas o designer visual ainda trabalha só com o formato **6.x**. A compilação, a conferência e a prévia usam a versão escolhida na barra.
+P: abro relatório do jaspersoft studio 7
+P: o gráfico do formato 7 aparece como caixa
+P: o jasperlivre grava no formato 7 ou converte para o 6
+P: o jasperlivre abre no designer o relatório do jaspersoft studio
+P: relatório feito no studio 7 abre no designer
+R: Desde a 0.17, relatórios no formato do **JasperReports 7** (`<element kind="...">`) abrem no **designer**, nos painéis e na conferência das fórmulas, como os do formato 6, e são **gravados de volta no formato 7**.
+- Textos, campos, imagens, linhas, retângulos, molduras, sub-relatórios, quebras, estilos, parâmetros, campos, variáveis e grupos são editados normalmente.
+- Gráficos, tabelas, listas, tabelas cruzadas e códigos de barras aparecem como caixas com o nome do tipo: dá para mover e redimensionar, e o conteúdo é editado pela aba **XML**.
+- Se o relatório usar algo que o editor não conhece fora dos elementos, ele abre só pela aba XML, e a barra de status diz o que faltou.
+Para compilar, escolha uma versão **7.x** na barra.
 
 # ======================================================================= tela e seções
 
 F: tela
 A: tela, paleta, painel dados, estrutura, propriedades, mensagens, aba xml, designer
+B: Barra de ferramentas no topo, paleta ao lado da folha, painel **Dados** à esquerda (consulta, campos, parâmetros, variáveis, grupos), designer no centro, **Propriedades** à direita e **Mensagens** embaixo. As abas Designer/XML mostram o mesmo relatório.
+C: quais campos tem esse relatório?
 P: como é a tela do jasperlivre
 P: para que serve o painel dados
 P: onde ficam as propriedades do elemento
@@ -74,6 +114,7 @@ R: - **Barra de ferramentas** (topo): arquivo, desfazer, copiar e colar, alinhar
 F: secoes
 A: seções, faixas, bandas, título, cabeçalho da página, cabeçalho da coluna, detalhe, rodapé, resumo, sem dados, fundo
 Q: definicao | cada seção é impressa num momento diferente do relatório
+B: **Título** sai uma vez no início, **Cabeçalho da página** no topo de cada página, **Detalhe** uma vez por linha da consulta, **Rodapé da página** no fim de cada página e **Resumo** uma vez no fim (totais gerais).
 P: quais são as seções do relatório
 P: qual a diferença entre título e cabeçalho da página
 P: onde coloco o total geral
@@ -89,11 +130,14 @@ A altura se ajusta arrastando a linha tracejada de baixo da seção. *Relatório
 
 F: elementos
 A: elementos, texto fixo, campo, imagem, linha, retângulo, moldura, quebra de página, criar elemento
+B: Escolha a ferramenta na **paleta** e clique na seção: **texto fixo** não muda, **campo** é uma expressão calculada na impressão, **imagem** usa o caminho entre aspas e **moldura** agrupa elementos.
 P: como criar um campo no relatório
 P: qual a diferença entre texto fixo e campo
 P: como colocar o logotipo da empresa
 P: como forçar uma quebra de página
 P: como mover elementos para outra seção
+P: como colocar o logotipo no cabeçalho
+P: como pôr uma imagem no relatório
 R: Escolha a ferramenta na **paleta** e clique (ou arraste) dentro da seção.
 - **Texto fixo**: não muda (títulos, rótulos). **Campo**: uma expressão calculada na impressão (campo da consulta, parâmetro, conta); aparece em azul.
 - **Imagem**: a expressão é o caminho entre aspas, como `"logo.png"` (relativo à pasta do relatório), ou um parâmetro.
@@ -115,22 +159,48 @@ R: - **Vários**: Ctrl+clique ou Shift+clique; arrastar numa área vazia selecio
 F: campos-parametros-variaveis
 A: campo, parâmetro, variável, $f, $p, $v, expressão
 Q: diferente-de | campo vem da consulta, parâmetro vem do sistema e variável é calculada pelo relatório
+B: **$F{}** é um campo (coluna da consulta), **$P{}** é um parâmetro (valor que o sistema passa ao rodar) e **$V{}** é uma variável (calculada pelo relatório, como somas e o número da página).
 P: qual a diferença entre campo parâmetro e variável
 P: o que é $F $P e $V
 P: como usar um parâmetro no relatório
 P: como escrever uma expressão
+P: o que é um parâmetro
+P: o que é um campo no jasper
+P: o que é uma variável no relatório
+P: para que serve o $V
 R: - **$F{NOME}**: campo, uma coluna da consulta SQL (o nome precisa ser igual ao da coluna).
 - **$P{EMPRESA}**: parâmetro, um valor informado pelo sistema ao rodar (empresa, período).
 - **$V{PAGE_NUMBER}**: variável, calculada pelo JasperReports (página, contagens, somas).
 As expressões são em **Java**: `"Página " + $V{PAGE_NUMBER}`, `$F{QTD} * $F{PRECO}`, `$F{OBS} == null ? "-" : $F{OBS}`. O botão **fx** abre o assistente de expressões, com os campos, as funções prontas (texto, datas, máscaras de CNPJ, CPF, CEP e chave da NF-e) e a conferência.
 
+F: criar-parametro
+A: criar parâmetro, filtro do relatório, filtrar por data, período, parâmetro na consulta, data inicial e final
+Q: porque | o parâmetro é o jeito de o sistema passar o filtro ao relatório, sem mudar o .jrxml
+Q: consequencia | na consulta, $P{} vira um valor seguro (bind) | -> consulta-sql
+B: Crie o parâmetro em **Dados → + Novo → Parâmetro** com o tipo certo (data, número, texto) e use na consulta: `WHERE data_emissao >= $P{DATA_INICIAL}`. Quem roda o relatório (o sistema ou a prévia real) informa o valor.
+E: Em **Dados → + Novo → Parâmetro**, crie o parâmetro e use `$P{NOME}` no WHERE da consulta.
+P: como criar um parâmetro
+P: como filtrar o relatório por data
+P: como fazer o relatório pedir um período
+P: como passar a data inicial e final para o relatório
+P: como usar um parâmetro na consulta
+P: como testar o relatório com um parâmetro
+R: 1. **Dados → + Novo → Parâmetro**: nome (ex.: `DATA_INICIAL`) e tipo (data, inteiro, decimal ou texto). Pelo Aprendiz: *cria o parâmetro data_inicial do tipo data*.
+2. Na consulta, use **`$P{DATA_INICIAL}`** no WHERE: `WHERE data_emissao BETWEEN $P{DATA_INICIAL} AND $P{DATA_FINAL}`. Assim o valor vai como *bind*, seguro.
+3. Para mostrar o filtro no cabeçalho, use um campo com `"Período: " + new java.text.SimpleDateFormat("dd/MM/yyyy").format($P{DATA_INICIAL})`.
+Quem informa o valor é o sistema que roda o relatório; na **Prévia real (F6)**, o botão *Parâmetros…* define os valores para testar. O nome precisa ser igual ao que o sistema envia (maiúsculas contam).
+
 F: bigdecimal
 A: bigdecimal, multiplicar valor, conta com valor decimal, erro operator, multiply, add
 Q: porque | BigDecimal é um objeto em Java e não aceita os operadores * + - direto
+B: Campo decimal (**BigDecimal**) não aceita `*`, `+` e `-`: use `$F{QTD}.multiply($F{PRECO})`, `.add(...)` e `.subtract(...)`. A conferência (F8) aponta o erro antes de compilar.
+C: confere as fórmulas do relatório
 P: como multiplicar um campo bigdecimal
 P: erro ao multiplicar valor no jasper
 P: como somar dois campos decimais na expressão
 P: the operator * is undefined for the argument type bigdecimal
+P: como fazer quantidade vezes preço
+P: erro bad operand types for binary operator
 R: Campos decimais (**BigDecimal**) não aceitam `*`, `+` e `-` direto: use os métodos.
 - `$F{VALOR}.multiply(new BigDecimal(2))` em vez de `$F{VALOR} * 2`;
 - `$F{VALOR}.add($F{FRETE})` para somar; `.subtract(...)` para subtrair.
@@ -139,6 +209,8 @@ A conferência (**F8**) aponta esse erro antes de compilar.
 F: comparar-texto
 A: comparar texto, ==, equals, condição com texto, imprimir quando não funciona
 Q: porque | em Java, == compara a referência do texto e não o conteúdo
+B: Compare texto com **`"S".equals($F{ATIVO})`**, não com `==`: em Java, `==` compara o objeto, não o conteúdo, e costuma dar falso na impressão.
+C: confere as fórmulas do relatório
 P: por que a comparação de texto não funciona
 P: como comparar um campo texto na expressão
 P: meu imprimir quando nunca é verdadeiro
@@ -147,30 +219,40 @@ R: Em Java, **==** entre textos compara se são o mesmo objeto, não o conteúdo
 F: campo-nulo
 A: campo nulo, null impresso, aparece null, valor vazio, nullpointer, trim
 Q: consequencia | um campo nulo usado com + imprime a palavra null, e com .trim() para a impressão
+B: Use um valor alternativo, como **`$F{OBS} == null ? "-" : $F{OBS}`**, ou esconda o elemento com *Imprimir quando* `$F{OBS} != null` e *Remover o espaço quando vazio*.
+C: confere as fórmulas do relatório
 P: aparece null no relatório
 P: como evitar que imprima null
 P: o relatório para quando o campo vem vazio
 P: como mostrar um traço quando o campo for vazio
+P: sai null no endereço
+P: a palavra null aparece no relatório
 R: Use um valor alternativo: **`$F{OBS} == null ? "-" : $F{OBS}`**. Cuidado com métodos em campos que podem vir nulos (`$F{X}.trim()` para a impressão) e com texto montado com `+` (sai a palavra "null"). Para esconder o elemento, use *Imprimir quando* `$F{OBS} != null` e marque *Remover o espaço quando vazio*. A conferência (F8) avisa esses casos.
 
 F: formatos
 A: formato de número, formato de data, máscara, #,##0.00, dd/mm/yyyy, moeda
+B: Em **Propriedades → Formato**: `#,##0.00` mostra 1.234,56 e `dd/MM/yyyy` mostra 30/11/2026. O formato só vale para campo numérico ou de data.
 P: como formatar valor com duas casas decimais
 P: como formatar a data em dd/mm/yyyy
 P: como mostrar o valor em reais
 P: qual o formato para porcentagem
 P: como mostrar separador de milhar
 P: como formatar número com ponto e vírgula
+P: como mostrar com duas casas decimais
+P: o valor sai com muitas casas
 R: Em **Propriedades → Formato** do campo (ou no assistente fx): **`#,##0.00`** sai 1.234,56; **`dd/MM/yyyy`** sai 30/11/2026; **`dd/MM/yyyy HH:mm`** com a hora. Há formatos prontos de moeda, porcentagem e números. O formato vale para campos numéricos e de data: num texto, ele não tem efeito (a conferência avisa).
 
 F: consulta-sql
 A: consulta sql, select, banco de dados, conexão, criar campos do select, $p!{}
 Q: regra | o relatório guarda a consulta e os campos, mas não a conexão nem a senha
+B: A consulta fica no painel **Dados**; o relatório guarda o SQL e os campos, mas **não** a conexão nem a senha (quem conecta é o sistema). Use `$P{}` para valores (bind) e `$P!{}` só para trechos como ORDER BY.
 P: onde coloco a consulta sql do relatório
 P: o relatório guarda a conexão com o banco
 P: como criar os campos a partir do select
 P: qual a diferença entre $P{} e $P!{} na consulta
 P: como passar parâmetro para a consulta
+P: onde fica a senha do banco no relatório
+P: o jasperlivre conecta no banco
 R: A consulta fica no painel **Dados**. O relatório guarda o SQL e a lista de campos, **não** a conexão nem a senha: quem conecta é o sistema que executa o relatório. Cada coluna do resultado vai para o campo de mesmo nome.
 - **`$P{NOME}`** na consulta vira um parâmetro seguro (bind).
 - **`$P!{NOME}`** é colado como texto no SQL: use só para trechos como ORDER BY.
@@ -180,37 +262,74 @@ R: A consulta fica no painel **Dados**. O relatório guarda o SQL e a lista de c
 
 F: total-geral
 A: total geral, soma, variável, contagem, média, total no resumo
+D: valor=valor | - | valor, valores, valor_total, total do pedido
+D: valor=quantidade | - | quantidade, qtd, quantidades
+D: valor=preco | - | preco, precos
+D: valor=desconto | - | desconto, descontos
+D: valor=saldo | - | saldo
+B: Crie uma variável com cálculo **Soma** de `$F{VALOR}` que nunca volta a zero e mostre `$V{TOTAL}` no **Resumo**. Pelo Aprendiz: *adiciona o total de valor* (põe a variável e o campo abaixo da coluna).
+E: Peça ao Aprendiz: *adiciona o total de* e o nome do campo.
+C: adiciona o total de {valor}
 P: como fazer o total geral do relatório
 P: como somar uma coluna
 P: como contar os registros
+P: como somar o valor no fim do relatório
+P: soma da coluna no rodapé
+P: como fazer a soma da coluna valor
 R: Em **Dados → + Novo → Variável**: cálculo *Soma* de `$F{VALOR}`, tipo **BigDecimal**, "volta a zero" **nunca**. Mostre no **Resumo** com um campo `$V{TOTAL}`. Para contagem, use o cálculo *Contagem*. Total no título ou num cabeçalho precisa de *Avaliar: no fim do relatório*.
+Pelo Aprendiz: *adiciona o total de valor* cria a variável `TOTAL_valor` e o campo no Resumo, abaixo da coluna; *adiciona o total de valor por grupo* põe o subtotal no rodapé do grupo. Só campo numérico é somado.
 
 F: grupos
 A: grupo, subtotal, agrupar por cliente, quebra por grupo, nova página por grupo, order by
 Q: regra | a consulta precisa vir ordenada pelo campo do grupo
 Q: consequencia | sem o ORDER BY, o mesmo cliente aparece em vários grupos
+D: campo=cliente | - | cliente, clientes
+D: campo=vendedor | - | vendedor, vendedores, representante
+D: campo=cidade | - | cidade, cidades
+D: campo=estado | - | estado, estados, uf
+D: campo=categoria | - | categoria, categorias, grupo de produto
+D: campo=mes | - | mes, meses
+D: campo=filial | - | filial, filiais, loja, lojas
+D: campo=fornecedor | - | fornecedor, fornecedores
+B: Crie um **grupo** pelo campo (Dados → + Novo → Grupo, ou pelo Aprendiz: *agrupa o relatório por cliente*) e ponha o **subtotal** no rodapé do grupo. A consulta precisa de **ORDER BY** por esse campo; sem ele, o mesmo valor aparece em vários grupos.
+E: Confira se a consulta tem **ORDER BY** pelo campo do grupo.
+C: agrupa o relatório por {campo}
 P: como fazer subtotal por cliente
 P: como agrupar o relatório por um campo
 P: por que o mesmo cliente aparece em vários grupos
 P: como começar cada grupo numa página nova
+P: como fazer subtotal por vendedor
+P: como quebrar o relatório por cidade
+P: o subtotal do grupo sai errado
+P: por que o total do grupo sai errado
+P: como fazer total por grupo
 R: **Dados → + Novo → Grupo**, escolhendo o campo (ex.: cliente). O cabeçalho do grupo sai sempre que o valor muda, e o rodapé fecha o grupo; a janela já pode criar o **subtotal** no rodapé (soma que volta a zero a cada grupo). Nas opções: nova página para cada grupo, repetir o cabeçalho, reiniciar a numeração e manter o grupo junto.
-**Importante:** a consulta precisa de **ORDER BY** pelo campo do grupo; senão, o mesmo cliente aparece em vários grupos.
+Pelo Aprendiz: *agrupa o relatório por cliente* cria o grupo com o valor no cabeçalho, e *adiciona o total de valor por grupo* põe o subtotal no rodapé.
+**Importante:** a consulta precisa de **ORDER BY** pelo campo do grupo; senão, o mesmo cliente aparece em vários grupos e o subtotal sai partido. O Aprendiz avisa quando falta.
 
 F: pagina-x-de-y
 A: página x de y, número de páginas, total de páginas, avaliar no fim do relatório
 Q: porque | o total de páginas só é conhecido no fim do relatório
+B: Use **dois campos** no rodapé: `"Página " + $V{PAGE_NUMBER} + " de"` (avaliar agora) e `" " + $V{PAGE_NUMBER}` (avaliar **no fim do relatório**). Pelo Aprendiz: *numera as páginas*.
+C: numera as páginas
 P: como fazer página 1 de 5
 P: como mostrar o total de páginas
 P: o total de páginas aparece errado
 P: como numerar as páginas no rodapé
 P: como colocar página 2 de 10
+P: como numerar páginas no jasper
+P: como colocar número de página
 R: Use **dois campos** lado a lado no rodapé: `"Página " + $V{PAGE_NUMBER} + " de"` com *Avaliar: agora*, e `" " + $V{PAGE_NUMBER}` com *Avaliar: no fim do relatório*. O segundo só é calculado no fim, quando o total de páginas é conhecido. Os modelos do assistente de relatório novo já vêm com isso.
 
 F: estilos
 A: estilo, fonte padrão, formatação em vários elementos
+B: Um **estilo** (Dados → + Novo → Estilo) reúne fonte, cores e formato; aplicado em vários elementos, mudar o estilo muda todos. O que está definido no próprio elemento tem prioridade.
 P: como aplicar a mesma formatação em vários elementos
 P: como criar um estilo
 P: por que o estilo não mudou o elemento
+P: como colocar o total em negrito
+P: como deixar um campo em negrito
+P: como mudar a fonte de vários campos
 R: **Dados → + Novo → Estilo** reúne fonte, tamanho, negrito, cores, alinhamento e formato. Aplique em **Propriedades → Estilo**, para um ou vários elementos; mudando o estilo, todos mudam juntos. O que está definido **no próprio elemento** tem prioridade: o botão *Usar só o estilo* tira essa formatação própria.
 
 # ======================================================================= impressão
@@ -218,6 +337,7 @@ R: **Dados → + Novo → Estilo** reúne fonte, tamanho, negrito, cores, alinha
 F: texto-que-estica
 A: texto cortado, texto grande, esticar, quebra de linha, desce junto, descrição longa
 Q: consequencia | com esticar, a seção cresce; os elementos abaixo precisam descer junto
+B: Em **Propriedades → Na impressão**, escolha **esticar a altura**; nos elementos abaixo, *Posição: desce junto*, e nas linhas de grade, *Altura: acompanha*. Confira na Prévia real (F6).
 P: o texto está sendo cortado
 P: como fazer o campo crescer com o texto
 P: como fazer a linha da grade crescer junto
@@ -226,25 +346,31 @@ R: Em **Propriedades → Na impressão**: *Texto maior que a caixa* → **estica
 
 F: imprimir-quando
 A: imprimir quando, esconder elemento, condição, remover espaço quando vazio
+B: Em **Propriedades → Imprimir quando**, escreva a condição (ex.: `$F{DESCONTO} != null`) e marque *Remover o espaço quando vazio*.
 P: como esconder um campo quando estiver vazio
 P: como imprimir um elemento só em uma condição
 P: como tirar o espaço do elemento que não saiu
+P: como esconder o desconto quando for zero
+P: como não imprimir o campo vazio
 R: Em **Propriedades → Imprimir quando**, escreva uma condição Java, por exemplo `$F{DESCONTO} != null`. Se o elemento não sair, marque *Remover o espaço quando vazio* para o que vem abaixo subir. A condição precisa dar verdadeiro ou falso; a conferência (F8) avisa se não der.
 
 F: sem-dados
 A: sem dados, consulta vazia, relatório em branco, página em branco
+B: Nas opções do relatório (clique no fundo da folha), escolha o que fazer **sem dados**; a seção *Sem dados* mostra uma mensagem como "Nenhum registro no período".
 P: o relatório sai em branco quando não tem dados
 P: o que imprimir quando a consulta não retorna nada
 R: Clique no fundo da folha (fora de seções e elementos): as opções do relatório mostram **o que fazer sem dados** (página em branco, nenhuma página, todas as seções ou a seção **Sem dados**). Use a seção *Sem dados* para uma mensagem como "Nenhum registro no período".
 
 F: etiquetas
 A: etiquetas, colunas, crachá, vários registros lado a lado
+B: Pelo assistente (**Ctrl+N → Etiquetas**) escolha quantas por linha e a altura; num relatório existente, use as **colunas** nas opções do relatório.
 P: como fazer etiquetas
 P: como colocar vários registros lado a lado
 R: Pelo assistente (**Ctrl+N → Etiquetas**): escolha quantas por linha e a altura. Num relatório existente, as opções do relatório (clique no fundo da folha) têm as **colunas**. Numa lista, *Repetir na horizontal* põe os itens lado a lado.
 
 F: html-no-texto
 A: html, negrito no meio do texto, marcação, styled, rtf
+B: Em **Propriedades → Marcação**, escolha **html**: `<b>`, `<i>`, `<br>` e `<font color>` passam a valer dentro do texto.
 P: como colocar negrito em parte do texto
 P: como usar html no campo
 P: as tags html saem escritas no relatório
@@ -253,6 +379,7 @@ R: Em **Propriedades → Marcação**, escolha **html**: `<b>`, `<i>`, `<u>`, `<
 F: codigo-de-barras
 A: código de barras, qr code, ean-13, code128, chave da nfe no código de barras
 Q: regra | o valor do código de barras precisa ser texto
+B: Use as ferramentas **Código de barras** e **QR Code** da paleta; o valor precisa ser **texto** (`String.valueOf($F{NUMERO})` para número).
 P: como colocar código de barras
 P: como gerar qr code no relatório
 P: erro no código de barras com número
@@ -263,6 +390,7 @@ R: Ferramentas **Código de barras** (Code128, EAN-13, Code39, Interleaved 2 of 
 F: sub-relatorio
 A: sub-relatório, subreport, subreport_dir, caminho do sub-relatório, parâmetros do sub-relatório
 Q: regra | cada sub-relatório é compilado separadamente, com a mesma versão do principal
+B: O principal guarda só a caixa e o caminho do .jasper do sub-relatório. Passe os valores em **parâmetros passados** e traga totais em **valores devolvidos**; cada sub-relatório é compilado à parte (Ctrl+F9 compila todos).
 P: como usar sub-relatório
 P: o sub-relatório não aparece
 P: como passar parâmetro para o sub-relatório
@@ -277,10 +405,15 @@ R: Um sub-relatório é outro .jrxml encaixado. O principal guarda só a caixa e
 F: lista
 A: lista, subdataset, conjunto de dados, duplicatas, repetir linhas de outra consulta
 Q: diferente-de | a lista repete linhas de outra consulta sem precisar de sub-relatório
+S: formato=jr7 | No formato 7, a lista aparece como caixa no designer: o conteúdo dela é editado na aba XML.
+B: A **Lista** repete linhas de outra consulta (um conjunto de dados) dentro do mesmo .jrxml, sem sub-relatório; os valores do registro principal vão em *Parâmetros passados*.
 P: como listar as duplicatas da nota
 P: como repetir linhas de outra consulta sem sub-relatório
 P: o que é conjunto de dados
 P: o que é subdataset
+P: tenho uma lista de parcelas dentro da nota
+P: uso sub-relatório ou lista
+P: tem jeito mais simples que sub-relatório
 R: A **Lista** repete o que está dentro dela para cada linha de um **conjunto de dados** (subDataset): uma consulta com campos, parâmetros e variáveis próprios, guardada no mesmo .jrxml.
 1. Ferramenta *Lista*, clique na seção (o JasperLivre cria o *Conjunto1*).
 2. Em *Dados → Conjuntos de dados*, escreva a consulta (ex.: `... WHERE NOTA = $P{NUMERO_NOTA}`) e crie os campos do SELECT.
@@ -288,6 +421,8 @@ R: A **Lista** repete o que está dentro dela para cada linha de um **conjunto d
 
 F: tabela
 A: tabela, colunas com total, table component
+S: formato=jr7 | No formato 7, a tabela aparece como caixa no designer: o conteúdo dela é editado na aba XML.
+B: Prepare um **conjunto de dados** e use a ferramenta **Tabela**; nas propriedades, cada coluna tem título, conteúdo, largura e **Total** no rodapé.
 P: como colocar uma tabela no relatório
 P: como pôr total na coluna da tabela
 P: como mudar a ordem das colunas da tabela
@@ -296,6 +431,8 @@ R: Prepare o **conjunto de dados** (consulta, campos e parâmetros) e use a ferr
 F: grafico
 A: gráfico, pizza, barras, linhas, área, categoria, série
 Q: regra | no título ou cabeçalho, o gráfico precisa desenhar no fim do relatório
+S: formato=jr7 | No formato 7, o gráfico aparece como caixa no designer: tipo, categoria e valores são editados na aba XML.
+B: Ferramenta **Gráfico**: defina tipo, categoria, série e valor. No título ou num cabeçalho, desenhe **no fim do relatório**, senão ele sai vazio.
 P: como fazer um gráfico no relatório
 P: o gráfico aparece vazio
 P: como fazer gráfico de pizza
@@ -304,6 +441,7 @@ R: Ferramenta **Gráfico**; nas propriedades: **tipo** (pizza, barras, barras em
 F: tabela-cruzada
 A: tabela cruzada, crosstab, vendas por cliente e mês, totais cruzados
 Q: regra | dentro das células só valem as variáveis da tabela cruzada, não os campos
+B: Use a **Tabela cruzada** no Resumo, com linhas, colunas, valor e cálculo; dentro das células só valem as variáveis dela (`$V{...}`), não `$F{...}`.
 P: como fazer tabela cruzada
 P: como fazer vendas por cliente e por mês
 P: por que o campo não funciona dentro da tabela cruzada
@@ -314,29 +452,43 @@ R: Ferramenta **Tabela cruzada**, de preferência no **Resumo**. Defina *Linhas 
 F: conferir-formulas
 A: conferir fórmulas, f8, erros antes de compilar, conferência
 Q: porque | os erros aparecem antes da compilação, com um clique para ir ao elemento
+B: **F8** (Compilar → Conferir fórmulas) confere todas as expressões antes de compilar: ✘ erro (a compilação falha), ⚠ atenção (pode sair errado) e • dica; um clique leva ao elemento. Pelo Aprendiz: *confere as fórmulas do relatório*.
+C: confere as fórmulas do relatório
 P: como achar os erros do relatório antes de compilar
 P: o que o f8 faz
 P: o que significa atenção e erro na conferência
 P: qual o atalho para conferir as expressões
 P: como validar as expressões do relatório
+P: tem como saber se vai dar erro antes de compilar
+P: confere o relatório para mim
 R: **Compilar → Conferir fórmulas (F8)** confere todas as expressões com o mesmo compilador Java do JasperReports. Em *Mensagens*: **✘ Erro** (a compilação vai falhar), **⚠ Atenção** (compila, mas pode sair errado ou parar na impressão) e **• Dica**. Também aplica as regras de layout que o JasperReports aplica (elemento fora da seção, da moldura ou da lista; `$P{...}` na consulta sem parâmetro). Um clique na mensagem leva ao elemento. Quando a compilação falha, ela roda sozinha.
 
 F: erro-fora-da-secao
 A: element bottom reaches outside band area, elemento fora da seção, erro de altura da seção
+B: Um elemento passa do fim da seção: **aumente a altura da seção** (arrastando a linha tracejada) ou suba o elemento. A conferência (F8) aponta qual é.
+C: por que a compilação falhou?
 P: erro element bottom reaches outside band area
 P: o elemento passa da altura da seção
 R: Algum elemento passa do fim da seção. O JasperLivre aumenta a seção ao mover elementos, mas se o erro aparecer, **aumente a altura da seção** indicada (arrastando a linha tracejada de baixo dela) ou suba o elemento. A conferência (F8) aponta qual é.
 
 F: erro-field-not-found
 A: field not found, parameter not found, campo não encontrado, parâmetro não existe
+B: A expressão usa um campo ou parâmetro que **não existe** no relatório: crie no painel Dados ou corrija o nome (maiúsculas contam).
+C: por que a compilação falhou?
 P: erro field not found
 P: erro parameter not found
 P: campo não encontrado ao compilar
+P: deu field not found ao compilar
+P: a compilação deu erro de campo
 R: Uma expressão usa um campo ou parâmetro que **não existe** no relatório. Crie-o no painel **Dados** ou corrija o nome: **maiúsculas e minúsculas fazem diferença** (`$F{Valor}` ≠ `$F{VALOR}`). Pelo Aprendiz, *por que a compilação falhou?* explica a causa provável, e *adiciona o campo valor decimal* cria o campo e a coluna.
 
 F: previa-real
 A: prévia real, f6, pdf, testar sem banco, csv, dados de exemplo
 Q: porque | a prévia real usa o JasperReports de verdade, sem conexão com o banco
+D: banco=sem | sem banco de dados | sem banco, sem conectar, sem o banco, sem acesso ao banco, sem conexao, sem o oracle, sem conectar no banco
+S: banco=sem | Sem banco, a **Prévia real (F6)** usa **dados de exemplo** inventados pelo nome e tipo de cada campo, ou um **CSV** exportado da consulta (o *CSV modelo* gera a planilha com as colunas certas).
+B: **F6** gera o relatório com o JasperReports de verdade, sem o sistema: os dados vêm de exemplos inventados ou de um **CSV**, e dá para salvar o PDF.
+E: Aperte **F6** e escolha *Dados de exemplo* ou um arquivo CSV.
 P: como ver o relatório pronto sem o sistema
 P: como testar o relatório sem banco de dados
 P: como usar um csv na prévia
@@ -352,6 +504,7 @@ F: fontes-pdf
 A: fonte no pdf, fonte errada no pdf, extensão de fonte, arial no pdf, helvetica, dejavu
 Q: porque | no PDF o JasperReports só usa a fonte de verdade se ela vier numa extensão de fonte
 Q: consequencia | sem a extensão o texto sai em Helvetica, as larguras mudam e textos são cortados
+B: No PDF, a fonte real só sai com uma **extensão de fonte** (.jar com os .ttf) junto do sistema; sem ela, sai Helvetica e o texto pode ser cortado. Em **Relatório → Fontes…** dá para trocar por DejaVu Sans ou criar a extensão.
 P: a fonte sai diferente no pdf
 P: como usar arial no pdf
 P: o texto é cortado só no pdf
@@ -365,6 +518,8 @@ R: No PDF, o JasperReports só usa a fonte real quando ela vem numa **extensão 
 
 F: relatorio-novo
 A: relatório novo, assistente, modelos, ctrl+n, lista com grupos, ficha, salvar como modelo
+B: **Ctrl+N** abre o assistente: lista, lista com grupos, etiquetas, ficha ou em branco, com os campos lidos do SELECT. Pelo Aprendiz: *cria um relatório novo com grupos em paisagem*.
+C: cria um relatório novo
 P: como criar um relatório novo
 P: como criar um relatório a partir do select
 P: como salvar um cabeçalho padrão da empresa
@@ -373,22 +528,42 @@ R: **Arquivo → Novo… (Ctrl+N)**: Lista, Lista com grupos, Etiquetas, Ficha o
 
 F: pagina-orientacao
 A: paisagem, retrato, tamanho do papel, margens, configurar página, a4
+B: **Relatório → Configurar página**: papel, orientação e margens. Pelo Aprendiz: *põe o relatório em paisagem*.
+C: põe o relatório em paisagem
 P: como mudar o relatório para paisagem
 P: como mudar o tamanho do papel
 P: como ajustar as margens
+P: como imprimir em paisagem
+P: a folha precisa ficar deitada
+P: coloco em paisagem
+P: como deixar em paisagem
 R: **Relatório → Configurar página**: papel (A4, Carta, Ofício…), orientação e margens. O designer mostra a folha em tamanho real, com as margens em cinza e a área útil em azul. Pelo Aprendiz: *põe o relatório em paisagem*.
+
+F: titulo-relatorio
+A: título do relatório, mudar o título, nome do relatório, cabeçalho do relatório
+B: O título é o texto fixo da faixa **Título**: dois cliques nele e digite. Pelo Aprendiz: *muda o título para Vendas do mês*.
+P: como mudar o título do relatório
+P: como trocar o nome que aparece no topo do relatório
+P: onde fica o título do relatório
+R: O título é um **texto fixo** na faixa **Título** (sai uma vez, no início). Selecione e digite o novo texto (ou edite em **Propriedades**). O nome interno do relatório, usado no arquivo, fica nas opções do relatório (clique no fundo da folha).
+Pelo Aprendiz: *muda o título para Vendas do mês* troca o texto (e cria o título, se o relatório não tiver). Ctrl+Z desfaz.
 
 F: recuperar-jrxml
 A: recuperar jrxml, perdi o jrxml, só tenho o jasper, descompilar
+B: Abra o .jasper (ou **Arquivo → Recuperar .jrxml de um .jasper**): o JasperLivre tenta cada versão do JasperReports instalada e grava o .jrxml ao lado, já abrindo com a versão que funcionou.
 P: perdi o jrxml como recuperar
 P: como abrir um arquivo jasper
 P: dá para editar um relatório só com o jasper
 P: o fonte do relatório sumiu
 P: só tenho o jasper do relatório
+P: o cliente mandou só o jasper
+P: recebi só o arquivo jasper
+P: não tenho o fonte do relatório
 R: Use **Arquivo → Recuperar .jrxml de um .jasper**, ou simplesmente abra o .jasper. O JasperLivre tenta ler com cada versão do JasperReports instalada, grava o .jrxml ao lado (ou *nome-recuperado.jrxml*) e o abre já com a versão que funcionou. O resultado é equivalente ao original, sem os comentários e com o XML reformatado.
 
 F: comparar-versoes
 A: comparar versões, diferença entre relatórios, o que mudou no relatório, homologação
+B: **Arquivo → Comparar com…** mostra o que mudou entre o relatório aberto e outro .jrxml ou .jasper (+ adicionado, − removido, ≠ alterado); *Salvar relatório HTML* gera o anexo da homologação.
 P: como comparar duas versões do relatório
 P: como saber o que mudou no jrxml
 P: como gerar um relatório das alterações para homologação
@@ -396,23 +571,48 @@ R: **Arquivo → Comparar com…** compara o relatório aberto com outro .jrxml 
 
 F: atalhos
 A: atalhos de teclado, teclas, ctrl, f5, f6, f8, f9
+B: **F5** prévia, **F6** prévia real, **F8** conferir fórmulas, **F9** compilar, **Ctrl+F9** compilar tudo, **Ctrl+Z** desfazer e **F1** ajuda.
 P: quais os atalhos do jasperlivre
 P: qual a tecla para compilar
 P: como desfazer
 R: **Ctrl+N/O/S** novo, abrir, salvar · **Ctrl+Z / Ctrl+Y** desfazer, refazer · **Ctrl+C/X/V** copiar, recortar, colar (entre relatórios) · **Ctrl+D** duplicar · **F2** editar · **Ctrl+Shift+setas** alinhar · **F5** designer/prévia · **F6** prévia real · **F8** conferir fórmulas · **F9 / Ctrl+F9** compilar / compilar tudo · **Ctrl+W** fechar aba · **F1** ajuda.
+
+F: instalar
+A: instalar o jasperlivre, instalador, windows, linux, mac, macos, java, sem internet, deb, rpm, dmg
+Q: porque | o instalador traz o Java, o editor e as versões do JasperReports
+B: Baixe o instalador do seu sistema na página de versões do JasperLivre no GitHub (Windows, .deb, .rpm ou .dmg do macOS, experimental). Ele traz o Java e as versões do JasperReports: não precisa instalar nada antes, e funciona **sem internet**.
+P: como instalar o jasperlivre
+P: precisa instalar o java
+P: o jasperlivre funciona sem internet
+P: tem jasperlivre para mac
+P: como instalar no linux
+P: o mac diz que o aplicativo está danificado
+R: Baixe o instalador na **página de versões** do JasperLivre no GitHub:
+- **Windows 10/11**: o instalador `…-instalador-windows.exe`, para todos os usuários, com atalhos no Menu Iniciar e na Área de Trabalho;
+- **Debian, Ubuntu, Mint**: `jasperlivre_…_amd64.deb` (dois cliques, ou `sudo apt install ./jasperlivre_…_amd64.deb`);
+- **Fedora**: `jasperlivre-…x86_64.rpm` (`sudo dnf install ./…rpm`);
+- **macOS** (Apple Silicon, **experimental**): o `.dmg`; na primeira vez, abra pelo botão direito > **Abrir**. Se disser que está danificado: `xattr -dr com.apple.quarantine /Applications/JasperLivre.app`.
+O instalador traz **tudo** (o Java, o editor e as versões do JasperReports) e o programa funciona **sem internet**. Os `.jrxml` passam a abrir com o JasperLivre em dois cliques.
 
 # ======================================================================= com o Aprendiz
 
 F: aprendiz-no-jasperlivre
 A: aprendiz no jasperlivre, perguntar ao aprendiz, ponte jano, comandos
 Q: porque | pela Ponte Jano, o Aprendiz executa os pedidos no próprio editor
+B: Com o JasperLivre aberto, o botão **Perguntar ao Aprendiz** abre o assistente ao lado, e ele executa no editor: criar relatório, adicionar ou remover campo, trocar a consulta, agrupar, totalizar, numerar páginas, mudar o título, criar parâmetro, conferir as fórmulas e compilar. Cada mudança se desfaz com um Ctrl+Z.
+E: Diga *o que posso pedir aqui?* para ver as ações da versão aberta.
 P: o que o aprendiz faz no jasperlivre
 P: como usar o aprendiz com o jasperlivre
 P: que comandos posso pedir no jasperlivre
 P: o aprendiz consegue adicionar campo no relatório
-R: Com o JasperLivre aberto e o Aprendiz instalado, o botão **Perguntar ao Aprendiz** (canto direito da barra) abre o assistente ao lado, e ele executa no editor:
+P: como instalar o aprendiz pelo jasperlivre
+P: o aprendiz consegue agrupar o relatório
+P: o aprendiz soma a coluna para mim
+R: Com o JasperLivre aberto e o Aprendiz instalado, o botão **Perguntar ao Aprendiz** (canto direito da barra) abre o assistente ao lado, e ele executa no editor. Se o Aprendiz não estiver instalado, o botão oferece **Instalar o Aprendiz** (o editor baixa o instalador oficial e confere o SHA-256).
 - **criar**: *cria um relatório novo com grupos em paisagem* (pergunta o título e os campos);
-- **consultar**: *quais campos tem esse relatório?* e *por que a compilação falhou?*;
-- **editar** (0.13): *adiciona o campo valor decimal*, *remove o campo cidade*, *usa esta consulta: select ...* — cada pedido se desfaz com um Ctrl+Z;
-- **página e compilação**: *põe o relatório em paisagem*, *compila o relatório*.
-O que grava, apaga ou troca a consulta pede confirmação. *o que posso pedir aqui?* lista as ações da versão aberta.
+- **consultar**: *quais campos tem esse relatório?*, *por que a compilação falhou?* e *confere as fórmulas do relatório*;
+- **editar**: *adiciona o campo valor decimal*, *remove o campo cidade*, *usa esta consulta: select ...*;
+- **grupos e totais** (0.19): *agrupa o relatório por cliente*, *adiciona o total de valor* e *adiciona o total de valor por grupo*;
+- **página** (0.19): *numera as páginas*, *muda o título para Vendas do mês*, *cria o parâmetro data_inicial do tipo data* e *põe o relatório em paisagem*;
+- **compilar**: *compila o relatório*.
+Cada mudança se desfaz com um **Ctrl+Z**. O que grava, apaga ou troca a consulta pede confirmação. Nas dúvidas (Aprendiz 2.25 ou mais novo), a resposta pode trazer um botão com o pedido pronto. *o que posso pedir aqui?* lista as ações da versão aberta.

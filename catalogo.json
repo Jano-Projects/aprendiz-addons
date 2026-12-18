@@ -1,6 +1,6 @@
 {
   "formato": 2,
-  "gerado_em": "2026-12-18T15:27:12+00:00",
+  "gerado_em": "2026-12-18T16:52:00+00:00",
   "total": 42,
   "addons": [
     {
@@ -1384,9 +1384,9 @@
     {
       "id": "aplicacao-jasperlivre",
       "nome": "JasperLivre · dúvidas e uso",
-      "versao": "1.0.0",
+      "versao": "2.0.0",
       "autor": "Jano Projects",
-      "descricao": "Dúvidas de desenvolvedores, analistas de ERP e de quem mantém relatórios JasperReports sobre o JasperLivre: jrxml e jasper, versões do JasperReports, expressões, BigDecimal, campos nulos, grupos e totais, Página X de Y, sub-relatórios, listas, tabelas, gráficos, fontes no PDF, prévia real e erros de compilação. Tirado da ajuda do JasperLivre 0.13.",
+      "descricao": "Dúvidas de desenvolvedores, analistas de ERP e de quem mantém relatórios JasperReports sobre o JasperLivre: jrxml e jasper, versões do JasperReports e formato 7, parâmetros e filtros, expressões, BigDecimal, campos nulos, grupos e totais, Página X de Y, sub-relatórios, listas, tabelas, gráficos, fontes no PDF, prévia real, erros de compilação e instalação. Responde perguntas com várias partes e o caso de quem pergunta, com o pedido pronto para o editor. Tirado da ajuda do JasperLivre 0.19.",
       "licenca": "CC-BY-4.0",
       "site": null,
       "categoria": "Ferramentas do Projeto Jano",
@@ -1397,6 +1397,7 @@
         "jasperreports",
         "jrxml",
         "relatórios",
+        "parâmetros",
         "erp",
         "ponte jano"
       ],
@@ -1407,15 +1408,15 @@
         "memoria",
         "linguagem"
       ],
-      "versao_minima_app": "2.0.0",
-      "criado_com": "2.12.0",
+      "versao_minima_app": "2.26.0",
+      "criado_com": "2.26.0",
       "dependencias": [],
       "recomendado": {
         "busca": "hibrido",
         "resposta": "trabalhada",
         "acerto": 1.0
       },
-      "conhecimentos": 41,
+      "conhecimentos": 44,
       "verbetes": 0,
       "palavras": [],
       "traducoes": [],
@@ -1426,9 +1427,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/aplicacao-jasperlivre.aprendiz",
-      "tamanho": 12452,
-      "sha256": "fd65c53967626f4c2770b9b2d6e9b1ebc821b6e4f40f0b208bf2431872c8161b",
-      "atualizado_em": "2026-12-04",
+      "tamanho": 17606,
+      "sha256": "a52319290141834594b1c5870f4ed39da36d26caec9064b8bf018aed3b2cf333",
+      "atualizado_em": "2026-12-18",
       "amostra": [
         {
           "pergunta": "qual a diferença entre jrxml e jasper",
@@ -1444,11 +1445,11 @@
         },
         {
           "pergunta": "onde ficam as versões importadas do jasperreports",
-          "conteudo": "Na pasta do usuário: **%APPDATA%\\JasperLivre** no Windows e **~/.config/jasperlivre** no Linux. Os modelos de relatório salvos por você ficam em **.jasperlivre/modelos**, também na pasta do usuário."
+          "conteudo": "Na pasta do usuário: **%APPDATA%\\JasperLivre** no Windows, **~/.config/jasperlivre** no Linux e **~/Library/Application Support/JasperLivre** no macOS. Os modelos de relatório salvos por você ficam em **.jasperlivre/m…"
         },
         {
           "pergunta": "o jasperlivre edita relatórios do jasperreports 7",
-          "conteudo": "Relatórios no formato do **JasperReports 7** podem ser editados na aba **XML**, mas o designer visual ainda trabalha só com o formato **6.x**. A compilação, a conferência e a prévia usam a versão escolhida na barra."
+          "conteudo": "Desde a 0.17, relatórios no formato do **JasperReports 7** (`<element kind=\"...\">`) abrem no **designer**, nos painéis e na conferência das fórmulas, como os do formato 6, e são **gravados de volta no formato 7**.\n- T…"
         },
         {
           "pergunta": "como é a tela do jasperlivre",
