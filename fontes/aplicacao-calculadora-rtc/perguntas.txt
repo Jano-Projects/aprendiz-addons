@@ -1,10 +1,10 @@
 # Calculadora RTC Fácil · dúvidas e uso
-# Respostas tiradas da documentação da Calculadora RTC Fácil 2.0.0 (docs/ do repositório calculadora-rtc-facil).
-# Alíquotas, prazos e votações são da situação em 17/12/2026: quando mudarem, sai uma versão nova deste addon.
+# Respostas tiradas da documentação da Calculadora RTC Fácil 2.1.0 (docs/ do repositório calculadora-rtc-facil).
+# Alíquotas, prazos e votações são da situação em 18/12/2026: quando mudarem, sai uma versão nova deste addon.
 # Quem calcula é a calculadora: para um número de um produto, peça a ela pelo Aprendiz no modo ferramenta.
 #
 # Para o raciocínio do Aprendiz 2.24 (docs/guias/addons.md do aprendiz-dev):
-#   B: resposta breve (pergunta com várias partes)   E: próximo passo na tela
+#   B: resposta breve (pergunta com várias partes)   E: próximo passo na tela   C: pedido pronto para a calculadora
 #   D: dado do caso e como a pessoa o diz            S: regra que só vale com aqueles dados
 
 # ======================================================================= a reforma, para usar a calculadora
@@ -14,6 +14,7 @@ A: reforma tributária, tributos novos, cbs, ibs, imposto seletivo, iva dual
 Q: definicao | CBS e IBS formam o IVA dual, que incide sobre o valor da operação com crédito do que foi pago antes
 Q: consequencia | o cupom soma só os tributos novos; Comparar datas mostra os antigos ao lado | -> so-tributos-novos
 B: A **CBS** (da União) substitui PIS e Cofins; o **IBS** (do estado e do município de destino) substitui ICMS e ISS; o **Imposto Seletivo** (da União) incide uma vez sobre produtos prejudiciais à saúde ou ao meio ambiente.
+C: compara o imposto [de {produto}] [de {origem}] [para {destino}] entre hoje e {data}[, para {cliente}][, quem vende: {quem}]
 P: o que muda com a reforma tributária
 P: quais são os tributos novos da reforma
 P: o que é cbs e ibs
@@ -37,6 +38,7 @@ Q: porque | a troca é gradual para estados, municípios e empresas se adaptarem
 Q: consequencia | a mesma nota dá resultados diferentes conforme a data | -> data-define-regras
 B: **2026:** teste, com CBS de 0,9% e IBS de 0,1%, e os antigos inteiros. **2027 e 2028:** a CBS cheia substitui PIS e Cofins, o IPI é zerado (com exceção na Zona Franca) e começa o Imposto Seletivo. **2029 a 2032:** o IBS sobe e ICMS e ISS caem 10% ao ano. **2033:** IBS cheio, sem ICMS nem ISS.
 E: Em *Comparar datas*, clique em **Ver ano a ano (2026 a 2033)** para ver a sua venda em cada ano. Os anos que dependem de estimativa vêm marcados.
+C: mostra o ano a ano de {produto} [de {origem}] [para {destino}][, para {cliente}]
 P: qual o cronograma da reforma tributária
 P: quando acaba o pis e a cofins
 P: quando acaba o icms
@@ -81,7 +83,7 @@ P: quantos por cento é a cbs
 P: a cbs do ano que vem já foi aprovada
 P: se o senado mudar a alíquota a calculadora atualiza
 P: quem define a alíquota da cbs
-R: Situação em 17/12/2026, pela documentação da calculadora (versão 2.0.0):
+R: Situação em 18/12/2026, pela documentação da calculadora (versão 2.1.0):
 - Em **28/10/2026**, o TCU calculou a referência da CBS para 2027 em 11,3%, mas quem fixa é o Senado: em **09/12/2026**, ele a fixou em **10,5%** (Projeto de Resolução 76/2026).
 - Em 2027 e 2028 a CBS cobrada é a referência **menos 0,1 ponto** (LC 214, art. 347): **10,4%**, que é o valor que a tela preenche em 2027.
 - O Senado fixa a referência a cada ano. A de 2028 ainda não existe: a tela usa 10,4% e marca como **estimativa**; de 2029 em diante, 10,5%, também como estimativa.
@@ -112,6 +114,7 @@ Q: porque | cada estado e município ainda vai fixar a sua alíquota, ou usar a 
 Q: parte-de | é uma das alíquotas que a tela preenche para simular | -> simulado
 B: O IBS de 2029 em diante é **estimativa**, não é oficial: parte de uma alíquota cheia de **18,7%** (Resolução CGIBS 14/2026), em degraus de 10% ao ano até 2033, e a divisão entre estado e município é hipótese da ferramenta. Serve para ver a direção da mudança, não para formar preço.
 E: Se souber a alíquota do seu local, informe-a em **Alíquotas próprias**, no painel *De onde sai e para onde vai*: ela vale sobre a estimativa e fica guardada no navegador.
+C: mostra o ano a ano de {produto} [de {origem}] [para {destino}][, para {cliente}]
 P: o ibs de 2029 é oficial
 P: de onde vem o ibs de 2029
 P: qual a alíquota do ibs em 2033
@@ -171,6 +174,7 @@ Q: porque | em 2027 a CBS substitui o PIS e a Cofins, que saem do preço ao mesm
 Q: regra | o aumento líquido de verdade em 2027 é o Imposto Seletivo | -> imposto-seletivo
 B: Não é aumento de preço. Em 2026 a CBS é só um teste de 0,9%; em 2027 ela vai a 10,4% porque **substitui o PIS e a Cofins**, que saem do preço ao mesmo tempo. Compare a linha **Todos os tributos**, que soma os antigos e os novos, e não só a CBS.
 E: Em *Comparar datas*, olhe a linha **Todos os tributos** do quadro *Tributos antigos e novos, lado a lado*.
+C: compara o imposto [de {produto}] [de {origem}] [para {destino}] entre hoje e {data}[, para {cliente}][, quem vende: {quem}]
 P: a comparação 2026 x 2027 mostra que os preços vão subir dez vezes
 P: por que 2027 tem muito mais tributo que 2026
 P: comparar datas mostra aumento de preço
@@ -192,6 +196,7 @@ S: regime=presumido; atividade=servico; ano>=2027 | É o caso em que a troca mai
 S: regime=real; ano>=2027 | No comércio do lucro real, 2027 tende a mudar pouco: a CBS de 10,4% sobre a base sem ICMS fica perto do PIS/Cofins de **9,25%**.
 B: Depende do produto, de quem vende e do ano. Em 2027, o comércio do lucro real tende a mudar pouco (CBS de 10,4% no lugar de PIS/Cofins de **9,25%**); serviços do lucro presumido e produtos do Imposto Seletivo tendem a subir; a cesta básica tende a cair ou ficar estável. O teste maior vem de 2029 a 2033.
 E: Simule os seus itens em *Antes e depois*, que dá o **preço estimado**.
+C: compara o imposto [de {produto}] [de {origem}] [para {destino}] entre hoje e {data}[, para {cliente}][, quem vende: {quem}]
 P: os preços vão subir ou cair depois da reforma
 P: o que fica mais caro com a reforma
 P: serviços vão ficar mais caros
@@ -223,6 +228,14 @@ D: produto=seletivo | produto do Imposto Seletivo | cerveja, refrigerante, cigar
 S: produto=seletivo; quem=industria | O **Imposto Seletivo** (da União) é seu: a indústria paga uma única vez, sobre o preço de fábrica, a partir de 2/2/2027. Cerveja de malte paga 4,2% e bebida açucarada, 2,6%. Ele entra na base da CBS, do IBS e do ICMS.
 S: produto=seletivo; quem=comercio | No comércio, você **não recolhe** o Imposto Seletivo: ele é cobrado uma única vez, na indústria ou no importador, e chega embutido no seu custo.
 B: O Imposto Seletivo incide sobre bebidas açucaradas (**2,6%**), cervejas de malte (**4,2%**), vinhos (8%), destilados (24%), cigarros, veículos e outros, pelas alíquotas de 2027 da MP 1.399/2026, que ainda precisa virar lei. Vale a partir de 2 de fevereiro de 2027.
+C: compara o imposto [de {produto}] [de {origem}] [para {destino}] entre hoje e {data}[, para {cliente}][, quem vende: {quem}]
+D: item=cerveja | - | cerveja, cervejas
+D: item=refrigerante | - | refrigerante, refrigerantes
+D: item=vinho | - | vinho, vinhos
+D: item=cachaca | - | cachaca
+D: item=cigarro | - | cigarro, cigarros
+D: item=uisque | - | uisque
+D: item=vodca | - | vodca
 P: qual alíquota de imposto seletivo devo usar
 P: qual a alíquota do imposto seletivo da cerveja
 P: quanto é o imposto seletivo do refrigerante
@@ -235,7 +248,7 @@ P: e se a medida provisória do imposto seletivo não virar lei
 P: a lei do imposto seletivo pode não ser aprovada
 P: vinho paga quanto de seletivo
 P: a tela preenche a alíquota do seletivo para mim
-R: Situação em 17/12/2026: as alíquotas de **2027** são as da **Medida Provisória 1.399/2026**, em geral equivalentes às do IPI atual. Exemplos: bebidas açucaradas **2,6%**; cervejas de malte **4,2%**; vinhos e outras fermentadas **8%**; vermutes **12%**; cachaça **20%**; destilados (uísque, vodca, gim) **24%**; cigarros 66,7% sobre o valor de referência mais um valor fixo por maço; bens minerais **zero** até o fim de 2027.
+R: Situação em 18/12/2026: as alíquotas de **2027** são as da **Medida Provisória 1.399/2026**, em geral equivalentes às do IPI atual. Exemplos: bebidas açucaradas **2,6%**; cervejas de malte **4,2%**; vinhos e outras fermentadas **8%**; vermutes **12%**; cachaça **20%**; destilados (uísque, vodca, gim) **24%**; cigarros 66,7% sobre o valor de referência mais um valor fixo por maço; bens minerais **zero** até o fim de 2027.
 A tela já preenche **2,6%** (NCM 2202.10.00) e **4,2%** (cervejas, 2203). Nos outros produtos, a alíquota depende de detalhes que o NCM não diz (teor alcoólico, porte do produtor, características do veículo), e você informa. A MP precisa ser convertida em lei; confira o texto oficial para o seu produto.
 
 F: is-janeiro
@@ -256,6 +269,7 @@ D: quem=industria | é a indústria | gente fabrica, nos fabricamos, nossa fabri
 D: quem=comercio | é o comércio | minha loja, uma loja, meu mercadinho, meu mercado, minha padaria, sou comercio, sou varejista, sou atacadista, eu revendo, meu comercio
 B: O Imposto Seletivo é cobrado **uma única vez**, na venda da **indústria ou do importador**, sobre o preço de fábrica. O comércio não o recolhe: ele vem embutido no custo.
 E: Para simular uma compra no comércio, use *Antes e depois* com "Quem vende: comércio".
+C: compara o imposto [de {produto}] [de {origem}] [para {destino}] entre hoje e {data}[, para {cliente}][, quem vende: {quem}]
 P: o imposto seletivo é cobrado no comércio
 P: quem paga o imposto seletivo
 P: por que informar is trata a venda como da indústria
@@ -281,6 +295,7 @@ D: papel=vendedor | - | compra de mim, compram de mim, vendo, vende, vendemos, v
 D: papel=comprador | - | compra de fornecedor, compra do fornecedor, comprei, compro, compramos, comprando
 B: **CBS** e **Imposto Seletivo**: União. **IBS**: estado e município de destino. **ICMS** (até 2032): estado de origem, mais o DIFAL ao estado de destino na venda a consumidor final. **ISS** (até 2032): em regra, município de quem presta.
 E: Em *Calcular nota*, informe origem e destino em **De onde sai e para onde vai**; o painel diz de quem é cada tributo.
+C: compara o imposto [de {produto}] [de {origem}] [para {destino}] entre hoje e {data}[, para {cliente}][, quem vende: {quem}]
 P: vendo para outro estado o que muda
 P: quais tributos incidem numa venda entre estados
 P: para quem vai cada tributo
@@ -314,6 +329,7 @@ S: finalidade=uso; papel=comprador | Na compra de outro estado para **uso, consu
 S: estados>=2; cliente=consumidor | Como o cliente é consumidor final de outro estado, há **DIFAL** até 2032: quem vende paga ao estado de destino (empresa do Simples não recolhe). Em 2033, ICMS e DIFAL acabam, e ficam CBS e **IBS** (mais o Imposto Seletivo, se o produto for sujeito a ele).
 S: rota=interestadual; cliente=consumidor | Como o cliente é consumidor final de outro estado, há **DIFAL** até 2032: quem vende paga ao estado de destino (empresa do Simples não recolhe). Em 2033, ICMS e DIFAL acabam, e ficam CBS e **IBS** (mais o Imposto Seletivo, se o produto for sujeito a ele).
 B: Na venda a **consumidor final** de outro estado, quem paga o DIFAL é o **vendedor**, ao estado de destino. Na compra para **uso, consumo ou ativo**, é o **comprador**, fora da nota. Na compra para revenda, não há. Ele existe até **2032** e acaba com o ICMS.
+C: compara o imposto [de {produto}] [de {origem}] [para {destino}] entre hoje e {data}[, para {cliente}][, quem vende: {quem}]
 P: quem paga o difal
 P: o que é difal
 P: até quando existe o difal
@@ -361,6 +377,7 @@ S: uf=RJ | No **Rio de Janeiro**, a tela já soma o fundo de pobreza de 2% à al
 S: uf=MS | Em **MS**, a alíquota geral do ICMS é 17% e passa a **19%** em 11/03/2027 (Lei 6.666/2026). A tela já troca na data certa.
 B: O ICMS é do estado de quem vende, pela alíquota **geral** daquele estado na data da operação. Mudando a origem, mudam a alíquota interna, a interestadual e a posição do estado sobre CBS e IBS na base. Benefícios e reduções por produto a tela não conhece.
 E: Troque a **Origem** em *De onde sai e para onde vai* e compare o resultado.
+C: compara o imposto [de {produto}] [de {origem}] [para {destino}] entre hoje e {data}[, para {cliente}][, quem vende: {quem}]
 P: qual icms a calculadora usa
 P: o que muda no icms se eu mudar de estado
 P: a calculadora conhece o icms reduzido do meu produto
@@ -401,6 +418,17 @@ F: beneficios
 A: cesta básica, alíquota zero, redução de 60%, anexos da lc 214, 200003, 000001
 Q: regra | os anexos da LC 214 listam produtos e serviços com tratamento favorecido, cada um ligado a classificações
 Q: exemplo-de | cesta básica é redução de 100%, alimentos e higiene são redução de 60%
+D: item=arroz | - | arroz
+D: item=feijao | - | feijao
+D: item=leite | - | leite
+D: item=cafe | - | cafe
+D: item=acucar | - | acucar
+D: item=pao | - | pao
+D: item=carne | - | carne
+D: item=oleo-de-soja | - | oleo de soja
+D: item=farinha | - | farinha
+D: item=ovos | - | ovo, ovos
+D: item=medicamento | - | medicamento, remedio
 P: qual a classificação da cesta básica
 P: quais produtos têm alíquota zero
 P: quais produtos têm redução de 60%
@@ -589,6 +617,7 @@ Q: consequencia | cada item sai como Confere, Diverge, Erro, Sem destaque, Valor
 Q: regra | a data das regras pode ser diferente da data de emissão | -> regras-da-conferencia
 B: Emita **notas de teste** em **homologação**, já com as alíquotas de 2027, abra os XMLs em *Conferir NF-e* e clique em **Conferir com a calculadora oficial**. Corrija o que aparecer como *Diverge* ou *Erro* e veja também o quadro **Outros pontos da nota**.
 E: Guarde a **planilha (CSV)** de cada rodada e anote a **versão do motor**: só compare resultados da mesma versão.
+C: resume a conferência da nota
 P: como confiro se meu sistema emissor calcula a cbs e o ibs certo
 P: como homologar o erp na reforma tributária
 P: como homologar o erp para janeiro de 2027
@@ -617,6 +646,7 @@ S: ambiente=homologacao; ano=2026 | Uma nota de **homologação** emitida em 202
 S: ambiente=producao | Em nota de **produção**, a data das regras **nunca muda sozinha**: vale a **data de emissão**. Uma nota de 2026 com alíquota de 2027 diverge, e a tela só mostra um aviso.
 B: A conferência usa a data de **Regras usadas na conferência**. No *Automático*, é a **data de emissão**; em nota de **homologação** com alíquotas do ano seguinte, é o primeiro dia útil dele (04/01/2027). Em **produção**, a data nunca muda sozinha. A SEFAZ valida sempre pela emissão.
 E: Em **Regras usadas na conferência**, veja qual data foi usada; escolha *Outra data* para testar pelas regras de 2027.
+C: resume a conferência da nota
 P: minha nota de teste de 2026 tem alíquota de 2027 por que ela confere
 P: por que a nota de teste emitida em dezembro diverge
 P: qual data a conferência usa
@@ -638,6 +668,7 @@ A: outros pontos da nota, corrigir ou confirmar, vitem, vnftot, vnf, total da no
 Q: diferente-de | esses pontos são conferidos pela tela, não pela calculadora oficial | -> limites-conferencia
 B: O quadro **Outros pontos da nota** compara **vItem**, **vNFTot**, vNF e valor líquido (NT 2026.008), os totais, o ICMS, o DIFAL, o PIS/Cofins e o IPI fora de hora e o **valor cobrado**. *Corrigir* é regra publicada; *Confirmar* depende do fiscal: é o caso de quanto cobrar do cliente.
 E: Em *Conferir NF-e*, leia **Outros pontos da nota** e leve os itens *Confirmar* ao fiscal.
+C: resume a conferência da nota
 P: o que são os outros pontos da nota
 P: o que é vnftot e vitem
 P: por que o total da nota não soma a cbs e o ibs
@@ -689,6 +720,7 @@ F: situacoes-conferencia
 A: confere, diverge, erro, sem destaque, valor do simples, não se aplica
 Q: regra | diferenças de até 1 centavo contam como arredondamento | -> um-centavo
 B: **Diverge** quer dizer que algum valor ou a classificação da nota é diferente do oficial: é um sinal para investigar, não um erro certo. Até 1 centavo conta como *Confere*.
+C: resume a conferência da nota
 P: o que significa diverge na conferência
 P: o que significa sem destaque
 P: o que significa valor do simples na conferência
@@ -712,6 +744,7 @@ F: limites-conferencia
 A: o que a conferência não pega, o que a conferência não confere, limites da conferência, diferimento, crédito presumido, compra governamental
 Q: porque | CBS, IBS e IS são conferidos pela calculadora oficial; o resto, pela tela, com limites
 B: Ela **não pega**: ICMS com redução, diferimento ou desoneração; totais de importação e de serviços; o evento do Simples dentro do DAS; e o que a calculadora oficial não calcula, como devolução de tributo. E a SEFAZ valida pela data de emissão, com outras regras além do cálculo.
+C: resume a conferência da nota
 P: o que a conferência de nf-e não confere
 P: a conferência confere diferimento
 P: por que uma nota certa aparece como diverge
@@ -824,6 +857,7 @@ A: comparar datas, diferença entre comparar datas e antes e depois, qual aba us
 Q: diferente-de | Antes e depois parte do preço de hoje, com os tributos embutidos | -> antes-e-depois
 B: **Comparar datas** parte do **valor líquido** (sem tributos) e mostra o que sai, o que fica e o que entra em duas datas. **Antes e depois** parte do **preço de hoje**, com os tributos embutidos, e chega ao **preço estimado**. **Ver ano a ano** mostra 2026 a 2033, com os anos de estimativa marcados. Para mostrar impacto no preço, use **Antes e depois**; para explicar a troca dos tributos, *Comparar datas*.
 E: Em *Antes e depois*, escolha quem vende, ajuste as alíquotas que a empresa aplica e use **Imprimir ou salvar PDF**: as premissas vão junto.
+C: compara o imposto [de {produto}] [de {origem}] [para {destino}] entre hoje e {data}[, para {cliente}][, quem vende: {quem}]
 P: qual a diferença entre comparar datas e antes e depois
 P: qual aba eu uso para ver o impacto no preço
 P: como funciona a aba comparar datas
@@ -1004,12 +1038,14 @@ P: como usar o aprendiz com a calculadora rtc
 P: que comandos posso pedir na calculadora
 P: o aprendiz consegue adicionar itens na nota
 R: Com a Calculadora RTC Fácil aberta e o Aprendiz instalado, o botão **Perguntar ao Aprendiz** abre o assistente ao lado. Nele você pode:
-- **comparar datas**: *qual a diferença de imposto do chocolate entre hoje e 01/03/2027* (se o produto tiver mais de um NCM, aparecem as opções);
+- **comparar datas**: *qual a diferença de imposto do chocolate entre hoje e 01/03/2027* (se o produto tiver mais de um NCM, aparecem as opções). Desde a calculadora 2.1, com os tributos antigos e os novos, e com origem, destino e quem compra: *compara o imposto da cerveja de SP para BA entre hoje e 01/03/2027, para consumidor final*;
+- **ver o ano a ano**: *mostra o ano a ano do café*, de 2026 a 2033 (calculadora 2.1);
+- **resumir a conferência da NF-e aberta**: *resume a conferência da nota* (calculadora 2.1);
 - **calcular um item numa data**: *calcula o café em 01/07/2027*, já com as alíquotas de referência (1.11);
 - **montar a nota**: *adiciona o chocolate na nota com valor 12,50* ou *inclui o 0901.21.00 na nota*, e depois *calcula a nota* (1.11);
 - **ver a nota da tela**: *resume a nota* (1.10);
 - **procurar um código**: *qual o ncm do café*;
-- **tirar dúvidas**, inclusive contando o seu caso: *sou do Simples e vendo para empresas, compensa recolher por fora? E o que muda na nota?* (Aprendiz 2.24).
+- **tirar dúvidas**, inclusive contando o seu caso: *sou do Simples e vendo para empresas, compensa recolher por fora? E o que muda na nota?* (Aprendiz 2.24). Quando a dúvida tem um cálculo por trás, a resposta traz um botão com o pedido já preenchido com o seu caso (Aprendiz 2.25).
 *o que posso pedir aqui?* lista as ações da versão aberta. A nota que estava na tela fica guardada quando o Aprendiz a troca, e o botão **Restaurar a nota anterior** a devolve.
 Para números de um produto, prefira pedir o cálculo: os valores vêm da calculadora oficial, não deste addon.
 
@@ -1103,6 +1139,7 @@ F: antigos-x-novos
 A: diferença entre icms e ibs, diferença entre pis e cbs, icms e ibs juntos, dois impostos ao mesmo tempo, ipi e imposto seletivo
 Q: porque | a troca é em degraus: de 2029 a 2032, um sobe enquanto o outro cai | -> cronograma
 B: O **IBS** substitui o **ICMS** (e o ISS). O ICMS é do estado de origem e calculado por dentro; o IBS é do destino, por fora e com crédito amplo. Eles convivem até 2032 porque a troca é em degraus: de **2029** a 2032 o IBS sobe e o ICMS cai 10% ao ano, e em 2033 fica só o IBS.
+C: compara o imposto [de {produto}] [de {origem}] [para {destino}] entre hoje e {data}[, para {cliente}][, quem vende: {quem}]
 P: qual a diferença entre icms e ibs
 P: qual a diferença entre pis cofins e cbs
 P: por que icms e ibs aparecem juntos na nota

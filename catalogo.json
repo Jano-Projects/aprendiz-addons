@@ -1,6 +1,6 @@
 {
   "formato": 2,
-  "gerado_em": "2026-12-17T19:49:47+00:00",
+  "gerado_em": "2026-12-18T15:27:12+00:00",
   "total": 42,
   "addons": [
     {
@@ -1054,9 +1054,9 @@
     {
       "id": "aplicacao-calculadora-rtc",
       "nome": "Calculadora RTC Fácil · dúvidas e uso",
-      "versao": "2.0.0",
+      "versao": "2.1.0",
       "autor": "Jano Projects",
-      "descricao": "Dúvidas de contadores, analistas fiscais e de ERP e desenvolvedores sobre a Calculadora RTC Fácil 2.0 e a Reforma Tributária do Consumo: CBS, IBS, Imposto Seletivo, tributos antigos e novos, venda entre estados, DIFAL, ISS, Simples Nacional, classificação, conferência de NF-e, erros, API e instalação. Responde perguntas com várias partes e o caso de quem pergunta. Informações de 17/12/2026.",
+      "descricao": "Dúvidas de contadores, analistas fiscais e de ERP e desenvolvedores sobre a Calculadora RTC Fácil 2.1 e a Reforma Tributária do Consumo: CBS, IBS, Imposto Seletivo, tributos antigos e novos, venda entre estados, DIFAL, ISS, Simples Nacional, classificação, conferência de NF-e, erros, API e instalação. Responde perguntas com várias partes e o caso de quem pergunta. Informações de 18/12/2026.",
       "licenca": "CC-BY-4.0",
       "site": null,
       "categoria": "Ferramentas do Projeto Jano",
@@ -1079,8 +1079,8 @@
         "memoria",
         "linguagem"
       ],
-      "versao_minima_app": "2.24.0",
-      "criado_com": "2.24.0",
+      "versao_minima_app": "2.25.0",
+      "criado_com": "2.25.0",
       "dependencias": [],
       "recomendado": {
         "busca": "hibrido",
@@ -1098,9 +1098,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/aplicacao-calculadora-rtc.aprendiz",
-      "tamanho": 32839,
-      "sha256": "e01f0acbebdc995f6d2e65c88d733214f8692c1fd713f799d3f496cd8d9465a7",
-      "atualizado_em": "2026-12-17",
+      "tamanho": 33490,
+      "sha256": "413934f9ef99fb701fced8f0a4edc19958e15fe0f53ae2a82a281bc2454bbcfd",
+      "atualizado_em": "2026-12-18",
       "amostra": [
         {
           "pergunta": "o que muda com a reforma tributária",
@@ -1112,7 +1112,7 @@
         },
         {
           "pergunta": "qual a alíquota da cbs em 2027",
-          "conteudo": "Situação em 17/12/2026, pela documentação da calculadora (versão 2.0.0):\n- Em **28/10/2026**, o TCU calculou a referência da CBS para 2027 em 11,3%, mas quem fixa é o Senado: em **09/12/2026**, ele a fixou em **10,5%*…"
+          "conteudo": "Situação em 18/12/2026, pela documentação da calculadora (versão 2.1.0):\n- Em **28/10/2026**, o TCU calculou a referência da CBS para 2027 em 11,3%, mas quem fixa é o Senado: em **09/12/2026**, ele a fixou em **10,5%*…"
         },
         {
           "pergunta": "por que o resultado de 2027 aparece como simulado",
