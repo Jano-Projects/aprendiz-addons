@@ -1,6 +1,6 @@
 {
   "formato": 2,
-  "gerado_em": "2026-12-15T12:24:46+00:00",
+  "gerado_em": "2026-12-17T19:49:47+00:00",
   "total": 42,
   "addons": [
     {
@@ -284,9 +284,9 @@
       "recomendado": {
         "busca": "hibrido",
         "resposta": "trabalhada",
-        "acerto": 1.0
+        "acerto": 0.992
       },
-      "conhecimentos": 35,
+      "conhecimentos": 37,
       "verbetes": 0,
       "palavras": [],
       "traducoes": [],
@@ -1054,9 +1054,9 @@
     {
       "id": "aplicacao-calculadora-rtc",
       "nome": "Calculadora RTC Fácil · dúvidas e uso",
-      "versao": "1.2.1",
+      "versao": "2.0.0",
       "autor": "Jano Projects",
-      "descricao": "Dúvidas de contadores, analistas fiscais e de ERP e desenvolvedores sobre a Calculadora RTC Fácil e a Reforma Tributária do Consumo: CBS, IBS, Imposto Seletivo, transição, Simples Nacional, classificação tributária, conferência de NF-e, centavos, erros, API e instalação. Tirado da documentação da Calculadora 1.9, com os comandos do Aprendiz até a 1.11; informações datadas de 4/12/2026.",
+      "descricao": "Dúvidas de contadores, analistas fiscais e de ERP e desenvolvedores sobre a Calculadora RTC Fácil 2.0 e a Reforma Tributária do Consumo: CBS, IBS, Imposto Seletivo, tributos antigos e novos, venda entre estados, DIFAL, ISS, Simples Nacional, classificação, conferência de NF-e, erros, API e instalação. Responde perguntas com várias partes e o caso de quem pergunta. Informações de 17/12/2026.",
       "licenca": "CC-BY-4.0",
       "site": null,
       "categoria": "Ferramentas do Projeto Jano",
@@ -1079,15 +1079,15 @@
         "memoria",
         "linguagem"
       ],
-      "versao_minima_app": "2.0.0",
-      "criado_com": "2.21.0",
+      "versao_minima_app": "2.24.0",
+      "criado_com": "2.24.0",
       "dependencias": [],
       "recomendado": {
-        "busca": "fuzzy",
+        "busca": "hibrido",
         "resposta": "trabalhada",
         "acerto": 1.0
       },
-      "conhecimentos": 40,
+      "conhecimentos": 60,
       "verbetes": 0,
       "palavras": [],
       "traducoes": [],
@@ -1098,9 +1098,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/aplicacao-calculadora-rtc.aprendiz",
-      "tamanho": 15450,
-      "sha256": "4a112363dfba4a873b6c42e408c11d2d5a466fcd4dd2a9a0a990d3076a47cc53",
-      "atualizado_em": "2026-12-10",
+      "tamanho": 32839,
+      "sha256": "e01f0acbebdc995f6d2e65c88d733214f8692c1fd713f799d3f496cd8d9465a7",
+      "atualizado_em": "2026-12-17",
       "amostra": [
         {
           "pergunta": "o que muda com a reforma tributária",
@@ -1112,19 +1112,19 @@
         },
         {
           "pergunta": "qual a alíquota da cbs em 2027",
-          "conteudo": "Situação em 10/12/2026, pela documentação da calculadora (versão 1.14.0):\n- Em **28/10/2026**, o TCU calculou a referência da CBS para 2027 em 11,3%, mas quem fixa é o Senado: em **09/12/2026**, ele a fixou em **10,5%…"
+          "conteudo": "Situação em 17/12/2026, pela documentação da calculadora (versão 2.0.0):\n- Em **28/10/2026**, o TCU calculou a referência da CBS para 2027 em 11,3%, mas quem fixa é o Senado: em **09/12/2026**, ele a fixou em **10,5%*…"
         },
         {
           "pergunta": "por que o resultado de 2027 aparece como simulado",
           "conteudo": "**Calculado** usa só dados da base oficial (2026). **Simulado** usa alíquotas que você informou (2027 em diante): a partir de 2027 a calculadora oficial **exige** que as alíquotas sejam informadas e marca o resultado …"
         },
         {
-          "pergunta": "por que uma nota de 2026 mostra só centavos de tributo",
-          "conteudo": "Porque 2026 é o **ano de teste**: CBS de 0,9% e IBS de 0,1%, e itens com benefício (como a cesta básica) zeram até isso. A tela também não mostra PIS, Cofins, ICMS, ISS nem IPI, que continuam valendo integralmente em …"
+          "pergunta": "o ibs de 2029 é oficial",
+          "conteudo": "De **2029 em diante**, o IBS que a tela preenche é uma **estimativa**, marcada como tal: 18,7% de alíquota cheia (Resolução CGIBS 14/2026), em degraus de 10% ao ano até 2033. A divisão entre a parte do estado e a do m…"
         },
         {
-          "pergunta": "por que a calculadora não mostra o icms",
-          "conteudo": "O total do cupom soma apenas **CBS, IBS e Imposto Seletivo**. PIS, Cofins, ICMS, ISS e IPI não aparecem, porque a calculadora oficial não os calcula. Não leia o cupom como \"o imposto do produto\" nem como variação de p…"
+          "pergunta": "por que uma nota de 2026 mostra só centavos de tributo",
+          "conteudo": "Porque 2026 é o **ano de teste**: CBS de 0,9% e IBS de 0,1%, e itens com benefício (como a cesta básica) zeram até isso. O cupom também não mostra PIS, Cofins, ICMS, ISS nem IPI, que continuam valendo integralmente em…"
         }
       ]
     },
@@ -1204,7 +1204,7 @@
     {
       "id": "compreensao-portugues",
       "nome": "Compreensão do português",
-      "versao": "2.1.2",
+      "versao": "2.1.3",
       "autor": "Jano Projects",
       "descricao": "A raiz da conversa do Aprendiz: entende o tipo de pergunta (o que é, como fazer, onde fica…), junta tudo o que você ensinou sobre um assunto (\"o que você sabe sobre o carro?\"), entende expressões e formas irregulares (\"fui\", \"fiz\" → ser, fazer), responde sobre si mesmo e, quando não sabe algo, indica o addon da loja que sabe. Traz um léxico com mais de 300 mil palavras. Lemas derivados de lemmatization-lists, de Michal Měchura (ODbL).",
       "licenca": "ODbL-1.0",
@@ -1228,7 +1228,7 @@
         "compreensao"
       ],
       "versao_minima_app": "2.6.0",
-      "criado_com": "2.12.0",
+      "criado_com": "2.24.0",
       "dependencias": [],
       "recomendado": null,
       "conhecimentos": 0,
@@ -1247,9 +1247,9 @@
       },
       "norma": null,
       "arquivo": "addons/compreensao-portugues.aprendiz",
-      "tamanho": 861872,
-      "sha256": "098eac5596d303a9f7249585c55660bcbedf4067214e17d108e05a3be1637c70",
-      "atualizado_em": "2026-12-04",
+      "tamanho": 862219,
+      "sha256": "c797d3dc051cccc73c7846e7bd272d0911eea42624a9b8162957b534077f55be",
+      "atualizado_em": "2026-12-17",
       "amostra": []
     },
     {
@@ -3538,7 +3538,7 @@
       "recomendado": {
         "busca": "hibrido",
         "resposta": "trabalhada",
-        "acerto": 0.993
+        "acerto": 1.0
       },
       "conhecimentos": 37,
       "verbetes": 0,
