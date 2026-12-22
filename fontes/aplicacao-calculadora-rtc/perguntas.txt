@@ -1,5 +1,5 @@
 # Calculadora RTC Fácil · dúvidas e uso
-# Respostas tiradas da documentação da Calculadora RTC Fácil 2.1.0 (docs/ do repositório calculadora-rtc-facil).
+# Respostas tiradas da documentação da Calculadora RTC Fácil 2.2.0 (docs/ do repositório calculadora-rtc-facil).
 # Alíquotas, prazos e votações são da situação em 18/12/2026: quando mudarem, sai uma versão nova deste addon.
 # Quem calcula é a calculadora: para um número de um produto, peça a ela pelo Aprendiz no modo ferramenta.
 #
@@ -1044,10 +1044,50 @@ R: Com a Calculadora RTC Fácil aberta e o Aprendiz instalado, o botão **Pergun
 - **calcular um item numa data**: *calcula o café em 01/07/2027*, já com as alíquotas de referência (1.11);
 - **montar a nota**: *adiciona o chocolate na nota com valor 12,50* ou *inclui o 0901.21.00 na nota*, e depois *calcula a nota* (1.11);
 - **ver a nota da tela**: *resume a nota* (1.10);
+- **perguntar sobre a nota da tela**: *quanto deu de imposto?*, *qual o ncm do item 1?*, *quais alíquotas estão sendo usadas?*, *qual a data da nota?*, *qual o número da nf-e aberta?* (calculadora 2.2 e Aprendiz 2.28);
 - **procurar um código**: *qual o ncm do café*;
 - **tirar dúvidas**, inclusive contando o seu caso: *sou do Simples e vendo para empresas, compensa recolher por fora? E o que muda na nota?* (Aprendiz 2.24). Quando a dúvida tem um cálculo por trás, a resposta traz um botão com o pedido já preenchido com o seu caso (Aprendiz 2.25).
 *o que posso pedir aqui?* lista as ações da versão aberta. A nota que estava na tela fica guardada quando o Aprendiz a troca, e o botão **Restaurar a nota anterior** a devolve.
 Para números de um produto, prefira pedir o cálculo: os valores vêm da calculadora oficial, não deste addon.
+
+F: ver-resultado
+A: ver o resultado do cálculo, ver o total dos tributos, imposto de cada item, memória de cálculo
+Q: porque | o cupom mostra o total e o detalhamento mostra cada item, com a memória de cálculo | -> aprendiz-na-calculadora
+B: O total dos tributos novos fica no **cupom** da aba *Calcular nota*, e o valor de cada item, no detalhamento. Pelo Aprendiz, *mostra o resultado* traz os dois no chat.
+E: Peça *mostra o resultado*. Se a nota mudou depois do cálculo, peça antes *calcula a nota*.
+C: mostra o resultado
+P: como ver o total de imposto da nota
+P: onde vejo quanto deu de imposto
+P: como ver o imposto de cada item
+P: onde aparece a memória de cálculo
+R: Na aba **Calcular nota**, depois de **Calcular**: o cupom mostra o valor dos itens, a CBS, o IBS, o Imposto Seletivo e a soma dos tributos novos, e o detalhamento mostra cada item. Clique na linha de um item para ver a **memória de cálculo** da calculadora oficial.
+Pelo Aprendiz (calculadora 2.2 ou mais nova), *mostra o resultado* traz o último cálculo no chat, e *qual o imposto do item 2?*, um item só. A consulta não calcula de novo: se a nota mudou depois, a resposta avisa. Os tributos antigos (ICMS, ISS, PIS/Cofins e IPI) ficam em *Comparar datas*.
+
+F: ver-aliquotas
+A: ver as alíquotas usadas, quadro de alíquotas, alíquotas da nota, conferir as alíquotas da tela
+Q: porque | o resultado de 2027 em diante depende das alíquotas do quadro | -> simulado
+B: As alíquotas em uso ficam no **quadro de alíquotas** da aba *Calcular nota* (datas de 2027 em diante), com a origem de cada uma. Pelo Aprendiz: *mostra as alíquotas*.
+C: mostra as alíquotas
+P: como ver as alíquotas usadas no cálculo
+P: onde vejo as alíquotas da nota
+P: como saber se mudei alguma alíquota
+P: onde fica o quadro de alíquotas
+R: Em datas de **2027 em diante**, o quadro de alíquotas da aba **Calcular nota** mostra a CBS, o IBS estadual e o IBS municipal, e o texto abaixo dele diz de onde veio cada valor. Em **2026**, valem as da base oficial, e o quadro não aparece. O Imposto Seletivo fica em cada item.
+Pelo Aprendiz (calculadora 2.2 ou mais nova), *mostra as alíquotas* lista o que a nota está usando na data dela e aponta a alíquota que foi mudada à mão.
+
+F: ver-itens-da-nota
+A: ver os itens da nota, ver a classificação dos itens, dados da nota, ver a nf-e aberta
+Q: parte-de | os itens, o local e a data formam a nota da aba Calcular nota | -> abas-da-tela
+B: Os itens ficam na aba *Calcular nota*, com código, classificação e valor; a data e o local, no alto dela. Pelo Aprendiz: *lista os itens da nota*, *mostra a operação da nota* ou, com um XML aberto, *mostra a nf-e aberta*.
+C: lista os itens da nota
+P: como ver os itens da nota
+P: onde vejo a classificação de cada item
+P: como ver os dados da nota aberta
+P: como saber qual nota está aberta
+R: A aba **Calcular nota** mostra os itens com o NCM ou a NBS, a classificação e o valor; a data, a origem, o destino e quem compra ficam no alto. O cabeçalho do XML aberto fica na aba **Conferir NF-e**. Pelo Aprendiz (calculadora 2.2 ou mais nova):
+- *lista os itens da nota*, ou um só: *qual a classificação do item 2?*;
+- *mostra a operação da nota*, com data, origem, destino, quem vende e quem compra;
+- *mostra a nf-e aberta*, com número, emissão, emitente, destinatário e totais.
 
 # ======================================================================= quando algo dá errado
 
