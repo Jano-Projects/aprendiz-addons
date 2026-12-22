@@ -1,6 +1,6 @@
 {
   "formato": 2,
-  "gerado_em": "2026-12-22T11:45:22+00:00",
+  "gerado_em": "2026-12-22T14:36:47+00:00",
   "total": 42,
   "addons": [
     {
@@ -1054,9 +1054,9 @@
     {
       "id": "aplicacao-calculadora-rtc",
       "nome": "Calculadora RTC Fácil · dúvidas e uso",
-      "versao": "2.1.0",
+      "versao": "2.2.0",
       "autor": "Jano Projects",
-      "descricao": "Dúvidas de contadores, analistas fiscais e de ERP e desenvolvedores sobre a Calculadora RTC Fácil 2.1 e a Reforma Tributária do Consumo: CBS, IBS, Imposto Seletivo, tributos antigos e novos, venda entre estados, DIFAL, ISS, Simples Nacional, classificação, conferência de NF-e, erros, API e instalação. Responde perguntas com várias partes e o caso de quem pergunta. Informações de 18/12/2026.",
+      "descricao": "Dúvidas de contadores, analistas fiscais e de ERP e desenvolvedores sobre a Calculadora RTC Fácil 2.2 e a Reforma Tributária do Consumo: CBS, IBS, Imposto Seletivo, tributos antigos e novos, venda entre estados, DIFAL, ISS, Simples Nacional, classificação, conferência de NF-e, erros, API e instalação. Responde perguntas com várias partes e o caso de quem pergunta. Informações de 18/12/2026.",
       "licenca": "CC-BY-4.0",
       "site": null,
       "categoria": "Ferramentas do Projeto Jano",
@@ -1080,14 +1080,14 @@
         "linguagem"
       ],
       "versao_minima_app": "2.25.0",
-      "criado_com": "2.25.0",
+      "criado_com": "2.28.0",
       "dependencias": [],
       "recomendado": {
         "busca": "hibrido",
         "resposta": "trabalhada",
         "acerto": 1.0
       },
-      "conhecimentos": 60,
+      "conhecimentos": 63,
       "verbetes": 0,
       "palavras": [],
       "traducoes": [],
@@ -1098,9 +1098,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/aplicacao-calculadora-rtc.aprendiz",
-      "tamanho": 33490,
-      "sha256": "413934f9ef99fb701fced8f0a4edc19958e15fe0f53ae2a82a281bc2454bbcfd",
-      "atualizado_em": "2026-12-18",
+      "tamanho": 34668,
+      "sha256": "1779b05d5fb752042b273fbc2d473db2d0a6ceaed46f62cf76ba573868dc9bed",
+      "atualizado_em": "2026-12-22",
       "amostra": [
         {
           "pergunta": "o que muda com a reforma tributária",
@@ -1204,7 +1204,7 @@
     {
       "id": "compreensao-portugues",
       "nome": "Compreensão do português",
-      "versao": "2.1.4",
+      "versao": "2.1.5",
       "autor": "Jano Projects",
       "descricao": "A raiz da conversa do Aprendiz: entende o tipo de pergunta (o que é, como fazer, onde fica…), junta tudo o que você ensinou sobre um assunto (\"o que você sabe sobre o carro?\"), entende expressões e formas irregulares (\"fui\", \"fiz\" → ser, fazer), responde sobre si mesmo e, quando não sabe algo, indica o addon da loja que sabe. Traz um léxico com mais de 300 mil palavras. Lemas derivados de lemmatization-lists, de Michal Měchura (ODbL).",
       "licenca": "ODbL-1.0",
@@ -1228,7 +1228,7 @@
         "compreensao"
       ],
       "versao_minima_app": "2.6.0",
-      "criado_com": "2.26.0",
+      "criado_com": "2.28.0",
       "dependencias": [],
       "recomendado": null,
       "conhecimentos": 0,
@@ -1247,8 +1247,8 @@
       },
       "norma": null,
       "arquivo": "addons/compreensao-portugues.aprendiz",
-      "tamanho": 862155,
-      "sha256": "700d7b5b995dff1514ba066fc1a1c4d6e4d44cfa38dbfd20710d87e8d9ba81e1",
+      "tamanho": 862015,
+      "sha256": "d3b6207fafe66d4b4b51d415f9ddfab440262b0a5881dd55a838091b5e669b82",
       "atualizado_em": "2026-12-22",
       "amostra": []
     },
