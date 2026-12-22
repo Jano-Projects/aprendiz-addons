@@ -66,6 +66,7 @@ P: como rodar um código c
 P: o que faz gcc -o
 P: como compilar em c
 P: compilar c no terminal
+P: transformar o arquivo .c em programa
 R: No terminal, na pasta do arquivo:
 ```bash
 gcc -Wall -Wextra -std=c17 ola.c -o ola
@@ -127,6 +128,7 @@ P: por que o scanf usa &
 P: scanf
 P: scanf em c
 P: entrada de dados em c
+P: pedir a idade para o usuário em c
 R: O `scanf` lê do teclado e **guarda no endereço** da variável, por isso o `&` ("endereço de"):
 ```c
 int idade;
@@ -149,6 +151,8 @@ Q: porque | o scanf com %s para no primeiro espaço; o fgets lê a linha toda co
 P: como ler uma linha inteira em c
 P: como usar fgets
 P: por que não usar gets
+P: ler uma frase com espaço em c
+P: scanf só pega a primeira palavra
 R: Use `fgets`, que respeita o tamanho do vetor:
 ```c
 char nome[100];
@@ -250,6 +254,7 @@ P: por que 5 dividido por 2 dá 2 em c
 P: divisão de inteiros em c
 P: como fazer conversão de tipo em c
 P: o que é cast em c
+P: a média sai sem vírgula em c
 R: Entre dois **inteiros**, `/` faz divisão inteira e descarta a parte decimal: `5 / 2` é `2`. Basta um dos lados ser real para a divisão ser real:
 ```c
 int a = 5, b = 2;
@@ -371,6 +376,8 @@ P: como percorrer um vetor em c
 P: vetor em c
 P: array em c
 P: vetores em c
+P: guardar uma lista de números em c
+P: guardar 10 notas em c
 R: ```c
 int notas[5] = {7, 8, 6, 9, 10};
 int soma = 0;
@@ -446,6 +453,7 @@ A: comparar strings, strcmp
 Q: porque | o == compara endereços, não o texto; o strcmp compara letra por letra | -> string
 P: como comparar strings em c
 P: como usar strcmp
+P: ver se duas palavras são iguais em c
 R: `strcmp(a, b)` devolve **0 se forem iguais**, negativo se `a` vem antes na ordem e positivo se vem depois:
 ```c
 #include <string.h>

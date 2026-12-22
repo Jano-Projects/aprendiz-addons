@@ -128,6 +128,7 @@ P: o que é stack em estrutura de dados
 P: o que é lifo
 P: pilha
 P: stack
+P: estrutura do botão desfazer
 R: **Pilha** (stack): o **último** a entrar é o **primeiro** a sair (LIFO), como uma pilha de pratos.
 - **push:** empilhar, O(1);
 - **pop:** desempilhar o do topo, O(1);
@@ -170,6 +171,7 @@ P: o que é queue
 P: o que é fifo
 P: fila
 P: queue
+P: atender por ordem de chegada
 R: **Fila** (queue): o **primeiro** a entrar é o **primeiro** a sair (FIFO), como a fila do banco.
 - **enqueue:** entra no fim;
 - **dequeue:** sai do começo.
@@ -391,6 +393,7 @@ P: o que é busca binária
 P: como funciona a busca binária
 P: busca binaria
 P: pesquisa binária
+P: dividir a lista ao meio para achar um valor
 R: **Busca binária:** numa lista **ordenada**, olhe o meio. Se o alvo for menor, descarte a metade direita; se maior, a esquerda. Repita. **O(log n)**: 1 bilhão de itens em ~30 passos.
 ```python
 def busca_binaria(lista, alvo):

@@ -227,6 +227,7 @@ P: o relatório para quando o campo vem vazio
 P: como mostrar um traço quando o campo for vazio
 P: sai null no endereço
 P: a palavra null aparece no relatório
+P: tirar a palavra null do relatório
 R: Use um valor alternativo: **`$F{OBS} == null ? "-" : $F{OBS}`**. Cuidado com métodos em campos que podem vir nulos (`$F{X}.trim()` para a impressão) e com texto montado com `+` (sai a palavra "null"). Para esconder o elemento, use *Imprimir quando* `$F{OBS} != null` e marque *Remover o espaço quando vazio*. A conferência (F8) avisa esses casos.
 
 F: formatos
@@ -240,6 +241,8 @@ P: como mostrar separador de milhar
 P: como formatar número com ponto e vírgula
 P: como mostrar com duas casas decimais
 P: o valor sai com muitas casas
+P: mostrar o valor em reais com vírgula
+P: colocar r$ no campo
 R: Em **Propriedades → Formato** do campo (ou no assistente fx): **`#,##0.00`** sai 1.234,56; **`dd/MM/yyyy`** sai 30/11/2026; **`dd/MM/yyyy HH:mm`** com a hora. Há formatos prontos de moeda, porcentagem e números. O formato vale para campos numéricos e de data: num texto, ele não tem efeito (a conferência avisa).
 
 F: consulta-sql
@@ -305,6 +308,8 @@ P: como contar os registros
 P: como somar o valor no fim do relatório
 P: soma da coluna no rodapé
 P: como fazer a soma da coluna valor
+P: colocar o total no fim
+P: somar a coluna no final do relatório
 R: Em **Dados → + Novo → Variável**: cálculo *Soma* de `$F{VALOR}`, tipo **BigDecimal**, "volta a zero" **nunca**. Mostre no **Resumo** com um campo `$V{TOTAL}`. Para contagem, use o cálculo *Contagem*. Total no título ou num cabeçalho precisa de *Avaliar: no fim do relatório*.
 Pelo Aprendiz: *adiciona o total de valor* cria a variável `TOTAL_valor` e o campo no Resumo, abaixo da coluna; *adiciona o total de valor por grupo* põe o subtotal no rodapé do grupo. Só campo numérico é somado.
 
@@ -332,6 +337,8 @@ P: como quebrar o relatório por cidade
 P: o subtotal do grupo sai errado
 P: por que o total do grupo sai errado
 P: como fazer total por grupo
+P: somar por grupo no relatório
+P: total de cada vendedor
 R: **Dados → + Novo → Grupo**, escolhendo o campo (ex.: cliente). O cabeçalho do grupo sai sempre que o valor muda, e o rodapé fecha o grupo; a janela já pode criar o **subtotal** no rodapé (soma que volta a zero a cada grupo). Nas opções: nova página para cada grupo, repetir o cabeçalho, reiniciar a numeração e manter o grupo junto.
 Pelo Aprendiz: *agrupa o relatório por cliente* cria o grupo com o valor no cabeçalho, e *adiciona o total de valor por grupo* põe o subtotal no rodapé.
 **Importante:** a consulta precisa de **ORDER BY** pelo campo do grupo; senão, o mesmo cliente aparece em vários grupos e o subtotal sai partido. O Aprendiz avisa quando falta.
@@ -371,6 +378,8 @@ P: o texto está sendo cortado
 P: como fazer o campo crescer com o texto
 P: como fazer a linha da grade crescer junto
 P: os elementos ficam por cima do texto que estica
+P: o final do texto não aparece
+P: o nome comprido não cabe no campo
 R: Em **Propriedades → Na impressão**: *Texto maior que a caixa* → **esticar a altura** (o texto quebra linha e a seção cresce). Nos elementos abaixo, *Posição: desce junto*; nas linhas e retângulos de grade, *Altura: acompanha*. Também há cortar ou diminuir a fonte. Confira na **Prévia real (F6)**.
 
 F: imprimir-quando
@@ -381,6 +390,7 @@ P: como imprimir um elemento só em uma condição
 P: como tirar o espaço do elemento que não saiu
 P: como esconder o desconto quando for zero
 P: como não imprimir o campo vazio
+P: não mostrar o campo sem valor
 R: Em **Propriedades → Imprimir quando**, escreva uma condição Java, por exemplo `$F{DESCONTO} != null`. Se o elemento não sair, marque *Remover o espaço quando vazio* para o que vem abaixo subir. A condição precisa dar verdadeiro ou falso; a conferência (F8) avisa se não der.
 
 F: sem-dados
@@ -388,6 +398,7 @@ A: sem dados, consulta vazia, relatório em branco, página em branco
 B: Nas opções do relatório (clique no fundo da folha), escolha o que fazer **sem dados**; a seção *Sem dados* mostra uma mensagem como "Nenhum registro no período".
 P: o relatório sai em branco quando não tem dados
 P: o que imprimir quando a consulta não retorna nada
+P: relatório abre vazio
 R: Clique no fundo da folha (fora de seções e elementos): as opções do relatório mostram **o que fazer sem dados** (página em branco, nenhuma página, todas as seções ou a seção **Sem dados**). Use a seção *Sem dados* para uma mensagem como "Nenhum registro no período".
 
 F: etiquetas
@@ -403,6 +414,7 @@ B: Em **Propriedades → Marcação**, escolha **html**: `<b>`, `<i>`, `<br>` e 
 P: como colocar negrito em parte do texto
 P: como usar html no campo
 P: as tags html saem escritas no relatório
+P: destacar só um pedaço da frase
 R: Em **Propriedades → Marcação**, escolha **html**: `<b>`, `<i>`, `<u>`, `<br>` e `<font color="red">` passam a ser interpretados. Também há *styled* e *rtf*. O HTML aceito é simples: tabelas, imagens e CSS não são desenhados.
 
 F: codigo-de-barras
@@ -465,6 +477,7 @@ B: Ferramenta **Gráfico**: defina tipo, categoria, série e valor. No título o
 P: como fazer um gráfico no relatório
 P: o gráfico aparece vazio
 P: como fazer gráfico de pizza
+P: colocar gráfico de barras no relatório
 R: Ferramenta **Gráfico**; nas propriedades: **tipo** (pizza, barras, barras empilhadas, linhas, área), **categoria** (ex.: `$F{CLIENTE}`), **série** (o nome na legenda, ou um campo para uma série por valor), **valor** (um número, ex.: `$F{VALOR}`) e os **dados** (os do relatório ou um conjunto). No **Resumo**, desenhe "na hora"; no título ou num cabeçalho, "**no fim do relatório**" (ali os dados ainda não foram lidos — é a causa comum do gráfico vazio). Num rodapé de grupo, soma só o grupo.
 
 F: tabela-cruzada
@@ -566,6 +579,7 @@ P: como imprimir em paisagem
 P: a folha precisa ficar deitada
 P: coloco em paisagem
 P: como deixar em paisagem
+P: relatório na horizontal
 R: **Relatório → Configurar página**: papel (A4, Carta, Ofício…), orientação e margens. O designer mostra a folha em tamanho real, com as margens em cinza e a área útil em azul. Pelo Aprendiz: *põe o relatório em paisagem*.
 
 F: titulo-relatorio

@@ -86,6 +86,8 @@ P: como usar create table
 P: comando create table
 P: create table
 P: criar tabela
+P: montar uma tabela nova no banco
+P: fazer uma tabela para guardar os produtos
 R: ```sql
 CREATE TABLE contatos (
     id       INTEGER PRIMARY KEY,
@@ -130,6 +132,9 @@ P: como usar insert into
 P: como inserir várias linhas de uma vez em sql
 P: insert
 P: insert em sql
+P: cadastrar um produto novo na tabela
+P: botar um registro novo no banco
+P: adicionar vários clientes de uma vez
 R: ```sql
 -- informando as colunas (recomendado)
 INSERT INTO clientes (nome, cidade, uf) VALUES ('Fábio Nunes', 'Natal', 'RN');
@@ -156,6 +161,8 @@ P: como selecionar colunas de uma tabela
 P: select
 P: select em sql
 P: como fazer um select
+P: ver tudo que tem dentro da tabela
+P: mostrar só o nome e o preço dos produtos
 R: ```sql
 SELECT * FROM clientes;                 -- todas as colunas
 SELECT nome, cidade FROM clientes;      -- só algumas
@@ -176,6 +183,9 @@ P: como usar where
 P: operadores do where
 P: where
 P: where em sql
+P: mostrar só os produtos acima de 100 reais
+P: trazer só quem mora em uma cidade
+P: pegar os pedidos entre duas datas
 R: `WHERE` filtra as linhas:
 ```sql
 SELECT * FROM produtos WHERE preco > 100;
@@ -193,6 +203,9 @@ Q: parte-de | o LIKE é uma condição do WHERE: o = só acha o texto exato, o L
 P: como usar like em sql
 P: como buscar parte de um texto em sql
 P: o que é % e _ no like
+P: procurar nomes que começam com uma letra
+P: achar produtos que têm uma palavra no nome
+P: buscar por um pedaço do texto
 R: `LIKE` compara com um **padrão**:
 - `%`: qualquer sequência de caracteres (inclusive nenhum);
 - `_`: exatamente um caractere.
@@ -212,6 +225,8 @@ Q: consequencia | qualquer comparação com NULL dá NULL, por isso se usa IS NU
 P: o que é null em sql
 P: como verificar se é nulo em sql
 P: por que = null não funciona
+P: achar quem está sem e-mail preenchido
+P: trocar vazio por zero na consulta
 R: `NULL` significa **desconhecido / sem valor**. Não é zero nem texto vazio.
 Qualquer comparação com NULL dá NULL (nem verdadeiro, nem falso), então **`= NULL` nunca encontra nada**. Use:
 ```sql
@@ -234,6 +249,8 @@ P: order by
 P: como ordenar do maior para o menor
 P: como ordenar do menor para o maior
 P: como ordenar em ordem alfabética
+P: mostrar do mais caro para o mais barato
+P: colocar os mais novos primeiro
 R: ```sql
 SELECT nome, preco FROM produtos ORDER BY preco;           -- crescente (ASC)
 SELECT nome, preco FROM produtos ORDER BY preco DESC;      -- decrescente
@@ -254,6 +271,9 @@ P: como trazer só os 10 primeiros
 P: como mostrar só algumas linhas
 P: top 10 em sql
 P: como paginar resultados
+P: mostrar o produto mais caro
+P: pegar só o último pedido
+P: os 3 que mais venderam
 R: ```sql
 SELECT nome, preco FROM produtos ORDER BY preco DESC LIMIT 3;          -- os 3 mais caros
 SELECT nome FROM produtos ORDER BY id LIMIT 2 OFFSET 2;                -- página 2, de 2 em 2
@@ -276,6 +296,9 @@ P: update em sql
 P: como mudar um valor que já está na tabela
 P: como editar dados de uma tabela
 P: como corrigir um valor errado na tabela
+P: trocar o preço de um produto já cadastrado
+P: corrigir o nome errado de um cadastro
+P: dar 10% de aumento em todos os preços
 R: ```sql
 UPDATE produtos SET preco = 130.0 WHERE id = 1;
 UPDATE produtos SET preco = preco * 1.10 WHERE categoria = 'Móveis';   -- +10%
@@ -298,6 +321,9 @@ P: delete em sql
 P: como apagar registros de uma tabela
 P: como remover linhas de uma tabela
 P: como excluir um registro
+P: tirar um cliente do banco
+P: apagar só os pedidos antigos
+P: limpar todas as linhas da tabela
 R: ```sql
 DELETE FROM pedidos WHERE status = 'cancelado';
 ```
@@ -315,6 +341,9 @@ Q: diferente-de | o UPDATE muda os dados; o ALTER TABLE muda a forma da tabela |
 P: como alterar a estrutura de uma tabela
 P: como usar alter table
 P: como adicionar uma coluna em uma tabela
+P: tirar uma coluna da tabela
+P: mudar o nome de uma coluna
+P: criar um campo novo numa tabela pronta
 R: ```sql
 ALTER TABLE clientes ADD COLUMN telefone TEXT;
 ALTER TABLE clientes RENAME COLUMN telefone TO celular;
@@ -335,6 +364,9 @@ P: como contar linhas em sql
 P: como contar quantas linhas tem
 P: como somar uma coluna
 P: como calcular a média em sql
+P: contar quantos registros tem
+P: somar o valor de todas as vendas
+P: achar o maior e o menor preço
 R: Elas resumem várias linhas num valor:
 ```sql
 SELECT COUNT(*) FROM clientes;                  -- 5 linhas
@@ -358,6 +390,9 @@ P: agrupar em sql
 P: como agrupar resultados
 P: como fazer total por categoria
 P: como contar por grupo
+P: contar quantos clientes tem em cada cidade
+P: total vendido por mês
+P: quanto cada vendedor vendeu
 R: `GROUP BY` junta as linhas com o mesmo valor e aplica a agregação **em cada grupo**:
 ```sql
 SELECT categoria, COUNT(*) AS qtd, AVG(preco) AS preco_medio
@@ -382,6 +417,8 @@ P: por que o where não funciona com count
 P: como filtrar pelo resultado do count
 P: como filtrar por total ou soma
 P: where com count dá erro
+P: mostrar só os grupos que passaram de um valor
+P: só os meses que venderam mais de mil
 R: - `WHERE` filtra **linhas**, antes de agrupar;
 - `HAVING` filtra **grupos**, depois de agrupar (por isso pode usar `COUNT`, `SUM`…).
 ```sql
@@ -409,6 +446,9 @@ P: como juntar tabelas
 P: como relacionar duas tabelas numa consulta
 P: como juntar duas tabelas
 P: como combinar dados de duas tabelas
+P: mostrar o nome do cliente junto com o pedido dele
+P: a consulta repete linhas quando junto duas tabelas
+P: ligar uma tabela na outra
 R: `JOIN` combina linhas de tabelas relacionadas. O `INNER JOIN` traz só as combinações que **casam** nos dois lados:
 ```sql
 SELECT p.id AS pedido, p.data, c.nome AS cliente
@@ -437,6 +477,9 @@ P: diferença entre inner join e left join
 P: como listar clientes sem pedidos
 P: como funciona o left join
 P: left join
+P: ver quem não tem nenhum pedido
+P: clientes que nunca compraram
+P: produtos que nunca foram vendidos
 R: - `INNER JOIN`: só as linhas que têm par nos dois lados.
 - `LEFT JOIN`: **todas** as linhas da tabela da esquerda; quando não há par, as colunas da direita vêm `NULL`.
 ```sql
@@ -475,6 +518,7 @@ Q: exemplo-de | um uso comum é comparar sem diferença de maiúsculas, com LOWE
 P: o que são funções de texto em sql
 P: como juntar textos em sql
 P: como deixar texto maiúsculo em sql
+P: deixar o nome todo em maiúsculas na consulta
 R: No SQLite (outros bancos têm nomes parecidos):
 ```sql
 SELECT UPPER(nome), LOWER(nome), LENGTH(nome) FROM clientes;
@@ -492,6 +536,9 @@ Q: consequencia | nesse formato, a ordem alfabética é a mesma ordem do tempo, 
 P: como trabalhar com datas em sql
 P: funções de data no sqlite
 P: como filtrar por mês em sql
+P: mostrar a data no formato brasileiro
+P: pegar as vendas dos últimos 30 dias
+P: calcular a idade pela data de nascimento
 R: O SQLite guarda datas como texto ISO (`'2026-01-10'`), que ordena e compara certo:
 ```sql
 SELECT date('now');                              -- hoje
@@ -510,6 +557,7 @@ Q: porque | às vezes o resultado precisa mudar conforme o valor, como um "se" d
 Q: diferente-de | o WHERE escolhe quais linhas aparecem; o CASE muda o que aparece em cada linha | -> where
 P: como usar case when em sql
 P: if dentro de select
+P: mostrar ativo ou inativo em vez de 1 e 0
 R: `CASE` é o "se" do SQL, dentro de uma consulta:
 ```sql
 SELECT nome, preco,
@@ -533,6 +581,8 @@ Q: porque | é o jeito mais rápido de trazer os dados de uma planilha sem escre
 Q: regra | com a tabela já criada, o --skip 1 pula a linha de cabeçalho do arquivo | -> create-table
 P: como importar csv no sqlite
 P: como exportar resultado para csv
+P: passar uma planilha para dentro do banco
+P: carregar os dados de uma planilha na tabela
 R: No `sqlite3`:
 ```
 .mode csv

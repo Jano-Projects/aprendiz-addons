@@ -31,6 +31,8 @@ Q: porque | anotar as bibliotecas e versões deixa qualquer pessoa recriar o mes
 P: como gerenciar dependências em python
 P: o que é requirements.txt
 P: o que é pyproject.toml
+P: requirements.txt
+P: instalar tudo que o projeto precisa
 R: - **requirements.txt:** a lista de pacotes para o `pip install -r`. Aceita faixas de versão (`fastapi>=0.110`) ou versões fixas (`fastapi==0.115.0`, geradas com `pip freeze`).
 - **pyproject.toml:** o arquivo moderno que descreve o projeto como **pacote**: nome, versão, dependências, comandos e configuração de ferramentas (pytest, ruff…).
 O Aprendiz usa os dois: `requirements.txt` (FastAPI, Uvicorn, RapidFuzz), `requirements/dev.txt` (inclui o anterior com `-r` e acrescenta pytest, httpx e PyInstaller) e um `pyproject.toml` que declara o comando `aprendiz` e configura o pytest.
@@ -42,6 +44,7 @@ Q: porque | separar código, testes e configuração deixa o projeto fácil de c
 P: como organizar um projeto python
 P: o que é um pacote python
 P: para que serve o __init__.py
+P: separar o código python em pastas
 R: Um **pacote** é uma pasta de módulos com um `__init__.py`, que roda no primeiro `import` do pacote e define o que ele expõe.
 Estrutura comum (é a do Aprendiz):
 ```
@@ -441,6 +444,8 @@ Q: porque | descreve padrões de texto, como um e-mail ou um telefone, para acha
 P: o que são expressões regulares em python
 P: como usar regex em python
 P: como usar o módulo re
+P: validar e-mail em python
+P: tirar só os números de um texto
 R: **Expressões regulares** descrevem padrões de texto:
 ```python
 import re
@@ -571,6 +576,7 @@ Q: porque | cria APIs com validação automática a partir dos type hints | -> p
 P: como criar uma api com fastapi
 P: o que é fastapi
 P: o que é uvicorn
+P: receber dados de outro sistema pela web em python
 R: **FastAPI** é um framework web que usa as anotações de tipo para validar dados e gerar documentação automática. **Uvicorn** é o servidor que o executa.
 ```python
 from fastapi import FastAPI, HTTPException
@@ -618,6 +624,8 @@ A: python mais rápido, otimizar python, python lento, desempenho
 Q: porque | o ganho grande quase sempre vem de um algoritmo ou estrutura melhor, e não de truques | -> medir
 P: como deixar python mais rápido
 P: dicas de otimização em python
+P: meu programa python está lento
+P: o script demora muito
 R: Por ordem de impacto:
 1. **o algoritmo e a estrutura de dados certos:** `x in set` em vez de `x in list`; dicionário em vez de procurar numa lista;
 2. **não repita trabalho:** cache (`lru_cache`), calcule fora do laço;
@@ -758,6 +766,7 @@ P: como empacotar um programa python em executável
 P: o que é pyinstaller
 P: como criar um executável do meu programa python
 P: gerar .exe do python
+P: mandar meu programa para quem não tem python
 R: O **PyInstaller** junta o seu código, as bibliotecas e o próprio interpretador Python numa pasta (ou num arquivo) que roda sem Python instalado:
 ```bash
 python -m pip install pyinstaller

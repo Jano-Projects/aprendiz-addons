@@ -162,6 +162,7 @@ P: o que é vazamento de memória
 P: o que é memory leak
 P: o que é dangling pointer
 P: o que é double free
+P: o programa em c vai gastando cada vez mais memória
 R: Os três erros clássicos de memória dinâmica:
 - **Vazamento (memory leak):** esquecer o `free`. O programa vai ocupando cada vez mais memória.
 - **Ponteiro pendurado (dangling pointer):** usar a memória **depois** do `free`. Pode "funcionar" por um tempo e quebrar longe dali.
@@ -199,6 +200,7 @@ P: struct
 P: como criar uma struct
 P: struct em c
 P: estrutura em c
+P: criar um tipo com nome e idade em c
 R: **struct** junta variáveis de tipos diferentes num tipo novo:
 ```c
 struct Aluno {
@@ -304,6 +306,7 @@ A: converter string para número, atoi, strtol
 Q: porque | o texto "42" não é o número 42; o strtol converte e avisa se o texto não era número
 P: como converter string para número em c
 P: como usar atoi e strtol
+P: transformar texto em inteiro em c
 R: `atoi("42")` funciona, mas não avisa erro: `atoi("abc")` devolve 0, igual a `atoi("0")`. Prefira `strtol` (inteiros) e `strtod` (reais):
 ```c
 #include <errno.h>

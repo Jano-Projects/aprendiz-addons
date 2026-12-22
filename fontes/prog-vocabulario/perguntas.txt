@@ -66,6 +66,7 @@ Q: diferente-de | um nome bom explica o que o código faz; o comentário, o moti
 P: o que é comentário no código
 P: como comentar código
 P: quando escrever comentários
+P: para que servem os comentários
 R: **Comentário** é texto que o computador ignora, escrito para pessoas.
 - Python: `# comentário` e docstrings `"""..."""` no começo de funções e módulos;
 - C/C++/Java/JS: `// uma linha` e `/* várias linhas */`;
@@ -142,6 +143,7 @@ Q: diferente-de | na biblioteca quem manda é o seu código; no framework, ele |
 P: o que é framework
 P: diferença entre biblioteca e framework
 P: framework
+P: diferença entre framework e biblioteca
 R: Com uma **biblioteca**, você chama o código dela quando quer. Com um **framework**, ele dita a estrutura e chama o **seu** código nos momentos certos ("não nos chame, nós chamamos você").
 Exemplos: FastAPI, Django e Flask (web em Python), React (interface web), Qt (janelas em C++).
 O Aprendiz usa o **FastAPI**: você escreve funções para cada rota (`/api/perguntar`), e o framework cuida de receber a requisição, validar e chamar a função certa.
@@ -155,6 +157,7 @@ P: para que serve uma api
 P: o que é api rest
 P: o que significa api
 P: api
+P: um sistema conversar com outro
 R: **API** (Interface de Programação de Aplicações) é o "cardápio" que um programa oferece para outros programas usarem: quais pedidos aceita e o que devolve.
 Uma **API web REST** usa o protocolo HTTP com endereços (rotas) e verbos:
 - `GET /api/conhecimentos`: lista;
@@ -225,6 +228,7 @@ P: para que serve o git
 P: o que é controle de versão
 P: git
 P: como usar git
+P: voltar para a versão de ontem do código
 R: **Git** é um sistema de **controle de versão**: guarda o histórico de todas as mudanças do projeto, permite voltar no tempo, ver quem mudou o quê e trabalhar em paralelo sem um apagar o trabalho do outro.
 Os comandos do dia a dia:
 ```bash
@@ -270,6 +274,8 @@ A: clone, push, pull, enviar, baixar, github, repositório remoto
 Q: porque | o clone traz o projeto, o push manda os seus commits e o pull busca os dos outros | -> commit
 P: o que é clone push e pull
 P: diferença entre git pull e git fetch
+P: mandar meu código para o github
+P: baixar um projeto do github
 R: - `git clone URL`: baixa um repositório inteiro, com a história.
 - `git push`: envia seus commits para o repositório remoto (GitHub).
 - `git fetch`: baixa as novidades do remoto **sem** mexer nos seus arquivos.
@@ -479,6 +485,7 @@ Q: porque | o programa só serve para os usuários quando sai da máquina do pro
 P: o que é deploy
 P: o que é ambiente de produção
 P: o que é homologação
+P: publicar o sistema para os clientes usarem
 R: - **Desenvolvimento:** a máquina de quem programa.
 - **Homologação (staging):** uma cópia do ambiente real, onde se testa e os usuários validam antes de liberar.
 - **Produção:** o ambiente que as pessoas usam de verdade.
@@ -538,6 +545,7 @@ Q: porque | mostra o caminho de chamadas até onde o erro aconteceu, de onde com
 P: o que é stack trace
 P: o que é log
 P: como ler uma mensagem de erro
+P: entender a mensagem de erro do programa
 R: - **Log:** mensagens que o programa grava enquanto roda ("iniciou", "erro ao abrir arquivo"), com níveis: DEBUG, INFO, WARNING, ERROR.
 - **Stack trace / traceback:** o caminho de chamadas até o erro.
 Como ler um traceback do Python:

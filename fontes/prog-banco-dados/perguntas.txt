@@ -68,6 +68,8 @@ P: o que é chave primária
 P: o que é primary key
 P: chave primária
 P: pk
+P: para que serve o id da tabela
+P: o que impede dois registros iguais
 R: **Chave primária** (PK) é a coluna (ou conjunto de colunas) que identifica **cada linha de forma única**. Não pode repetir nem ficar vazia.
 Tipos:
 - **natural:** um dado do mundo real que já é único (CPF, ISBN);
@@ -89,6 +91,7 @@ P: o que é foreign key
 P: o que é integridade referencial
 P: chave estrangeira
 P: fk
+P: campo que aponta para outra tabela
 R: **Chave estrangeira** (FK) é uma coluna que aponta para a chave primária de outra tabela, criando o **relacionamento**.
 ```sql
 CREATE TABLE pedidos (
@@ -185,6 +188,8 @@ P: para que serve normalizar
 P: o que é redundância de dados
 P: o que é normalização
 P: normalização
+P: por que separar em várias tabelas em vez de uma só
+P: parar de repetir a mesma informação na tabela
 R: **Normalização** é organizar as tabelas para **evitar dados repetidos** e as anomalias que eles causam:
 - **atualização:** o endereço do cliente aparece em 50 pedidos; mudou, e você esqueceu de atualizar 3;
 - **inserção:** não dá para cadastrar um produto que ainda não foi vendido, porque o produto só existe dentro da tabela de vendas;
@@ -223,6 +228,7 @@ Q: consequencia | cada índice ocupa espaço e deixa INSERT e UPDATE um pouco ma
 P: o que é índice em banco de dados
 P: para que serve um índice
 P: índice deixa o banco mais rápido
+P: por que a busca no banco fica rápida com índice
 R: **Índice** é uma estrutura extra (quase sempre uma **árvore B**) que deixa a busca por uma coluna rápida, como o índice remissivo de um livro.
 - sem índice, `WHERE email = 'ana@x.com'` lê a tabela **inteira** (*full scan*);
 - com índice, vai direto em O(log n).
@@ -254,6 +260,8 @@ A: acid, atomicidade, consistência, isolamento, durabilidade
 Q: definicao | atomicidade (tudo ou nada), consistência (regras respeitadas), isolamento (uma não atrapalha a outra) e durabilidade (o que foi confirmado não se perde)
 P: o que é acid
 P: o que significa acid em banco de dados
+P: o que acontece se faltar luz no meio da gravação
+P: banco caiu enquanto gravava
 R: **ACID** são as quatro garantias de uma transação:
 - **Atomicidade:** tudo ou nada.
 - **Consistência:** a transação leva o banco de um estado válido a outro válido (respeitando chaves e restrições).
@@ -351,6 +359,8 @@ A: backup, cópia de segurança, guardar uma cópia, restaurar
 Q: porque | disco quebra, alguém apaga sem querer: sem cópia, os dados se perdem de vez | -> banco-dados
 P: o que é backup de banco de dados
 P: como fazer backup do banco
+P: apaguei a tabela sem querer
+P: recuperar dados que apaguei do banco
 R: **Backup** é uma cópia para recuperar os dados se algo der errado (disco queimado, exclusão sem querer, ataque).
 - **SQLite:** o banco é um arquivo, mas não copie o arquivo com o programa gravando; use `sqlite3 banco.db ".backup copia.db"` ou a API de backup do Python.
 - **PostgreSQL:** `pg_dump`; **MySQL:** `mysqldump`.
@@ -364,6 +374,7 @@ Q: regra | os valores vão por parâmetros (?), nunca colados no texto do SQL | 
 P: o que é sql injection
 P: como evitar sql injection
 P: injeção de sql
+P: hacker digitar comando no campo de login
 R: **SQL injection** é quando um texto digitado pelo usuário vira parte do comando SQL. Exemplo vulnerável:
 ```python
 sql = "SELECT * FROM usuarios WHERE nome = '" + nome + "'"

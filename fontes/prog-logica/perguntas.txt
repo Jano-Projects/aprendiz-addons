@@ -72,6 +72,8 @@ P: o que é linguagem compilada e interpretada
 P: diferença entre compilador e interpretador
 P: python é compilado ou interpretado
 P: c é compilado ou interpretado
+P: o que é compilar um programa
+P: por que python não precisa compilar
 R: O computador só executa **código de máquina** (números). Há dois jeitos de chegar lá:
 - **Compilada:** um **compilador** traduz o programa inteiro antes, gerando um executável. Ex.: C e C++ (`gcc`, `g++`). Roda muito rápido, mas a cada mudança é preciso compilar de novo.
 - **Interpretada:** um **interpretador** lê e executa o programa enquanto ele roda. Ex.: Python, JavaScript. Mais prático para testar, normalmente mais lento.
@@ -158,6 +160,7 @@ P: como funciona uma variável na memória
 P: o que é variavel
 P: variável
 P: o que significa variável em programação
+P: onde o programa guarda um valor
 R: **Variável** é um nome para um espaço na memória onde o programa guarda um valor que pode mudar.
 Pense numa caixa com etiqueta: a etiqueta é o **nome** (`idade`), o conteúdo é o **valor** (`30`) e o formato da caixa é o **tipo** (número inteiro).
 ```python
@@ -213,6 +216,8 @@ Q: consequencia | para dinheiro se usa decimal ou se guarda em centavos, como in
 P: por que 0.1 mais 0.2 não dá 0.3
 P: o que é ponto flutuante
 P: erro de arredondamento com float
+P: a soma dá um número quebrado
+P: conta com vírgula dá resultado estranho
 R: Os números reais são guardados em **binário** com uma quantidade fixa de bits (padrão IEEE 754). Assim como 1/3 não cabe exatamente em decimal (0,333…), 0,1 não cabe exatamente em binário. Por isso:
 ```python
 >>> 0.1 + 0.2
@@ -376,6 +381,7 @@ P: como funciona o while
 P: como funciona o for
 P: while ou for
 P: for e while
+P: quando uso for e quando uso while
 R: Use **for** quando você sabe quantas vezes vai repetir ou quer percorrer uma coleção; **while** quando depende de uma condição que muda lá dentro.
 ```python
 for i in range(5):      # 0, 1, 2, 3, 4
@@ -423,6 +429,7 @@ Q: porque | a condição do laço nunca fica falsa, muitas vezes porque a variá
 P: o que é laço infinito
 P: meu programa travou num loop
 P: como sair de um laço
+P: o programa fica rodando sem parar
 R: **Laço infinito** é um laço cuja condição nunca fica falsa, por exemplo um `while i < 10` em que você esqueceu o `i = i + 1`.
 Para parar um programa travado no terminal: **Ctrl+C**.
 Para sair de um laço de propósito:
@@ -460,6 +467,8 @@ A: laço aninhado, laço dentro de laço, loop dentro de loop, tabela, matriz
 Q: porque | percorrer duas dimensões, como linhas e colunas, pede um laço para cada uma | -> repeticao
 P: o que é laço aninhado
 P: como fazer um for dentro de outro for
+P: um laço dentro do outro
+P: for dentro de for
 R: **Laço aninhado** é um laço dentro de outro. Para cada volta do de fora, o de dentro roda inteiro.
 ```python
 for linha in range(1, 4):
@@ -556,6 +565,7 @@ P: exemplo de recursividade
 P: o que é recursividade
 P: recursão
 P: função que chama ela mesma
+P: função que se repete chamando a si própria
 R: **Recursão** é quando uma função chama a si mesma para resolver uma versão menor do problema. Ela precisa de:
 1. um **caso base**, que para a recursão;
 2. um **passo recursivo**, que se aproxima do caso base.
@@ -621,6 +631,8 @@ A: trocar valores, swap, variável auxiliar
 Q: porque | ao guardar o novo valor, o antigo se perde, então se usa uma variável auxiliar | -> variavel
 P: como trocar o valor de duas variáveis
 P: como fazer swap
+P: inverter duas variáveis
+P: passar o valor de a para b e de b para a
 R: O clássico precisa de uma variável **auxiliar**, senão o primeiro valor se perde:
 ```
 aux <- a
@@ -640,6 +652,7 @@ A: maior valor, menor valor, máximo, mínimo
 Q: porque | se guarda o maior visto até agora e se compara cada novo elemento com ele | -> repeticao
 P: como achar o maior valor de uma lista
 P: algoritmo para encontrar o maior e o menor
+P: descobrir o maior número
 R: Comece supondo que o primeiro é o maior e compare com todos os outros:
 ```python
 def maior(valores):
@@ -656,6 +669,7 @@ A: número primo, divisores
 Q: porque | primo só é divisível por 1 e por ele mesmo, então se testa o resto da divisão | -> aritmeticos
 P: como saber se um número é primo
 P: algoritmo de número primo
+P: verificar número primo no código
 R: Um número n > 1 é **primo** se só é divisível por 1 e por ele mesmo. Basta testar divisores de 2 até a **raiz quadrada** de n: se n tivesse um divisor maior que a raiz, teria também um menor.
 ```python
 def eh_primo(n):
@@ -704,6 +718,7 @@ Q: porque | acompanhar o programa passo a passo mostra onde o que acontece deixa
 P: o que é depurar
 P: o que é debug
 P: como encontrar um erro no código
+P: achar onde está o erro do programa
 R: **Depurar** (debugar) é encontrar e corrigir erros. Um método que funciona:
 1. **reproduza** o erro com a menor entrada possível;
 2. **leia** a mensagem de erro e a linha indicada;
@@ -720,6 +735,8 @@ P: por onde começar a programar
 P: qual a melhor linguagem para começar
 P: quero aprender programação
 P: como começar na programação
+P: por onde começo a programar
+P: nunca programei na vida
 R: Um caminho que funciona:
 1. **lógica** primeiro (este addon), com exercícios pequenos;
 2. **uma linguagem**: Python é a mais amigável; C ensina como o computador funciona por dentro;

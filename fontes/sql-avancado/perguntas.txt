@@ -10,6 +10,7 @@ P: o que é subquery
 P: como usar select dentro de select
 P: subconsulta
 P: subquery
+P: produtos acima da média de preço
 R: **Subconsulta** é um `SELECT` dentro de outro. Pode aparecer em vários lugares:
 ```sql
 -- no WHERE, devolvendo um valor: produtos acima da média
@@ -167,6 +168,8 @@ Q: parte-de | é um SUM usado como função de janela, com ordem | -> janela
 P: como fazer soma acumulada em sql
 P: como usar lag e lead
 P: como comparar com a linha anterior em sql
+P: total que vai somando linha a linha
+P: saldo do dia somado com o anterior
 R: Com `ORDER BY` dentro do `OVER`:
 ```sql
 WITH vendas AS (
@@ -193,6 +196,7 @@ Q: diferente-de | o JOIN junta colunas lado a lado; o UNION junta linhas | -> sq
 P: como usar union em sql
 P: diferença entre union e union all
 P: como usar intersect e except
+P: juntar duas listas de tabelas diferentes numa só
 R: Operações de conjunto juntam resultados de consultas com as **mesmas colunas**:
 ```sql
 SELECT cidade FROM clientes WHERE uf = 'PE'
@@ -243,6 +247,7 @@ P: o que é índice composto
 P: como criar índice no banco
 P: create index
 P: índice em sql
+P: deixar a busca por nome mais rápida no banco
 R: ```sql
 CREATE INDEX idx_pedidos_cliente ON pedidos (cliente_id);
 CREATE INDEX idx_pedidos_status_data ON pedidos (status, data);   -- composto
@@ -259,6 +264,7 @@ Q: porque | mostra se o banco vai usar um índice ou ler a tabela inteira, o que
 P: como ver o plano de execução em sql
 P: o que é explain query plan
 P: como saber se a consulta usa índice
+P: descobrir por que a consulta está lenta
 R: O banco mostra **como** vai executar a consulta:
 ```sql
 EXPLAIN QUERY PLAN
@@ -277,6 +283,8 @@ P: como usar begin commit rollback
 P: o que é savepoint
 P: transação em sql
 P: rollback
+P: desfazer um update errado
+P: cancelar o que fiz antes de confirmar
 R: ```sql
 BEGIN;
 INSERT INTO pedidos (id, cliente_id, data) VALUES (6, 2, '2026-03-10');
@@ -297,6 +305,7 @@ Q: porque | evita ler antes para saber se a linha existe: o banco insere ou, hav
 P: o que é upsert
 P: como inserir ou atualizar se já existir em sql
 P: como usar on conflict
+P: inserir ou atualizar no mesmo comando
 R: **Upsert** = inserir; se já existir (conflito numa chave única), atualizar:
 ```sql
 -- SQLite e PostgreSQL
@@ -316,6 +325,7 @@ Q: consequencia | a lógica fica escondida no banco, então deve ser usado com m
 P: o que é trigger em sql
 P: como criar um gatilho no sqlite
 P: como manter histórico de alterações com trigger
+P: registrar automaticamente quem alterou a linha
 R: **Trigger** roda automaticamente antes ou depois de um INSERT, UPDATE ou DELETE:
 ```sql
 CREATE TABLE historico_precos (
@@ -378,6 +388,8 @@ Q: porque | relatórios pedem um valor por coluna, como um mês em cada coluna, 
 Q: regra | no SQLite se faz com CASE WHEN dentro de SUM | -> sql-basico:case-when
 P: o que é pivot em sql
 P: como transformar linhas em colunas em sql
+P: transformar linhas em colunas
+P: mostrar os meses lado a lado
 R: **Pivotar** é transformar valores de linhas em colunas. O jeito portátil é com `CASE` dentro da agregação:
 ```sql
 SELECT c.nome,
@@ -416,6 +428,8 @@ Q: porque | quase sempre a lentidão vem de ler linhas demais, por falta de índ
 Q: regra | olhar o plano de execução antes de mudar qualquer coisa
 P: como otimizar consultas sql
 P: minha consulta sql está lenta
+P: meu select demora quando a tabela é grande
+P: banco de dados lento
 R: Um roteiro:
 1. **meça** e veja o **plano de execução** (`EXPLAIN QUERY PLAN` / `EXPLAIN ANALYZE`);
 2. crie **índices** para os filtros e as junções (principalmente nas chaves estrangeiras);
