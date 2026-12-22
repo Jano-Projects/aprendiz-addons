@@ -1,6 +1,6 @@
 
 # JasperLivre · dúvidas e uso
-# Respostas tiradas da ajuda (F1) e do README do JasperLivre 0.19.0 (repositório jasperlivre).
+# Respostas tiradas da ajuda (F1) e do README do JasperLivre 0.21.0 (repositório jasperlivre).
 # Para mexer no relatório aberto, peça ao Aprendiz no modo ferramenta (botão Perguntar ao Aprendiz do editor).
 #
 # Para o raciocínio do Aprendiz (docs/guias/addons.md do aprendiz-dev):
@@ -253,10 +253,39 @@ P: qual a diferença entre $P{} e $P!{} na consulta
 P: como passar parâmetro para a consulta
 P: onde fica a senha do banco no relatório
 P: o jasperlivre conecta no banco
+P: como mudar o sql do relatório
+P: como trocar a consulta do relatório
 R: A consulta fica no painel **Dados**. O relatório guarda o SQL e a lista de campos, **não** a conexão nem a senha: quem conecta é o sistema que executa o relatório. Cada coluna do resultado vai para o campo de mesmo nome.
 - **`$P{NOME}`** na consulta vira um parâmetro seguro (bind).
 - **`$P!{NOME}`** é colado como texto no SQL: use só para trechos como ORDER BY.
 - **Criar campos a partir do SELECT** cria os campos que faltam. Pelo Aprendiz: *usa esta consulta: select ...* (ele avisa as colunas sem campo).
+
+F: ver-consulta
+A: ver o sql, mostrar a consulta, sql do relatório aberto, query do relatório, copiar o sql
+Q: porque | o SQL fica dentro do .jrxml, e o painel Dados mostra e edita esse texto | -> consulta-sql
+B: A consulta do relatório aberto está em **Dados → Consulta SQL** (dois cliques). Pelo Aprendiz, *mostra o sql do relatório* traz o SQL inteiro no chat.
+E: Peça *mostra o sql do relatório*, ou dê dois cliques em **Dados → Consulta SQL**.
+C: mostra o sql do relatório
+P: como ver o sql do relatório
+P: onde vejo a consulta do relatório aberto
+P: como copiar o sql do relatório
+P: dá para ver a query do relatório
+R: No painel **Dados**, dê dois cliques em **Consulta SQL**: a janela mostra o SQL inteiro, para ler, copiar ou editar. Pelo Aprendiz (JasperLivre 0.21 ou mais novo), *mostra o sql do relatório* traz a consulta completa no chat, com as quebras de linha e os comentários, sem mudar nada.
+
+F: ver-campos
+A: ver os campos, listar campos, listar parâmetros, listar variáveis, o que tem no relatório
+Q: parte-de | campos, parâmetros e variáveis ficam no painel Dados | -> campos-parametros-variaveis
+B: O painel **Dados** lista os campos, os parâmetros e as variáveis. Pelo Aprendiz: *lista os campos*, *lista os parâmetros* ou *lista as variáveis*.
+C: descreve o relatório aberto
+P: como ver os campos do relatório
+P: onde vejo os parâmetros do relatório
+P: como ver a expressão de uma variável
+P: como saber o que tem no relatório
+R: O painel **Dados**, à esquerda, tem os campos, os parâmetros, as variáveis e os grupos; **F2** abre os detalhes do item. Pelo Aprendiz (JasperLivre 0.21 ou mais novo):
+- *lista os campos*, com o tipo de cada um;
+- *lista os parâmetros*, com o valor padrão;
+- *lista as variáveis*, com o cálculo e a expressão, ou uma só: *qual a expressão da variável V_TOTAL?*;
+- *descreve o relatório aberto*, com o resumo de tudo.
 
 # ======================================================================= totais e grupos
 
@@ -610,7 +639,7 @@ P: o aprendiz consegue agrupar o relatório
 P: o aprendiz soma a coluna para mim
 R: Com o JasperLivre aberto e o Aprendiz instalado, o botão **Perguntar ao Aprendiz** (canto direito da barra) abre o assistente ao lado, e ele executa no editor. Se o Aprendiz não estiver instalado, o botão oferece **Instalar o Aprendiz** (o editor baixa o instalador oficial e confere o SHA-256).
 - **criar**: *cria um relatório novo com grupos em paisagem* (pergunta o título e os campos);
-- **consultar**: *quais campos tem esse relatório?*, *por que a compilação falhou?* e *confere as fórmulas do relatório*;
+- **consultar**, sem mudar nada: *qual o sql do relatório?*, *quais são os campos?* (ou os parâmetros, ou as variáveis; 0.21), *descreve o relatório aberto*, *por que a compilação falhou?* e *confere as fórmulas do relatório*;
 - **editar**: *adiciona o campo valor decimal*, *remove o campo cidade*, *usa esta consulta: select ...*;
 - **grupos e totais** (0.19): *agrupa o relatório por cliente*, *adiciona o total de valor* e *adiciona o total de valor por grupo*;
 - **página** (0.19): *numera as páginas*, *muda o título para Vendas do mês*, *cria o parâmetro data_inicial do tipo data* e *põe o relatório em paisagem*;
