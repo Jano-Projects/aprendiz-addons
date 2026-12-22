@@ -181,6 +181,8 @@ P: o que é read committed e serializable
 P: o que é leitura suja leitura não repetível e fantasma
 P: níveis de isolamento
 P: isolamento de transação
+P: dois usuários mexendo no mesmo registro ao mesmo tempo
+P: duas pessoas alterando o mesmo pedido
 R: Quando transações rodam ao mesmo tempo, três **anomalias** podem aparecer:
 - **leitura suja:** ler um dado alterado por outra transação que ainda não deu COMMIT (e que pode ser desfeito);
 - **leitura não repetível:** ler a mesma linha duas vezes e ver valores diferentes, porque outra transação alterou no meio;

@@ -1,6 +1,6 @@
 {
   "formato": 2,
-  "gerado_em": "2026-12-22T14:36:47+00:00",
+  "gerado_em": "2026-12-22T18:07:56+00:00",
   "total": 42,
   "addons": [
     {
@@ -379,7 +379,7 @@
       "arquivo": "addons/aprendiz-do-zero.aprendiz",
       "tamanho": 14371,
       "sha256": "71c4210b53b54947603fca4406bfae292e4db64148b43a3e76b3423f8e371c96",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "como criar um assistente como o aprendiz do zero",
@@ -410,7 +410,7 @@
     {
       "id": "atalhos-windows",
       "nome": "Atalhos de teclado do Windows",
-      "versao": "2.0.0",
+      "versao": "2.0.1",
       "autor": "Jano Projects",
       "descricao": "Atalhos do Windows 10 e 11 para janelas, capturas de tela, área de transferência, navegador e produtividade. Entende vários jeitos de perguntar (\"como tirar print\", \"o que faz Win+D\"…).",
       "licenca": "CC0-1.0",
@@ -432,12 +432,12 @@
         "linguagem"
       ],
       "versao_minima_app": "2.0.0",
-      "criado_com": "2.0.1",
+      "criado_com": "2.28.0",
       "dependencias": [],
       "recomendado": {
-        "busca": "hibrido",
+        "busca": "bm25",
         "resposta": "trabalhada",
-        "acerto": 0.992
+        "acerto": 0.976
       },
       "conhecimentos": 31,
       "verbetes": 0,
@@ -450,9 +450,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/atalhos-windows.aprendiz",
-      "tamanho": 4607,
-      "sha256": "c7c55c39be5ee5e06ed6796d2aa89a8a134244a8afd0d297724c304b40860018",
-      "atualizado_em": "2026-12-04",
+      "tamanho": 4861,
+      "sha256": "de5efb94a220334476ab3f422aabd3218892a54bc05f5d38d72d758db3be8124",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "como abrir o explorador de arquivos no windows",
@@ -565,13 +565,13 @@
       "arquivo": "addons/boas-vindas-lusofonia.aprendiz",
       "tamanho": 886,
       "sha256": "503b6e866fbdf013a0942a323ebf725c94fc4b3bf10fb9ba517f8d94dac5023e",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-11-18",
       "amostra": []
     },
     {
       "id": "c-basico",
       "nome": "C 1 · Básico",
-      "versao": "2.0.0",
+      "versao": "2.0.1",
       "autor": "Jano Projects",
       "descricao": "Linguagem C do zero: instalar o compilador (gcc), primeiro programa, main, printf e scanf, tipos, operadores, if, switch, laços, funções, vetores e strings básicas.",
       "licenca": "CC-BY-4.0",
@@ -594,7 +594,7 @@
         "linguagem"
       ],
       "versao_minima_app": "2.0.0",
-      "criado_com": "2.0.1",
+      "criado_com": "2.28.0",
       "dependencias": [
         {
           "id": "prog-logica",
@@ -603,7 +603,7 @@
         }
       ],
       "recomendado": {
-        "busca": "hibrido",
+        "busca": "bm25",
         "resposta": "trabalhada",
         "acerto": 0.992
       },
@@ -618,9 +618,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/c-basico.aprendiz",
-      "tamanho": 10978,
-      "sha256": "46b14fa6e77fb9e22b3d2f68921c354b736578066f935072cdb8cec412975471",
-      "atualizado_em": "2026-12-04",
+      "tamanho": 11111,
+      "sha256": "dd31fd0f3bf2a99663879267b589a638a0b0dfd141121f42406bf79ced320869",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "o que é a linguagem c",
@@ -651,7 +651,7 @@
     {
       "id": "c-intermediario",
       "nome": "C 2 · Intermediário",
-      "versao": "2.0.1",
+      "versao": "2.0.2",
       "autor": "Jano Projects",
       "descricao": "Ponteiros, aritmética de ponteiros, malloc e free, structs, enums, typedef, strings da string.h, arquivos, o pré-processador, vários arquivos .c/.h e o make.",
       "licenca": "CC-BY-4.0",
@@ -674,7 +674,7 @@
         "linguagem"
       ],
       "versao_minima_app": "2.0.0",
-      "criado_com": "2.0.1",
+      "criado_com": "2.28.0",
       "dependencias": [
         {
           "id": "c-basico",
@@ -685,7 +685,7 @@
       "recomendado": {
         "busca": "fuzzy",
         "resposta": "trabalhada",
-        "acerto": 1.0
+        "acerto": 0.99
       },
       "conhecimentos": 27,
       "verbetes": 0,
@@ -698,9 +698,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/c-intermediario.aprendiz",
-      "tamanho": 10353,
-      "sha256": "399836f94c0c7bfb6c47b1c22541dfd026009aeb39d39f873305ffabc107f011",
-      "atualizado_em": "2026-12-04",
+      "tamanho": 10421,
+      "sha256": "30539fdc28199f8047f4ba034d333d8820743b22647dd76ee466f8861a5e4d0c",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "o que é ponteiro em c",
@@ -861,7 +861,7 @@
       "arquivo": "addons/cpp-basico.aprendiz",
       "tamanho": 9897,
       "sha256": "87c925085a385b6fbba7e6923f53d7b4450eedd4daf7b01b7b1d1d55fadc8583",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "o que é c++",
@@ -942,7 +942,7 @@
       "arquivo": "addons/cpp-intermediario.aprendiz",
       "tamanho": 9779,
       "sha256": "a05ce906eb3beabb38bb038b50b305c46c7df2ca8a774a98dc2c6c7fb3890052",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "como fazer herança em c++",
@@ -1023,7 +1023,7 @@
       "arquivo": "addons/cpp-avancado.aprendiz",
       "tamanho": 10995,
       "sha256": "ea1fa096056e0f512a465bf999f613f614238368cf846473e6c82bc23cda8c6e",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "o que é semântica de movimento em c++",
@@ -1054,7 +1054,7 @@
     {
       "id": "aplicacao-calculadora-rtc",
       "nome": "Calculadora RTC Fácil · dúvidas e uso",
-      "versao": "2.2.0",
+      "versao": "2.2.1",
       "autor": "Jano Projects",
       "descricao": "Dúvidas de contadores, analistas fiscais e de ERP e desenvolvedores sobre a Calculadora RTC Fácil 2.2 e a Reforma Tributária do Consumo: CBS, IBS, Imposto Seletivo, tributos antigos e novos, venda entre estados, DIFAL, ISS, Simples Nacional, classificação, conferência de NF-e, erros, API e instalação. Responde perguntas com várias partes e o caso de quem pergunta. Informações de 18/12/2026.",
       "licenca": "CC-BY-4.0",
@@ -1098,8 +1098,8 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/aplicacao-calculadora-rtc.aprendiz",
-      "tamanho": 34668,
-      "sha256": "1779b05d5fb752042b273fbc2d473db2d0a6ceaed46f62cf76ba573868dc9bed",
+      "tamanho": 34783,
+      "sha256": "595843345d4d7975ecbbccc5e12c14d035feca76cfa35927d5ac8716111bb9d0",
       "atualizado_em": "2026-12-22",
       "amostra": [
         {
@@ -1131,7 +1131,7 @@
     {
       "id": "atalhos-terminal-linux",
       "nome": "Comandos do terminal Linux",
-      "versao": "2.0.0",
+      "versao": "2.0.1",
       "autor": "Jano Projects",
       "descricao": "Os comandos de terminal mais usados no dia a dia: arquivos, pastas, busca, disco, processos e atualização do sistema.",
       "licenca": "CC0-1.0",
@@ -1153,12 +1153,12 @@
         "linguagem"
       ],
       "versao_minima_app": "2.0.0",
-      "criado_com": "2.0.1",
+      "criado_com": "2.28.0",
       "dependencias": [],
       "recomendado": {
-        "busca": "hibrido",
+        "busca": "bm25",
         "resposta": "trabalhada",
-        "acerto": 0.985
+        "acerto": 1.0
       },
       "conhecimentos": 34,
       "verbetes": 0,
@@ -1171,9 +1171,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/atalhos-terminal-linux.aprendiz",
-      "tamanho": 5140,
-      "sha256": "04f591d998aadf53338eddf6005106eae56165e6c59dd51916544beadbccf64d",
-      "atualizado_em": "2026-12-04",
+      "tamanho": 5381,
+      "sha256": "7276ea01277d8efb7ff30219275c3d8eff731c98c812bd576e95f85664fcd65d",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "como listar os arquivos de uma pasta no terminal linux",
@@ -1204,7 +1204,7 @@
     {
       "id": "compreensao-portugues",
       "nome": "Compreensão do português",
-      "versao": "2.1.5",
+      "versao": "2.1.6",
       "autor": "Jano Projects",
       "descricao": "A raiz da conversa do Aprendiz: entende o tipo de pergunta (o que é, como fazer, onde fica…), junta tudo o que você ensinou sobre um assunto (\"o que você sabe sobre o carro?\"), entende expressões e formas irregulares (\"fui\", \"fiz\" → ser, fazer), responde sobre si mesmo e, quando não sabe algo, indica o addon da loja que sabe. Traz um léxico com mais de 300 mil palavras. Lemas derivados de lemmatization-lists, de Michal Měchura (ODbL).",
       "licenca": "ODbL-1.0",
@@ -1247,8 +1247,8 @@
       },
       "norma": null,
       "arquivo": "addons/compreensao-portugues.aprendiz",
-      "tamanho": 862015,
-      "sha256": "d3b6207fafe66d4b4b51d415f9ddfab440262b0a5881dd55a838091b5e669b82",
+      "tamanho": 863015,
+      "sha256": "315734d6495206401b8edd695a87e97985bb3981db0ebd6289e2025b749605cd",
       "atualizado_em": "2026-12-22",
       "amostra": []
     },
@@ -1297,7 +1297,7 @@
       "arquivo": "addons/conversoes-medidas.aprendiz",
       "tamanho": 4415,
       "sha256": "c495bebe59282212de01e1194e3d7cceb0c31e700a13fefb8e62ba0bea8d432a",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "quantos ml tem uma xícara de chá",
@@ -1378,13 +1378,13 @@
       "arquivo": "addons/dialogo-portugues.aprendiz",
       "tamanho": 5448,
       "sha256": "994e48d97633ee2eb1b48eb95a139d3011a2e9f6fd1316072b4638d314239d1e",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-11-23",
       "amostra": []
     },
     {
       "id": "aplicacao-jasperlivre",
       "nome": "JasperLivre · dúvidas e uso",
-      "versao": "2.1.0",
+      "versao": "2.1.1",
       "autor": "Jano Projects",
       "descricao": "Dúvidas de desenvolvedores, analistas de ERP e de quem mantém relatórios JasperReports sobre o JasperLivre: jrxml e jasper, versões do JasperReports e formato 7, parâmetros e filtros, expressões, BigDecimal, campos nulos, grupos e totais, Página X de Y, sub-relatórios, listas, tabelas, gráficos, fontes no PDF, prévia real, erros de compilação e instalação. Responde perguntas com várias partes e o caso de quem pergunta, com o pedido pronto para o editor. Tirado da ajuda do JasperLivre 0.21.",
       "licenca": "CC-BY-4.0",
@@ -1409,12 +1409,12 @@
         "linguagem"
       ],
       "versao_minima_app": "2.26.0",
-      "criado_com": "2.26.0",
+      "criado_com": "2.28.0",
       "dependencias": [],
       "recomendado": {
         "busca": "hibrido",
         "resposta": "trabalhada",
-        "acerto": 0.986
+        "acerto": 0.981
       },
       "conhecimentos": 46,
       "verbetes": 0,
@@ -1427,8 +1427,8 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/aplicacao-jasperlivre.aprendiz",
-      "tamanho": 18238,
-      "sha256": "cac77f971ee01421f439bc388b58e075a1a3e37d76828a1e3f1c1237bba8ed89",
+      "tamanho": 18375,
+      "sha256": "3d7a56d93092671cb310ac10ce537bdb834fc64ff9b22d38b6c3747d143a310b",
       "atualizado_em": "2026-12-22",
       "amostra": [
         {
@@ -1618,7 +1618,7 @@
       "arquivo": "addons/expressoes-guine-bissau.aprendiz",
       "tamanho": 1079099,
       "sha256": "3a282e0f11ee9fb9e1686f398b8bec13fba9b81fc31f0ac0ae96cbacb4019cec",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "qual a ortografia da guine bissau",
@@ -1830,7 +1830,7 @@
       "arquivo": "addons/girias-angola.aprendiz",
       "tamanho": 1119859,
       "sha256": "9beffb6805f036a5c21656c5c688f29e54257488d37f2e89044c1cf0a817d709",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "qual a ortografia de angola",
@@ -2015,7 +2015,7 @@
       "arquivo": "addons/expressoes-cabo-verde.aprendiz",
       "tamanho": 1113981,
       "sha256": "ea8408b069bb1b9efd025ff0ea7c46eebefbad1687e6393883d4674df8fe7ef8",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "qual a ortografia de cabo verde",
@@ -2196,7 +2196,7 @@
       "arquivo": "addons/girias-mocambique.aprendiz",
       "tamanho": 1118863,
       "sha256": "99232effee00d420cc40574f0858be8a7245970ba3b684e45dcede32d21536fb",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "qual a ortografia de mocambique",
@@ -2424,7 +2424,7 @@
       "arquivo": "addons/girias-portugal.aprendiz",
       "tamanho": 1116902,
       "sha256": "db8aa00849a3a4ab79344d95248210c1e7c71ddccab7af8d79b5a35c78336ec6",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "qual a ortografia oficial de portugal",
@@ -2560,7 +2560,7 @@
       "arquivo": "addons/expressoes-sao-tome-e-principe.aprendiz",
       "tamanho": 1112390,
       "sha256": "1bea7c5ce5526f052c6ab47f51539372f5874c02239b1d259b2c532f04aee66f",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "qual a ortografia de sao tome e principe",
@@ -2783,7 +2783,7 @@
       "arquivo": "addons/expressoes-timor-leste.aprendiz",
       "tamanho": 1113811,
       "sha256": "a58f2529d090391b0c22db99a62d25190e3f0b45e146e235a6729fdf85e9a52a",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "quais as linguas oficiais de timor leste",
@@ -3079,7 +3079,7 @@
       "arquivo": "addons/girias-brasil.aprendiz",
       "tamanho": 8105498,
       "sha256": "d2510304d04816aa510c07f9e03a1b3a7c58aac08946e45b050a04ef4d5233cc",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "qual a ortografia oficial do brasil",
@@ -3110,7 +3110,7 @@
     {
       "id": "prog-logica",
       "nome": "Programação 1 · Lógica e algoritmos",
-      "versao": "2.0.0",
+      "versao": "2.0.1",
       "autor": "Jano Projects",
       "descricao": "O começo de tudo: o que é um programa, algoritmo, variável, tipos, operadores, decisões, repetições, funções, recursão, pseudocódigo, fluxograma e como encontrar erros. Primeiro passo da trilha de programação.",
       "licenca": "CC-BY-4.0",
@@ -3133,12 +3133,12 @@
         "linguagem"
       ],
       "versao_minima_app": "2.0.0",
-      "criado_com": "2.0.0",
+      "criado_com": "2.28.0",
       "dependencias": [],
       "recomendado": {
-        "busca": "fuzzy",
+        "busca": "tfidf",
         "resposta": "trabalhada",
-        "acerto": 0.983
+        "acerto": 0.989
       },
       "conhecimentos": 45,
       "verbetes": 0,
@@ -3151,9 +3151,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/prog-logica.aprendiz",
-      "tamanho": 15472,
-      "sha256": "38471868421da2e521df02bdd098fb5de67e70cfc9371a0c6edec7c4283b8245",
-      "atualizado_em": "2026-12-04",
+      "tamanho": 15687,
+      "sha256": "e35064dbe6fb08ea051c5a31c61e2cf381ca853c2f28dc99a2f9fcda633f22e0",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "o que é programação",
@@ -3184,7 +3184,7 @@
     {
       "id": "prog-vocabulario",
       "nome": "Programação 2 · Vocabulário e boas práticas",
-      "versao": "2.0.0",
+      "versao": "2.0.1",
       "autor": "Jano Projects",
       "descricao": "Os nomes que todo programador usa: camelCase e snake_case, compilador, IDE, biblioteca, framework, API, Git, commit, branch, testes, paradigmas, DRY, KISS, SOLID e como escolher bons nomes.",
       "licenca": "CC-BY-4.0",
@@ -3208,7 +3208,7 @@
         "linguagem"
       ],
       "versao_minima_app": "2.0.0",
-      "criado_com": "2.0.0",
+      "criado_com": "2.28.0",
       "dependencias": [
         {
           "id": "prog-logica",
@@ -3217,9 +3217,9 @@
         }
       ],
       "recomendado": {
-        "busca": "hibrido",
+        "busca": "bm25",
         "resposta": "trabalhada",
-        "acerto": 0.987
+        "acerto": 1.0
       },
       "conhecimentos": 42,
       "verbetes": 0,
@@ -3232,9 +3232,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/prog-vocabulario.aprendiz",
-      "tamanho": 15451,
-      "sha256": "3deff40f2e918f63ee195b64961e750ecb60ef5f26222fdc743082578bfd5ad8",
-      "atualizado_em": "2026-12-04",
+      "tamanho": 15568,
+      "sha256": "159a335714462b6c5419c8b15a8f98277a7495b6ab932ebdc01f487fdeab2959",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "o que é camelcase",
@@ -3265,7 +3265,7 @@
     {
       "id": "prog-estruturas-dados",
       "nome": "Programação 3 · Estruturas de dados",
-      "versao": "2.0.1",
+      "versao": "2.0.2",
       "autor": "Jano Projects",
       "descricao": "Vetores, listas ligadas, pilhas, filas, tabelas hash, árvores, grafos e heaps; Big-O, busca linear e binária e os algoritmos de ordenação, explicados com exemplos.",
       "licenca": "CC-BY-4.0",
@@ -3288,7 +3288,7 @@
         "linguagem"
       ],
       "versao_minima_app": "2.0.0",
-      "criado_com": "2.0.1",
+      "criado_com": "2.28.0",
       "dependencias": [
         {
           "id": "prog-logica",
@@ -3297,9 +3297,9 @@
         }
       ],
       "recomendado": {
-        "busca": "hibrido",
+        "busca": "fuzzy",
         "resposta": "trabalhada",
-        "acerto": 0.977
+        "acerto": 0.984
       },
       "conhecimentos": 36,
       "verbetes": 0,
@@ -3312,9 +3312,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/prog-estruturas-dados.aprendiz",
-      "tamanho": 13508,
-      "sha256": "f59b0f824efcfdc900721fc3a0772869f2b53213ee62e1838021cb1a843eb2db",
-      "atualizado_em": "2026-12-04",
+      "tamanho": 13544,
+      "sha256": "4c70f5b05ada411267b81f110e38ecff82a1e9b7cb66305917dd9a970573fb60",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "o que é estrutura de dados",
@@ -3345,7 +3345,7 @@
     {
       "id": "prog-banco-dados",
       "nome": "Programação 4 · Bancos de dados (conceitos)",
-      "versao": "2.0.1",
+      "versao": "2.0.2",
       "autor": "Jano Projects",
       "descricao": "Como os dados são guardados: tabela, linha, coluna, chave primária e estrangeira, relacionamentos 1:1, 1:N e N:N, modelo ER, normalização, índices, transações, ACID, SQL e NoSQL. Prepara para a trilha de SQL.",
       "licenca": "CC-BY-4.0",
@@ -3369,7 +3369,7 @@
         "linguagem"
       ],
       "versao_minima_app": "2.0.0",
-      "criado_com": "2.1.0",
+      "criado_com": "2.28.0",
       "dependencias": [
         {
           "id": "prog-logica",
@@ -3378,9 +3378,9 @@
         }
       ],
       "recomendado": {
-        "busca": "hibrido",
+        "busca": "bm25",
         "resposta": "trabalhada",
-        "acerto": 1.0
+        "acerto": 0.98
       },
       "conhecimentos": 27,
       "verbetes": 0,
@@ -3393,9 +3393,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/prog-banco-dados.aprendiz",
-      "tamanho": 10725,
-      "sha256": "c87d332c212ceef81af2a0048ab2ca8c2b75fd2a2a2c5237975904508ac4bb39",
-      "atualizado_em": "2026-12-04",
+      "tamanho": 10917,
+      "sha256": "07328f74c728f1314c9ac4e5ed75aa595ad04eefba5e2dabc81ed77837ff273c",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "o que é banco de dados",
@@ -3426,7 +3426,7 @@
     {
       "id": "python-basico",
       "nome": "Python 1 · Básico",
-      "versao": "2.0.2",
+      "versao": "2.0.3",
       "autor": "Jano Projects",
       "descricao": "Python do zero: instalar, rodar, print e input, variáveis, tipos, strings, f-strings, listas, tuplas, dicionários, conjuntos, if, for, while, funções, módulos, erros e arquivos.",
       "licenca": "CC-BY-4.0",
@@ -3447,7 +3447,7 @@
         "linguagem"
       ],
       "versao_minima_app": "2.0.0",
-      "criado_com": "2.21.1",
+      "criado_com": "2.28.0",
       "dependencias": [
         {
           "id": "prog-logica",
@@ -3456,9 +3456,9 @@
         }
       ],
       "recomendado": {
-        "busca": "hibrido",
+        "busca": "bm25",
         "resposta": "trabalhada",
-        "acerto": 0.993
+        "acerto": 0.987
       },
       "conhecimentos": 36,
       "verbetes": 0,
@@ -3471,8 +3471,8 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/python-basico.aprendiz",
-      "tamanho": 13643,
-      "sha256": "4b9f74aa8aa6b6939d7bafbe9dc58ec2980718af26b95d4d56b4c194d70f92a2",
+      "tamanho": 14230,
+      "sha256": "9bb921dafbad8768ac1c1c935ae5c1b444f222b7f489a2bc8119e9ff7e22e58e",
       "atualizado_em": "2026-12-14",
       "amostra": [
         {
@@ -3504,7 +3504,7 @@
     {
       "id": "python-avancado",
       "nome": "Python 2 · Avançado",
-      "versao": "2.0.3",
+      "versao": "2.0.4",
       "autor": "Jano Projects",
       "descricao": "Compreensões, geradores, decoradores, gerenciadores de contexto, classes e dunder methods, dataclasses, type hints, ambientes virtuais e pip, pacotes, testes com pytest, async, threads e processos, sqlite3, performance e o que o Aprendiz usa.",
       "licenca": "CC-BY-4.0",
@@ -3528,7 +3528,7 @@
         "linguagem"
       ],
       "versao_minima_app": "2.0.0",
-      "criado_com": "2.22.0",
+      "criado_com": "2.28.0",
       "dependencias": [
         {
           "id": "python-basico",
@@ -3552,8 +3552,8 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/python-avancado.aprendiz",
-      "tamanho": 17151,
-      "sha256": "1c2f1b0ee4d101867bab8ffa240b1b82c43fc1d5ad4c34edacc258c36ec7f9ac",
+      "tamanho": 17289,
+      "sha256": "f4a8a7701d5d4862803764ff8721151c2ff1f616ab7e5267b3fc3f01b5631c33",
       "atualizado_em": "2026-12-15",
       "amostra": [
         {
@@ -3585,7 +3585,7 @@
     {
       "id": "sql-basico",
       "nome": "SQL 1 · Básico",
-      "versao": "2.0.1",
+      "versao": "2.0.2",
       "autor": "Jano Projects",
       "descricao": "SQL do zero com SQLite: criar tabelas, tipos, INSERT, SELECT, WHERE, ORDER BY, LIMIT, UPDATE, DELETE, funções de agregação, GROUP BY, HAVING e JOIN.",
       "licenca": "CC-BY-4.0",
@@ -3608,7 +3608,7 @@
         "linguagem"
       ],
       "versao_minima_app": "2.0.0",
-      "criado_com": "2.0.1",
+      "criado_com": "2.28.0",
       "dependencias": [
         {
           "id": "prog-banco-dados",
@@ -3619,7 +3619,7 @@
       "recomendado": {
         "busca": "hibrido",
         "resposta": "trabalhada",
-        "acerto": 1.0
+        "acerto": 0.992
       },
       "conhecimentos": 27,
       "verbetes": 0,
@@ -3632,9 +3632,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/sql-basico.aprendiz",
-      "tamanho": 12475,
-      "sha256": "ebd5a70b025401e7c87a3e0925b20fefeeb071df1b7b609d940a1f4f7eda9573",
-      "atualizado_em": "2026-12-04",
+      "tamanho": 13103,
+      "sha256": "cf229648bfde1ac8b82c99fa9ebee0dbdcd7cb3c4e5e48a10cb97561c57df9f9",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "como começar a aprender sql",
@@ -3665,7 +3665,7 @@
     {
       "id": "sql-avancado",
       "nome": "SQL 2 · Avançado",
-      "versao": "2.0.0",
+      "versao": "2.0.1",
       "autor": "Jano Projects",
       "descricao": "Subconsultas, CTE e WITH RECURSIVE, funções de janela (ROW_NUMBER, RANK, LAG), CASE, UNION, views, índices, EXPLAIN, transações, triggers, UPSERT, JSON e as diferenças entre SQLite, PostgreSQL, MySQL, SQL Server e Oracle.",
       "licenca": "CC-BY-4.0",
@@ -3689,7 +3689,7 @@
         "linguagem"
       ],
       "versao_minima_app": "2.0.0",
-      "criado_com": "2.0.0",
+      "criado_com": "2.28.0",
       "dependencias": [
         {
           "id": "sql-basico",
@@ -3698,9 +3698,9 @@
         }
       ],
       "recomendado": {
-        "busca": "hibrido",
+        "busca": "fuzzy",
         "resposta": "trabalhada",
-        "acerto": 0.94
+        "acerto": 0.978
       },
       "conhecimentos": 22,
       "verbetes": 0,
@@ -3713,9 +3713,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/sql-avancado.aprendiz",
-      "tamanho": 10348,
-      "sha256": "36e383fbf047191e6e50edf906f5491352f2ad96595e0cff6dfc15a6e42e22eb",
-      "atualizado_em": "2026-12-04",
+      "tamanho": 10533,
+      "sha256": "498991f37ec7a0bbb03c5f3632570a22fd3a4a183ba0c81e7fb57b06709004b0",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "o que é subconsulta em sql",
@@ -3746,7 +3746,7 @@
     {
       "id": "sql-teoria-pratica",
       "nome": "SQL 3 · Teoria e prática",
-      "versao": "2.0.0",
+      "versao": "2.0.1",
       "autor": "Jano Projects",
       "descricao": "A teoria por trás do SQL (modelo relacional, álgebra relacional, dependências funcionais, 1FN a BCNF, níveis de isolamento, B-tree) e exercícios resolvidos sobre um banco de exemplo de uma loja.",
       "licenca": "CC-BY-4.0",
@@ -3770,7 +3770,7 @@
         "linguagem"
       ],
       "versao_minima_app": "2.0.0",
-      "criado_com": "2.0.0",
+      "criado_com": "2.28.0",
       "dependencias": [
         {
           "id": "sql-avancado",
@@ -3779,9 +3779,9 @@
         }
       ],
       "recomendado": {
-        "busca": "hibrido",
+        "busca": "bm25",
         "resposta": "trabalhada",
-        "acerto": 0.962
+        "acerto": 1.0
       },
       "conhecimentos": 27,
       "verbetes": 0,
@@ -3794,9 +3794,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/sql-teoria-pratica.aprendiz",
-      "tamanho": 11952,
-      "sha256": "1722202cb4de757141a4cb0ca7b379281d7734e0aa836abe56e052d3acecfbee",
-      "atualizado_em": "2026-12-04",
+      "tamanho": 11988,
+      "sha256": "76a4f3cc44a7c77cab5ff01d153c06323e5228b5378646675d27236395f81826",
+      "atualizado_em": "2026-11-19",
       "amostra": [
         {
           "pergunta": "o que é o modelo relacional de codd",
@@ -3868,7 +3868,7 @@
       "arquivo": "addons/tema-floresta.aprendiz",
       "tamanho": 588,
       "sha256": "019c01889193afc7f505c97d94aa5ae1997613a91b2636de98944ba72b47fd24",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-11-18",
       "amostra": []
     },
     {
@@ -3915,7 +3915,7 @@
       "arquivo": "addons/tema-grafite.aprendiz",
       "tamanho": 604,
       "sha256": "2eda6b70602b39bd856793f1a18035bfcc22d3f8cc2b3cd610f8889a0dcbaf61",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-11-18",
       "amostra": []
     },
     {
@@ -3962,7 +3962,7 @@
       "arquivo": "addons/tema-ipe.aprendiz",
       "tamanho": 590,
       "sha256": "1154c252d57b4fa1cd3c02b8f4a941bf85084d6cf5200231c20164a1191a44d4",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-11-18",
       "amostra": []
     },
     {
@@ -4009,7 +4009,7 @@
       "arquivo": "addons/tema-oceano.aprendiz",
       "tamanho": 599,
       "sha256": "64b0fc02d0ed79f7f2b3c01154ed5b72db068081a0fafa1c801f098c77dcca89",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-11-18",
       "amostra": []
     },
     {
@@ -4056,7 +4056,7 @@
       "arquivo": "addons/tema-por-do-sol.aprendiz",
       "tamanho": 601,
       "sha256": "86154fc5fca5d8302348294373de2dca0cd709d68fd061b53c8b872d5aabcb65",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-11-18",
       "amostra": []
     },
     {
@@ -4111,7 +4111,7 @@
       "arquivo": "addons/vetores-portugues.aprendiz",
       "tamanho": 1711006,
       "sha256": "ad2e62bb8e5876d9feab5a0e6311f2f5c09b64c54636445d43b3d7cf36f3aa12",
-      "atualizado_em": "2026-12-04",
+      "atualizado_em": "2026-11-18",
       "amostra": []
     }
   ]

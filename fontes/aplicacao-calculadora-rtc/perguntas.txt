@@ -26,6 +26,8 @@ P: para que serve o ibs
 P: cbs ibs e is são a mesma coisa
 P: quais tributos saem e quais entram
 P: quais impostos acabam e quais começam
+P: me explica a reforma de um jeito simples
+P: quais impostos acabam com a reforma
 R: A Reforma Tributária do Consumo (EC 132/2023 e LC 214/2025) cria três tributos:
 - **CBS** (Contribuição sobre Bens e Serviços), da União: substitui **PIS e Cofins**;
 - **IBS** (Imposto sobre Bens e Serviços), de estados, DF e municípios, com uma parte estadual e outra municipal: substitui **ICMS e ISS**;
@@ -57,6 +59,8 @@ P: em que ano cada imposto acaba
 P: quais as fases da reforma
 P: quando começa a valer para valer
 P: o que acontece em 2029
+P: quando começa a valer o imposto novo
+P: em que ano acaba o icms
 R: A transição (EC 132/2023, ADCT arts. 125 a 129, e LC 214/2025):
 - **2026:** ano de teste, com CBS de 0,9% e IBS de 0,1%. Todos os tributos antigos continuam integralmente.
 - **2027 e 2028:** CBS cheia, reduzida em 0,1 ponto; IBS de 0,05% estadual + 0,05% municipal. **PIS e Cofins acabam**, o IPI é zerado (exceto industrialização incentivada na Zona Franca de Manaus) e **o Imposto Seletivo começa**. ICMS e ISS continuam.
@@ -212,6 +216,7 @@ P: quem perde e quem ganha com a reforma
 P: vou ter prejuízo com a reforma
 P: o preço cai com a reforma
 P: me disseram que vai ficar mais barato
+P: vai ficar mais caro com a reforma
 R: Depende do produto, de quem vende e do ano: a reforma mantém a arrecadação total e redistribui o peso.
 - **Tendem a cair ou ficar estáveis:** cesta básica e hortifrúti (alíquota zero), medicamentos da lista oficial e bens industrializados de cadeia longa, que hoje acumulam imposto sobre imposto.
 - **Tendem a subir:** serviços, sobretudo de empresas do lucro presumido (PIS/Cofins de 3,65% vira CBS de 10,4%), e produtos do Imposto Seletivo.
@@ -248,6 +253,7 @@ P: e se a medida provisória do imposto seletivo não virar lei
 P: a lei do imposto seletivo pode não ser aprovada
 P: vinho paga quanto de seletivo
 P: a tela preenche a alíquota do seletivo para mim
+P: imposto sobre bebida e cigarro
 R: Situação em 18/12/2026: as alíquotas de **2027** são as da **Medida Provisória 1.399/2026**, em geral equivalentes às do IPI atual. Exemplos: bebidas açucaradas **2,6%**; cervejas de malte **4,2%**; vinhos e outras fermentadas **8%**; vermutes **12%**; cachaça **20%**; destilados (uísque, vodca, gim) **24%**; cigarros 66,7% sobre o valor de referência mais um valor fixo por maço; bens minerais **zero** até o fim de 2027.
 A tela já preenche **2,6%** (NCM 2202.10.00) e **4,2%** (cervejas, 2203). Nos outros produtos, a alíquota depende de detalhes que o NCM não diz (teor alcoólico, porte do produtor, características do veículo), e você informa. A MP precisa ser convertida em lei; confira o texto oficial para o seu produto.
 
@@ -440,6 +446,7 @@ P: alimento paga cbs
 P: produto de higiene paga menos
 P: remédio não aparece nas sugestões do ncm
 P: pão de padaria é cesta básica
+P: quais alimentos ficam sem imposto
 R: A LC 214 lista os tratamentos favorecidos em **anexos**, cada um ligado a classificações tributárias:
 - **Redução de 100% (alíquota zero):** Cesta Básica Nacional (Anexo I) e hortícolas, frutas e ovos (Anexo XV). Classificações típicas `200003` e `200014`.
 - **Redução de 60%:** alimentos (Anexo VII), higiene pessoal e limpeza (Anexo VIII), insumos agropecuários (Anexo IX), serviços de educação e saúde. Classificações como `200034`, `200035`, `200038`, `200028`.
@@ -584,6 +591,8 @@ P: minha guia do simples vai subir
 P: o das continua existindo
 P: sou do simples e vendo cesta básica pago cbs
 P: produto com alíquota zero no simples
+P: empresa do simples precisa destacar cbs na nota
+P: o que muda para quem é do simples nacional
 R: Não é um imposto a mais. De 2027 em diante, dentro do DAS, a parte da guia que era **PIS/Cofins** passa a se chamar **CBS** (e um pouco de IBS), e esse valor é informado (na NF-e, pelo Evento de Tributação do Simples Nacional): no Anexo I, 1ª faixa, os 15,50% viram 15,33% de CBS e 0,17% de IBS. **A alíquota efetiva e o DAS não mudam.**
 Na tela, escolha *Simples Nacional* no painel *Quem emite a nota*, informe a receita dos últimos 12 meses e compare as datas: os cartões mostram o **DAS da nota**, igual nas duas. Se o painel estiver no regime regular, a tela mostra a CBS cheia, de cerca de 11%, que não é a do Simples.
 
@@ -1168,6 +1177,7 @@ P: quem compra aproveita crédito de ibs
 P: o simples aproveita crédito das compras
 P: o imposto seletivo gera crédito
 P: o que é não cumulativo
+P: abater o imposto do que eu comprei
 R: CBS e IBS são **não cumulativos**: cada empresa da cadeia abate o que foi pago na etapa anterior.
 - **Regime regular:** quem compra aproveita a CBS e o IBS cobrados na compra.
 - **Simples dentro do DAS:** não aproveita crédito do que compra; o imposto do fornecedor fica no custo. E quem compra do Simples só aproveita a parte paga na guia.

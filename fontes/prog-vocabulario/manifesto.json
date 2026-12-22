@@ -1,7 +1,7 @@
 {
   "id": "prog-vocabulario",
   "nome": "Programação 2 · Vocabulário e boas práticas",
-  "versao": "2.0.0",
+  "versao": "2.0.1",
   "autor": "Jano Projects",
   "descricao": "Os nomes que todo programador usa: camelCase e snake_case, compilador, IDE, biblioteca, framework, API, Git, commit, branch, testes, paradigmas, DRY, KISS, SOLID e como escolher bons nomes.",
   "licenca": "CC-BY-4.0",

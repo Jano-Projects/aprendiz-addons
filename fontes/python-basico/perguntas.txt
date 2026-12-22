@@ -24,6 +24,7 @@ P: como instalar python no linux
 P: como saber a versão do python
 P: instalar python no fedora
 P: instalar python no ubuntu
+P: colocar o python no meu computador
 R: - **Windows:** baixe em python.org/downloads e, na primeira tela do instalador, marque **"Add python.exe to PATH"**. Ou, no terminal: `winget install Python.Python.3.13`.
 - **Ubuntu/Debian:** já vem instalado; acrescente o pip e o venv: `sudo apt install python3-pip python3-venv`.
 - **Fedora:** já vem instalado; `sudo dnf install python3-pip` se precisar.
@@ -36,6 +37,8 @@ Q: porque | o interpretador lê o arquivo .py e executa linha por linha | -> pyt
 P: como rodar um programa python
 P: como executar um arquivo .py
 P: o que é o modo interativo do python
+P: executar meu arquivo .py
+P: abrir o script que eu fiz
 R: Duas formas:
 - **arquivo:** crie `ola.py` com `print("Olá!")` e rode no terminal: `python ola.py` (no Linux, `python3 ola.py`);
 - **modo interativo (REPL):** digite só `python` e teste linha por linha (os `>>>` são o convite para digitar). Sai com `exit()` ou Ctrl+D (Ctrl+Z e Enter no Windows).
@@ -78,6 +81,8 @@ P: como converter input para número
 P: como pegar o que o usuário digitou em python
 P: input em python
 P: como ler do teclado em python
+P: perguntar o nome da pessoa e guardar a resposta
+P: receber o que o usuário escreveu
 R: `input()` mostra uma mensagem e devolve o que foi digitado, **sempre como texto**:
 ```python
 nome = input("Seu nome: ")
@@ -154,6 +159,9 @@ Q: porque | o texto é imutável e vem com métodos prontos como upper, split e 
 P: como usar strings em python
 P: métodos de string em python
 P: como manipular texto em python
+P: deixar o texto em maiúsculas em python
+P: trocar uma palavra dentro do texto
+P: tirar espaços sobrando do texto
 R: ```python
 s = "  Olá, Mundo  "
 s.strip()              # "Olá, Mundo"  (tira espaços das pontas)
@@ -174,6 +182,7 @@ F: f-string
 A: f-string, formatar texto, variável dentro do texto, interpolação
 Q: porque | o f antes das aspas deixa pôr variáveis entre chaves dentro do texto | -> strings
 P: o que é f-string em python
+P: juntar texto com variável
 P: como formatar texto em python
 P: como mostrar duas casas decimais em python
 P: o que é f string
@@ -199,6 +208,9 @@ Q: porque | [início:fim] pega um pedaço; o fim não entra e índices negativos
 P: como fatiar string em python
 P: o que é slicing em python
 P: como inverter uma string em python
+P: pegar as primeiras letras de um texto
+P: pegar só o final do texto
+P: virar a palavra de trás para frente
 R: **Fatiar** pega um pedaço com `[início:fim:passo]` (o fim não entra):
 ```python
 s = "Python"
@@ -219,6 +231,7 @@ P: como usar if em python
 P: como fazer if elif else em python
 P: if em python
 P: condicional em python
+P: fazer uma coisa só se a condição for verdadeira
 R: ```python
 nota = float(input("Nota: "))
 
@@ -264,6 +277,9 @@ P: for em python
 P: laço em python
 P: loop em python
 P: repetição em python
+P: repetir uma coisa 10 vezes
+P: passar por cada item da lista
+P: contar de 1 até 100
 R: O `for` do Python percorre **qualquer coleção**, item por item:
 ```python
 for fruta in ["maçã", "pera", "uva"]:
@@ -291,6 +307,8 @@ Q: porque | repete enquanto a condição for verdadeira | -> prog-logica:repetic
 P: como usar while em python
 P: como usar break e continue em python
 P: while em python
+P: repetir até o usuário digitar sair
+P: ficar perguntando até acertar
 R: ```python
 tentativas = 0
 while tentativas < 3:
@@ -315,6 +333,10 @@ P: como adicionar e remover itens de uma lista
 P: como ordenar lista em python
 P: lista em python
 P: listas python
+P: guardar vários nomes numa variável só
+P: colocar mais um item na lista
+P: tirar um item da lista
+P: ver quantos itens tem na lista
 R: A **lista** é ordenada, mutável e aceita qualquer tipo:
 ```python
 notas = [7, 8.5, 6]
@@ -337,6 +359,7 @@ A: tupla, tuple, lista que não muda, parênteses
 Q: diferente-de | a tupla não pode ser alterada depois de criada, ao contrário da lista | -> lista
 P: o que é tupla em python
 P: diferença entre lista e tupla
+P: lista que não pode ser alterada
 R: A **tupla** é como uma lista, mas **imutável**: depois de criada, não muda.
 ```python
 ponto = (3, 4)
@@ -355,6 +378,7 @@ P: como percorrer um dicionário
 P: dicionário python
 P: dict
 P: como usar dicionários em python
+P: procurar o telefone pelo nome da pessoa
 R: O **dicionário** guarda pares **chave → valor** e acha uma chave muito rápido:
 ```python
 aluno = {"nome": "Ana", "idade": 20}
@@ -375,6 +399,7 @@ A: contar ocorrências, counter, frequência
 Q: porque | o Counter monta um dicionário de quantas vezes cada item aparece | -> dicionario
 P: como contar ocorrências em python
 P: como contar palavras em um texto em python
+P: ver qual item mais se repete
 R: Com dicionário:
 ```python
 texto = "o rato roeu a roupa do rei de roma o rato"
@@ -396,6 +421,8 @@ P: o que é set em python
 P: como remover duplicados de uma lista em python
 P: o que é um set
 P: conjunto em python
+P: tirar os repetidos de uma lista
+P: ver o que tem em comum entre duas listas
 R: O **conjunto** (`set`) guarda itens **sem repetição** e responde "está aqui?" muito rápido:
 ```python
 cores = {"azul", "verde", "azul"}    # {'azul', 'verde'}
@@ -421,6 +448,7 @@ P: como usar def em python
 P: o que é return em python
 P: função em python
 P: def python
+P: parar de repetir o mesmo código em python
 R: ```python
 def imc(peso, altura):
     """Calcula o índice de massa corporal."""   # docstring
@@ -543,6 +571,9 @@ P: quais as exceções mais comuns em python
 P: como tratar exceção em python
 P: exceção em python
 P: try except
+P: o programa quebra quando o arquivo não existe
+P: mostrar uma mensagem em vez de dar erro
+P: a pessoa digitou letra em vez de número
 R: ```python
 try:
     numero = int(input("Número: "))
@@ -577,6 +608,9 @@ P: arquivo em python
 P: abrir arquivo em python
 P: como gravar um arquivo em python
 P: como salvar texto em arquivo no python
+P: salvar um texto em arquivo
+P: ler linha por linha
+P: gravar o resultado num txt
 R: Use sempre `with`: ele fecha o arquivo sozinho, mesmo se der erro.
 ```python
 # escrever ("w" apaga o conteúdo; "a" acrescenta no fim)
@@ -622,6 +656,8 @@ F: json
 A: json em python, json.load, json.dump
 Q: porque | o módulo json converte dicionários e listas em texto JSON e de volta | -> prog-vocabulario:json
 P: como ler e escrever json em python
+P: abrir um json e pegar um valor
+P: salvar os dados em json
 R: ```python
 import json
 
@@ -643,6 +679,8 @@ A: datas em python, datetime, data e hora
 Q: porque | o datetime faz contas com datas, como somar dias, sem errar mês nem ano bissexto
 P: como trabalhar com datas em python
 P: como usar datetime em python
+P: diferença de dias entre duas datas em python
+P: somar 30 dias em uma data
 R: ```python
 from datetime import date, datetime, timedelta
 
@@ -662,6 +700,8 @@ A: números aleatórios, random, sortear
 Q: porque | o random sorteia números e itens, útil em jogos e testes
 P: como gerar números aleatórios em python
 P: como usar random em python
+P: escolher um nome da lista por acaso
+P: embaralhar uma lista
 R: ```python
 import random
 
@@ -682,6 +722,9 @@ Q: regra | instale dentro de um ambiente virtual, separado por projeto | -> pyth
 P: como instalar bibliotecas em python
 P: como usar pip
 P: o que é pip install
+P: baixar um pacote com pip
+P: no module named
+P: instalar uma biblioteca nova
 R: O **pip** instala pacotes do PyPI (pypi.org):
 ```bash
 python -m pip install requests
@@ -697,6 +740,9 @@ A: erros comuns python, indentationerror, typeerror, nameerror
 Q: porque | a maioria vem de indentação, de tipo misturado ou de nome escrito errado | -> prog-vocabulario:indentacao
 P: erros comuns em python para iniciantes
 P: o que é indentationerror
+P: indentationerror
+P: erro de indentação no código
+P: nameerror
 R: Os mais comuns:
 - **IndentationError:** indentação inconsistente; use sempre 4 espaços e nunca misture com tab;
 - esquecer o `:` no fim de `if`, `for`, `def`, `class`;

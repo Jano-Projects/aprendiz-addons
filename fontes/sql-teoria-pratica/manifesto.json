@@ -1,7 +1,7 @@
 {
   "id": "sql-teoria-pratica",
   "nome": "SQL 3 · Teoria e prática",
-  "versao": "2.0.0",
+  "versao": "2.0.1",
   "autor": "Jano Projects",
   "descricao": "A teoria por trás do SQL (modelo relacional, álgebra relacional, dependências funcionais, 1FN a BCNF, níveis de isolamento, B-tree) e exercícios resolvidos sobre um banco de exemplo de uma loja.",
   "licenca": "CC-BY-4.0",
