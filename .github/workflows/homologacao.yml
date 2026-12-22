@@ -20,8 +20,27 @@ env:
   PYTHONUTF8: "1"
 
 jobs:
+  par:
+    # Uma versão que muda o app e a loja junta tem o mesmo nome de ramo nos dois repositórios: no pull request, um é
+    # conferido com o ramo do outro. Sem ramo de mesmo nome (ou fora de um pull request), vale a main.
+    name: Ramo do app
+    runs-on: ubuntu-latest
+    outputs:
+      ramo: ${{ steps.ramo.outputs.ramo }}
+    steps:
+      - id: ramo
+        env:
+          RAMO: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.head_ref || '' }}
+        run: |
+          if [ -n "$RAMO" ] && git ls-remote --exit-code https://github.com/Jano-Projects/aprendiz-dev "refs/heads/$RAMO" >/dev/null; then
+            echo "ramo=$RAMO" >> "$GITHUB_OUTPUT"; echo "aprendiz-dev: ramo $RAMO"
+          else
+            echo "ramo=main" >> "$GITHUB_OUTPUT"; echo "aprendiz-dev: main"
+          fi
+
   linux:
     name: ${{ matrix.nome }}
+    needs: par
     runs-on: ubuntu-latest
     container: ${{ matrix.imagem }}
     strategy:
@@ -45,6 +64,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: Jano-Projects/aprendiz-dev
+          ref: ${{ needs.par.outputs.ramo }}
           path: app
       - name: Instalar o Aprendiz
         working-directory: app
@@ -55,6 +75,7 @@ jobs:
 
   windows:
     name: Windows
+    needs: par
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -63,6 +84,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: Jano-Projects/aprendiz-dev
+          ref: ${{ needs.par.outputs.ramo }}
           path: app
       - uses: actions/setup-python@v7
         with:
