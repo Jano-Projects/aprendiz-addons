@@ -232,10 +232,11 @@ P: como criar um parâmetro para filtrar por data
 P: as notas do último dia não aparecem no período
 P: como filtrar por intervalo de datas
 P: como testar o relatório com um filtro de período
+P: o período traz notas do dia seguinte
 R: 1. Abra **Dados → Condições da consulta (Shift+F7)** e clique em **+ Condição** (ou **+ E também**, se já houver outra).
 2. Escolha a coluna da data e a comparação **está no período (duas datas)**.
 3. Dê nome às duas datas (ex.: `DATA_INI` e `DATA_FIM`): os parâmetros são criados junto, e a consulta passa a usar `$P{DATA_INI}` e `$P{DATA_FIM}`.
-O último dia entra **inteiro**, até 23:59. Escrever `BETWEEN` na mão deixa de fora o que aconteceu depois da meia-noite do último dia, quando a coluna tem hora. Pelo Aprendiz (JasperLivre 0.23): *filtra por período pelo campo DATA_EMISSAO*. Quem mostra as datas para o usuário preencher é o sistema que chama o relatório. Para testar sem ele, ponha as datas em *Parâmetros…*, na **Prévia real (F6)**: elas aparecem na folha, mas a prévia não consulta o banco, e o período não escolhe linhas.
+O último dia entra **inteiro**, até 23:59. Escrever `BETWEEN` na mão deixa de fora o que aconteceu depois da meia-noite do último dia, quando a coluna tem hora. Pelo Aprendiz (JasperLivre 0.23): *filtra por período pelo campo DATA_EMISSAO*. No campo **Banco**, escolha o seu: no Oracle, a condição usa `TRUNC`, que descarta a hora enviada junto da data; sem isso, o período pode trazer linhas do dia seguinte. Pelo Aprendiz: *filtra por período pelo campo DATA_EMISSAO no Oracle*. Quem mostra as datas para o usuário preencher é o sistema que chama o relatório. Para testar sem ele, ponha as datas em *Parâmetros…*, na **Prévia real (F6)**: elas aparecem na folha, mas a prévia não consulta o banco, e o período não escolhe linhas.
 
 F: parametro-nao-filtra
 A: parâmetro não filtra, criei o parâmetro e não mudou nada, parâmetro sem efeito
@@ -288,6 +289,8 @@ B: **Dados → Fórmulas (F7)** reúne todas as fórmulas, por tipo, e aceita po
 E: Abra **F7**, ou peça `cria a fórmula: DOBRO = {VALOR} * 2`.
 C: abre as fórmulas
 P: como criar uma fórmula
+P: como mudar uma fórmula
+P: como corrigir uma fórmula que já existe
 P: o que é uma fórmula
 P: como escrever uma fórmula em português
 P: como fazer se então senão no relatório
@@ -300,7 +303,7 @@ R: **Dados → Fórmulas (F7)**, no JasperLivre 0.22 ou mais novo, separa as fó
 - `arredondar({VALOR} * 0,1; 2)` e `dias_entre({VENCIMENTO}; hoje()) > 30`;
 - `{UF} em ("SP"; "RJ")` e `{SITUACAO} está vazio`;
 - `cnpj({CNPJ})`, `cpf({CPF})`, `cep({CEP})`, `telefone({FONE})` e `chave_nfe({CHAVE})`.
-`{CAMPO}` é um campo, `{?PARAMETRO}` um parâmetro e `{@FORMULA}` outra fórmula. As funções estão na lista da direita: dois cliques inserem. **Testar** (Ctrl+Enter) calcula no próprio JasperReports e mostra linha a linha; nada é gravado até *Salvar fórmula*. Pelo Aprendiz: `cria a fórmula: DOBRO = {VALOR} * 2`.
+`{CAMPO}` é um campo, `{?PARAMETRO}` um parâmetro e `{@FORMULA}` outra fórmula. As funções estão na lista da direita: dois cliques inserem. **Testar** (Ctrl+Enter) calcula no próprio JasperReports e mostra linha a linha; nada é gravado até *Salvar fórmula*. Para mudar uma que já existe, selecione-a na lista e edite. Pelo Aprendiz: `cria a fórmula: DOBRO = {VALOR} * 2` e `muda a fórmula: DOBRO = {VALOR} * 3`.
 
 F: entender-formula
 A: entender fórmula, fórmula grande, fórmula em java, explicar fórmula, ler o código java, fórmula colossal
