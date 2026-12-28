@@ -173,22 +173,205 @@ R: - **$F{NOME}**: campo, uma coluna da consulta SQL (o nome precisa ser igual a
 - **$V{PAGE_NUMBER}**: variável, calculada pelo JasperReports (página, contagens, somas).
 As expressões são em **Java**: `"Página " + $V{PAGE_NUMBER}`, `$F{QTD} * $F{PRECO}`, `$F{OBS} == null ? "-" : $F{OBS}`. O botão **fx** abre o assistente de expressões, com os campos, as funções prontas (texto, datas, máscaras de CNPJ, CPF, CEP e chave da NF-e) e a conferência.
 
-F: criar-parametro
-A: criar parâmetro, filtro do relatório, filtrar por data, período, parâmetro na consulta, data inicial e final
-Q: porque | o parâmetro é o jeito de o sistema passar o filtro ao relatório, sem mudar o .jrxml
-Q: consequencia | na consulta, $P{} vira um valor seguro (bind) | -> consulta-sql
-B: Crie o parâmetro em **Dados → + Novo → Parâmetro** com o tipo certo (data, número, texto) e use na consulta: `WHERE data_emissao >= $P{DATA_INICIAL}`. Quem roda o relatório (o sistema ou a prévia real) informa o valor.
-E: Em **Dados → + Novo → Parâmetro**, crie o parâmetro e use `$P{NOME}` no WHERE da consulta.
-P: como criar um parâmetro
+F: caminho-dos-dados
+A: consulta ou fórmula, condição ou filtro, caminho dos dados, etapas do relatório, onde filtrar, diferença entre as janelas
+Q: porque | a consulta roda no banco e decide quais linhas vêm; a fórmula roda no relatório, com as linhas que já vieram
+Q: consequencia | uma condição na consulta deixa o relatório mais rápido que um filtro, porque as outras linhas nem são enviadas | -> condicoes-consulta
+B: A **consulta** roda no banco e decide **quais linhas vêm** (tabelas em Ctrl+F7, condições em Shift+F7). A **fórmula** (F7) roda no relatório e decide **o que fazer com as linhas que vieram**: calcular, formatar, somar, esconder.
+E: Para escolher as linhas, use uma **condição da consulta** (Shift+F7); para calcular ou formatar, use uma **fórmula** (F7).
+C: abre as condições
+P: qual a diferença entre consulta e fórmula
+P: qual a diferença entre condição e filtro
+P: quando usar condição e quando usar filtro
+P: fórmula ou condição da consulta
+P: o que é o caminho dos dados
+P: onde devo filtrar, na consulta ou no relatório
+P: qual a diferença entre a tela de fórmulas e a de tabelas e campos
+P: qual a diferença entre a consulta e o filtro do relatório
+P: por que o filtro deixa o relatório lento
+R: Todo relatório passa por quatro etapas (JasperLivre 0.23; a faixa no alto das janelas mostra em qual você está):
+1. **Tabelas e colunas** (Ctrl+F7), no banco: o que buscar.
+2. **Condições** (Shift+F7), no banco: quais linhas vêm.
+3. **Fórmulas e filtro** (F7), no relatório: o que fazer com as linhas que vieram.
+4. **Folha**: onde cada coisa é impressa.
+Dois lugares filtram. Na **condição da consulta**, o banco nem envia as outras linhas: use para "só este período", "só este cliente". No **filtro do relatório**, o banco envia tudo e o relatório descarta: use só quando a regra depende de uma fórmula. Em tabela grande, o filtro é mais lento.
+
+F: condicoes-consulta
+A: condições da consulta, where, quais linhas vêm, shift+f7, e também, ou então, and, or, todas estas, qualquer uma
+Q: porque | o WHERE em português evita ler e editar o SQL na mão, e o SQL fica visível embaixo | -> caminho-dos-dados
+B: **Dados → Condições da consulta (Shift+F7)** mostra o WHERE em português: **TODAS estas precisam valer** (AND) e **QUALQUER UMA destas basta** (OR, em opções numeradas). *+ E também* soma uma exigência; *+ Ou então* cria uma alternativa.
+E: Peça *quais condições tem a consulta?*, ou abra **Shift+F7**.
+C: quais condições tem a consulta?
+P: como ver as condições do select de forma visual
+P: onde vejo o where do relatório
+P: como adicionar uma condição na consulta
+P: como mudar o where sem mexer no sql
+P: como colocar um ou na consulta
+P: qual a diferença entre e também e ou então
+P: o que é todas estas precisam valer
+P: o que é qualquer uma destas basta
+P: como abrir as condições da consulta
+R: **Dados → Condições da consulta (Shift+F7)**, no JasperLivre 0.23 ou mais novo, mostra o WHERE em português:
+- **TODAS estas precisam valer**: a linha só vem se passar em cada uma (AND);
+- **QUALQUER UMA destas basta**: são alternativas, *Opção 1*, *Opção 2*… (OR).
+Para mudar, selecione uma condição e use **+ E também** (mais uma exigência) ou **+ Ou então** (outra alternativa); sem seleção, vale para a consulta inteira. Escolha a coluna, a comparação e com o que comparar: um parâmetro, um valor fixo ou outra coluna. O trecho correspondente fica marcado no SQL embaixo. Pelo Aprendiz: *quais condições tem a consulta?* e *filtra pelo campo CIDADE*.
+
+F: periodo-de-datas
+A: período, filtro de período, data inicial e final, filtrar por data, range de datas, entre datas, intervalo de datas
+Q: porque | a data final precisa incluir o dia inteiro, até 23:59, senão as notas do último dia ficam de fora | -> condicoes-consulta
+Q: consequencia | para testar o período sem o sistema, as datas são postas no botão Parâmetros… da prévia real | -> previa-real
+B: Em **Condições da consulta (Shift+F7)**, escolha a coluna da data e **está no período (duas datas)**: o JasperLivre cria a data inicial e a final e inclui o último dia inteiro. Pelo Aprendiz: *filtra por período pelo campo DATA_EMISSAO*.
+E: Peça *filtra por período pelo campo NOME*, com o nome do campo de data.
 P: como filtrar o relatório por data
 P: como fazer o relatório pedir um período
 P: como passar a data inicial e final para o relatório
+P: como fazer um período de datas
+P: como filtrar entre duas datas
+P: como criar um parâmetro para filtrar por data
+P: as notas do último dia não aparecem no período
+P: como filtrar por intervalo de datas
+P: como testar o relatório com um filtro de período
+R: 1. Abra **Dados → Condições da consulta (Shift+F7)** e clique em **+ Condição** (ou **+ E também**, se já houver outra).
+2. Escolha a coluna da data e a comparação **está no período (duas datas)**.
+3. Dê nome às duas datas (ex.: `DATA_INI` e `DATA_FIM`): os parâmetros são criados junto, e a consulta passa a usar `$P{DATA_INI}` e `$P{DATA_FIM}`.
+O último dia entra **inteiro**, até 23:59. Escrever `BETWEEN` na mão deixa de fora o que aconteceu depois da meia-noite do último dia, quando a coluna tem hora. Pelo Aprendiz (JasperLivre 0.23): *filtra por período pelo campo DATA_EMISSAO*. Quem mostra as datas para o usuário preencher é o sistema que chama o relatório. Para testar sem ele, ponha as datas em *Parâmetros…*, na **Prévia real (F6)**: elas aparecem na folha, mas a prévia não consulta o banco, e o período não escolhe linhas.
+
+F: parametro-nao-filtra
+A: parâmetro não filtra, criei o parâmetro e não mudou nada, parâmetro sem efeito
+Q: porque | o parâmetro só guarda o que o usuário informou; quem filtra é a condição que usa o parâmetro | -> condicoes-consulta
+B: Criar um parâmetro **não filtra nada**: ele só guarda o valor. Para filtrar, use-o numa **condição da consulta** (Shift+F7), ou peça *filtra pelo campo NOME*, que cria os dois.
+E: Use o parâmetro numa **condição da consulta** (Shift+F7).
+C: quais condições tem a consulta?
+P: criei o parâmetro e ele não filtra
+P: o parâmetro não filtra nada
+P: por que o parâmetro não muda o relatório
+P: o parâmetro não faz efeito
+P: o relatório ignora o parâmetro
+R: Criar um parâmetro **não filtra nada**: ele só guarda o que o usuário informou. Quem filtra é a condição que usa o parâmetro.
+- Pela tela: **Condições da consulta (Shift+F7)** → *+ E também* → escolha a coluna e o parâmetro.
+- Pelo Aprendiz: *filtra pelo campo CIDADE* cria a condição e o parâmetro de uma vez.
+Se já existe a condição, confira se o nome é igual ao que o sistema envia (maiúsculas contam). A prévia do JasperLivre usa dados de exemplo ou CSV: as condições só agem quando o sistema roda o relatório.
+
+F: parametro-vazio
+A: parâmetro vazio, parâmetro nulo, relatório sai em branco, nenhuma linha vem, simulação
+Q: porque | comparar com um valor vazio nunca é verdadeiro no banco, e nenhuma linha passa | -> condicoes-consulta
+B: Comparar com um parâmetro **vazio** não traz nenhuma linha, e o relatório sai sem dados. A exceção é *está na lista*, que sem lista traz todas. A janela **Condições (Shift+F7)** simula isso.
+C: quais condições tem a consulta?
+P: o que acontece se o parâmetro vier vazio
+P: o relatório não traz nenhuma linha quando não preencho o parâmetro
+P: o que acontece se o usuário não preencher o parâmetro
+P: como simular um parâmetro vazio
+R: No banco, comparar com um valor vazio nunca é verdadeiro: **nenhuma linha vem**. A exceção é *está na lista* (`$X{IN, …}`), que sem lista traz todas.
+Em **Condições da consulta (Shift+F7)**, preencha os campos à direita como o usuário faria: a janela marca o que passa a filtrar, o que fica fora de uso e o que falta. Com alternativas (*QUALQUER UMA destas basta*), basta preencher uma das opções. A simulação não consulta o banco.
+
+F: criar-parametro
+A: criar parâmetro, parâmetro na consulta, parâmetro do usuário
+Q: porque | o parâmetro é o jeito de o sistema passar um valor ao relatório, sem mudar o .jrxml
+Q: consequencia | sozinho, ele não filtra: precisa estar numa condição da consulta | -> parametro-nao-filtra
+B: Crie em **Dados → + Novo → Parâmetro**, com o tipo certo, ou deixe a janela **Condições da consulta (Shift+F7)** criar junto com a condição. Quem informa o valor é o sistema que roda o relatório.
+E: Em **Dados → + Novo → Parâmetro**; para filtrar com ele, use uma condição da consulta (Shift+F7).
+P: como criar um parâmetro
 P: como usar um parâmetro na consulta
 P: como testar o relatório com um parâmetro
+P: como criar um parâmetro que o usuário preenche
 R: 1. **Dados → + Novo → Parâmetro**: nome (ex.: `DATA_INICIAL`) e tipo (data, inteiro, decimal ou texto). Pelo Aprendiz: *cria o parâmetro data_inicial do tipo data*.
-2. Na consulta, use **`$P{DATA_INICIAL}`** no WHERE: `WHERE data_emissao BETWEEN $P{DATA_INICIAL} AND $P{DATA_FINAL}`. Assim o valor vai como *bind*, seguro.
-3. Para mostrar o filtro no cabeçalho, use um campo com `"Período: " + new java.text.SimpleDateFormat("dd/MM/yyyy").format($P{DATA_INICIAL})`.
+2. Para **filtrar** com ele, abra **Condições da consulta (Shift+F7)** e compare a coluna com o parâmetro. Se ele ainda não existir, a janela cria. Pelo Aprendiz, *filtra pelo campo CIDADE* faz os dois.
+3. Para **mostrar** o valor na folha, use um campo com `$P{DATA_INICIAL}`.
 Quem informa o valor é o sistema que roda o relatório; na **Prévia real (F6)**, o botão *Parâmetros…* define os valores para testar. O nome precisa ser igual ao que o sistema envia (maiúsculas contam).
+
+F: formulas-em-portugues
+A: fórmula, criar fórmula, f7, fórmula em português, se então senão, crystal reports, editor de fórmulas
+Q: porque | a fórmula em português é traduzida para o Java do JasperReports, e campo vazio não derruba a conta
+Q: diferente-de | a fórmula calcula com as linhas que vieram; a condição escolhe quais linhas vêm | -> caminho-dos-dados
+B: **Dados → Fórmulas (F7)** reúne todas as fórmulas, por tipo, e aceita português: `se {VALOR} > 1000 então "Alto" senão "Normal"`. **Testar** (Ctrl+Enter) mostra o resultado linha a linha.
+E: Abra **F7**, ou peça `cria a fórmula: DOBRO = {VALOR} * 2`.
+C: abre as fórmulas
+P: como criar uma fórmula
+P: o que é uma fórmula
+P: como escrever uma fórmula em português
+P: como fazer se então senão no relatório
+P: como testar uma fórmula
+P: quais funções posso usar na fórmula
+P: quais são os tipos de fórmula
+P: tem fórmulas como no crystal reports
+R: **Dados → Fórmulas (F7)**, no JasperLivre 0.22 ou mais novo, separa as fórmulas pelo que fazem: *filtro do relatório*, *fórmulas* (um valor por linha), *totais*, *grupos* e *imprimir quando*. Escreva em português:
+- `se {VALOR} > 1000 então "Alto" senão "Normal"`;
+- `arredondar({VALOR} * 0,1; 2)` e `dias_entre({VENCIMENTO}; hoje()) > 30`;
+- `{UF} em ("SP"; "RJ")` e `{SITUACAO} está vazio`.
+`{CAMPO}` é um campo, `{?PARAMETRO}` um parâmetro e `{@FORMULA}` outra fórmula. As funções estão na lista da direita: dois cliques inserem. **Testar** (Ctrl+Enter) calcula no próprio JasperReports e mostra linha a linha; nada é gravado até *Salvar fórmula*. Pelo Aprendiz: `cria a fórmula: DOBRO = {VALOR} * 2`.
+
+F: entender-formula
+A: entender fórmula, fórmula grande, fórmula em java, explicar fórmula, ler o código java, fórmula colossal
+Q: porque | o Java precisa tratar o vazio e cortar o texto na mão, e por isso uma máscara de CNPJ parece enorme | -> formulas-em-portugues
+B: Em **Fórmulas (F7)**, embaixo do código Java, o JasperLivre 0.23 diz em português o que a fórmula faz. Pelo Aprendiz: *explica a fórmula NOME*. É só leitura: a fórmula não muda.
+E: Peça *explica a fórmula NOME*, com o nome da fórmula.
+C: quais fórmulas tem o relatório?
+P: como entender uma fórmula grande
+P: não entendo a fórmula em java
+P: por que as fórmulas são tão grandes
+P: como ler uma fórmula em java
+P: dá para passar a fórmula de java para português
+P: o que essa fórmula enorme faz
+P: o que é o quadro o que ela faz em português
+R: Abra **Dados → Fórmulas (F7)** e selecione a fórmula: no JasperLivre 0.23, o quadro *O que ela faz, em português* fica embaixo do código. Pelo Aprendiz, *explica a fórmula CNPJ_EMITENTE* também diz o que ela usa e quem a usa.
+Muitas parecem grandes só porque o Java trata o campo vazio e monta a máscara pedaço por pedaço. Lida, uma delas vira: *se {CNPJ} está preenchido: {CNPJ} no formato 00.000.000/0000-00; senão: {CPF} no formato 000.000.000-00*.
+É **só leitura**: a fórmula continua em Java. Quando ela usa código que o JasperLivre não conhece, ele não adivinha: mostra só o Java.
+
+F: filtro-do-relatorio
+A: filtro do relatório, filterexpression, descartar linhas, filtrar por fórmula
+Q: consequencia | o banco envia todas as linhas e o relatório descarta depois, o que é mais lento em tabela grande | -> caminho-dos-dados
+B: O **filtro do relatório** (F7) descarta linhas **depois** que o banco as enviou; elas não aparecem nem contam nos totais. Use só quando a regra depende de uma fórmula; senão, prefira uma condição da consulta (Shift+F7).
+C: quais condições tem a consulta?
+P: o que faz o filtro do relatório
+P: o que é o filtro do relatório
+P: como filtrar por uma fórmula
+P: o filtro do relatório pode usar um total
+R: O **filtro do relatório** fica em **Fórmulas (F7)** e age **depois** que o banco enviou as linhas: as descartadas não aparecem nem contam nos totais. Serve quando a regra depende de uma fórmula. Se a regra compara uma coluna com um valor, prefira uma **condição da consulta (Shift+F7)**: o banco nem envia as outras linhas. A janela avisa quando dá para trocar. O filtro não pode usar totais: eles só existem depois que as linhas foram escolhidas.
+
+F: tabelas-e-campos
+A: tabelas e campos, ctrl+f7, tabela no select do relatório, join no relatório, importar tabelas
+Q: porque | a janela mantém os comentários e a formatação do SQL e mostra o que sai junto
+Q: parte-de | é a primeira etapa do caminho dos dados | -> caminho-dos-dados
+B: **Dados → Tabelas e campos (Ctrl+F7)** adiciona e tira tabelas e colunas do SELECT, cria o campo e, se marcado, põe a coluna na folha.
+C: abre as tabelas e campos
+P: como abrir a janela tabelas e campos
+P: como adicionar uma tabela no select do relatório
+P: como tirar uma tabela do select do relatório
+P: como adicionar uma coluna no select do relatório
+P: como fazer um join no jasperlivre
+P: como importar as tabelas do banco
+P: como colocar um campo novo no select e no relatório
+R: **Dados → Tabelas e campos (Ctrl+F7)**, no JasperLivre 0.22 ou mais novo:
+- **+ Tabela**: a tabela, o apelido e a ligação com as outras (`c.id = p.id_cliente`);
+- **+ Campo**: põe a coluna no SELECT, cria o campo e, se marcado, a coluna na folha;
+- **Tirar**: antes, mostra o que sai junto e o que precisa de ajuste.
+O JasperLivre **não se conecta ao banco**. Para escolher as tabelas numa lista, use **Importar tabelas…**: ele dá uma consulta pronta para rodar na sua ferramenta e importa o CSV, ou um `.sql` com os CREATE TABLE. Consultas com UNION ou `$P!{}` são editadas pelo texto do SQL.
+
+F: mapa-de-dependencias
+A: mapa de dependências, dependências, onde é usado, quem usa, o que quebra se eu tirar, sem uso
+Q: porque | mostra o que quebra antes de você tirar algo
+B: **Dados → Mapa de dependências** mostra do que cada item depende e quem o usa, da tabela do banco até o texto na folha. Pelo Aprendiz: *onde o campo VALOR é usado?* e *quais campos não são usados?*.
+E: Peça *onde o campo NOME é usado?*.
+C: quais campos não são usados?
+P: como saber onde um campo é usado
+P: o que é o mapa de dependências
+P: posso tirar um campo sem quebrar nada
+P: como saber o que depende de uma tabela
+P: como achar campos que não são usados
+P: o que quebra se eu remover esse campo
+R: **Dados → Mapa de dependências** segue o caminho inteiro: tabela → coluna → campo → fórmula ou total → grupo, filtro ou elemento. Dois cliques num vizinho andam pelo mapa; *Mostrar no relatório* leva até o item; *Só o que nada usa* lista o que pode sair. **Tirar do relatório…** mostra o que sai, o que só servia para isso e o que fica para ajustar.
+Pelo Aprendiz (JasperLivre 0.23): *onde o campo VALOR é usado?*, *quem usa o parâmetro DATA_INI?* e *quais campos não são usados?*. Cuidado: um parâmetro sem uso no relatório pode ser usado pelo sistema.
+
+F: novidades
+A: novidades, o que há de novo, versão 0.23, versão nova
+B: Com o JasperLivre aberto, peça *quais as novidades?*: ele responde com as da versão instalada. A **0.23** trouxe as condições da consulta em português e a leitura das fórmulas em Java.
+C: quais as novidades?
+P: o que mudou na versão nova do jasperlivre
+P: quais as novidades do jasperlivre
+P: o que tem na 0.23
+R: Com o JasperLivre aberto, *quais as novidades?* mostra as da versão instalada. As mais recentes:
+- **0.23**: *Condições da consulta* (Shift+F7) em português, com período de datas e simulação do parâmetro vazio; o *caminho dos dados* no alto das janelas; a leitura em português das fórmulas em Java; e pedidos novos ao Aprendiz (condições, fórmulas, dependências).
+- **0.22**: *Fórmulas* em português com teste (F7), *Tabelas e campos* (Ctrl+F7) e *Mapa de dependências*.
 
 F: bigdecimal
 A: bigdecimal, multiplicar valor, conta com valor decimal, erro operator, multiply, add
@@ -288,6 +471,7 @@ R: O painel **Dados**, à esquerda, tem os campos, os parâmetros, as variáveis
 - *lista os campos*, com o tipo de cada um;
 - *lista os parâmetros*, com o valor padrão;
 - *lista as variáveis*, com o cálculo e a expressão, ou uma só: *qual a expressão da variável V_TOTAL?*;
+- *quais condições tem a consulta?*, *quais fórmulas tem o relatório?* e *onde o campo VALOR é usado?* (0.23);
 - *descreve o relatório aberto*, com o resumo de tudo.
 
 # ======================================================================= totais e grupos
@@ -438,6 +622,7 @@ P: como passar parâmetro para o sub-relatório
 P: como trazer o total do sub-relatório
 P: onde coloco o jasper do sub-relatório
 P: como passar um valor do relatório principal para o subreport
+P: como passar o número do pedido para o sub-relatório
 R: Um sub-relatório é outro .jrxml encaixado. O principal guarda só a caixa e o caminho do .jasper, como `$P{SUBREPORT_DIR} + "itens.jasper"`.
 - Nas propriedades da caixa: **parâmetros passados** (*Passar os de mesmo nome* liga de uma vez) e **valores devolvidos** (ex.: o total dos itens, numa variável com cálculo *Sistema*).
 - Dois cliques na caixa abrem o .jrxml dele numa aba.
@@ -540,7 +725,7 @@ P: como ver o relatório com dados sem o banco
 R: **Compilar → Prévia real (F6)** gera o relatório com o JasperReports de verdade e mostra as páginas (dá para salvar o PDF). Sem banco, os dados vêm de:
 - **Dados de exemplo**, inventados pelo nome e tipo de cada campo (CNPJ, CEP, valores, datas);
 - **Arquivo CSV** exportado do SQL Developer, DBeaver ou Excel (primeira linha com os nomes; separador ; ou ,). *CSV modelo* gera a planilha com as colunas certas.
-*Parâmetros…* define os valores. A **Prévia** comum (F5) só desenha uma página com valores fictícios.
+*Parâmetros…* define os valores. As condições da consulta não agem nos dados da prévia, só quando o sistema roda o relatório. A **Prévia** comum (F5) só desenha uma página com valores fictícios.
 
 F: fontes-pdf
 A: fonte no pdf, fonte errada no pdf, extensão de fonte, arial no pdf, helvetica, dejavu
@@ -609,6 +794,8 @@ A: comparar versões, diferença entre relatórios, o que mudou no relatório, h
 B: **Arquivo → Comparar com…** mostra o que mudou entre o relatório aberto e outro .jrxml ou .jasper (+ adicionado, − removido, ≠ alterado); *Salvar relatório HTML* gera o anexo da homologação.
 P: como comparar duas versões do relatório
 P: como saber o que mudou no jrxml
+P: como saber o que outra pessoa alterou no jrxml
+P: como ver o que o colega mudou no relatório
 P: como gerar um relatório das alterações para homologação
 R: **Arquivo → Comparar com…** compara o relatório aberto com outro .jrxml ou .jasper, pelo conteúdo (ordem de atributos e indentação não contam). As mudanças aparecem por assunto (consulta, campos, grupos, estilos, elementos) como + adicionado, − removido, ≠ alterado e ↔ movido. **Salvar relatório HTML** gera um arquivo para anexar à homologação ou mandar por e-mail.
 
@@ -642,7 +829,7 @@ O instalador traz **tudo** (o Java, o editor e as versões do JasperReports) e o
 F: aprendiz-no-jasperlivre
 A: aprendiz no jasperlivre, perguntar ao aprendiz, ponte jano, comandos
 Q: porque | pela Ponte Jano, o Aprendiz executa os pedidos no próprio editor
-B: Com o JasperLivre aberto, o botão **Perguntar ao Aprendiz** abre o assistente ao lado, e ele executa no editor: criar relatório, adicionar ou remover campo, trocar a consulta, agrupar, totalizar, numerar páginas, mudar o título, criar parâmetro, conferir as fórmulas e compilar. Cada mudança se desfaz com um Ctrl+Z.
+B: Com o JasperLivre aberto, o botão **Perguntar ao Aprendiz** abre o assistente ao lado, e ele executa no editor: criar relatório, adicionar ou remover campo, trocar a consulta, agrupar, totalizar, numerar páginas, mudar o título, criar parâmetro, filtrar, criar e explicar fórmulas, mostrar as condições e as dependências, conferir e compilar. Cada mudança se desfaz com um Ctrl+Z.
 E: Diga *o que posso pedir aqui?* para ver as ações da versão aberta.
 P: o que o aprendiz faz no jasperlivre
 P: como usar o aprendiz com o jasperlivre
@@ -655,6 +842,8 @@ R: Com o JasperLivre aberto e o Aprendiz instalado, o botão **Perguntar ao Apre
 - **criar**: *cria um relatório novo com grupos em paisagem* (pergunta o título e os campos);
 - **consultar**, sem mudar nada: *qual o sql do relatório?*, *quais são os campos?* (ou os parâmetros, ou as variáveis; 0.21), *descreve o relatório aberto*, *por que a compilação falhou?* e *confere as fórmulas do relatório*;
 - **editar**: *adiciona o campo valor decimal*, *remove o campo cidade*, *usa esta consulta: select ...*;
+- **entender** (0.23), sem mudar nada: *quais condições tem a consulta?*, *explica a fórmula NOME*, *onde o campo VALOR é usado?*, *quais campos não são usados?* e *quais as novidades?*;
+- **condições e fórmulas** (0.23): *filtra por período pelo campo DATA*, *filtra pelo campo CIDADE*, `cria a fórmula: DOBRO = {VALOR} * 2` e *abre as condições*;
 - **grupos e totais** (0.19): *agrupa o relatório por cliente*, *adiciona o total de valor* e *adiciona o total de valor por grupo*;
 - **página** (0.19): *numera as páginas*, *muda o título para Vendas do mês*, *cria o parâmetro data_inicial do tipo data* e *põe o relatório em paisagem*;
 - **compilar**: *compila o relatório*.
