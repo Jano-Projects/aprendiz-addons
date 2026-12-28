@@ -211,10 +211,11 @@ P: qual a diferença entre e também e ou então
 P: o que é todas estas precisam valer
 P: o que é qualquer uma destas basta
 P: como abrir as condições da consulta
+P: como tirar uma condição da consulta
 R: **Dados → Condições da consulta (Shift+F7)**, no JasperLivre 0.23 ou mais novo, mostra o WHERE em português:
 - **TODAS estas precisam valer**: a linha só vem se passar em cada uma (AND);
 - **QUALQUER UMA destas basta**: são alternativas, *Opção 1*, *Opção 2*… (OR).
-Para mudar, selecione uma condição e use **+ E também** (mais uma exigência) ou **+ Ou então** (outra alternativa); sem seleção, vale para a consulta inteira. Escolha a coluna, a comparação e com o que comparar: um parâmetro, um valor fixo ou outra coluna. O trecho correspondente fica marcado no SQL embaixo. Pelo Aprendiz: *quais condições tem a consulta?* e *filtra pelo campo CIDADE*.
+Para mudar, selecione uma condição e use **+ E também** (mais uma exigência) ou **+ Ou então** (outra alternativa); sem seleção, vale para a consulta inteira. Escolha a coluna, a comparação e com o que comparar: um parâmetro, um valor fixo ou outra coluna. O trecho correspondente fica marcado no SQL embaixo. **Tirar…** remove a selecionada. Pelo Aprendiz: *quais condições tem a consulta?*, *filtra pelo campo CIDADE* e *tira a condição do campo CIDADE*.
 
 F: periodo-de-datas
 A: período, filtro de período, data inicial e final, filtrar por data, range de datas, entre datas, intervalo de datas
@@ -297,7 +298,8 @@ P: tem fórmulas como no crystal reports
 R: **Dados → Fórmulas (F7)**, no JasperLivre 0.22 ou mais novo, separa as fórmulas pelo que fazem: *filtro do relatório*, *fórmulas* (um valor por linha), *totais*, *grupos* e *imprimir quando*. Escreva em português:
 - `se {VALOR} > 1000 então "Alto" senão "Normal"`;
 - `arredondar({VALOR} * 0,1; 2)` e `dias_entre({VENCIMENTO}; hoje()) > 30`;
-- `{UF} em ("SP"; "RJ")` e `{SITUACAO} está vazio`.
+- `{UF} em ("SP"; "RJ")` e `{SITUACAO} está vazio`;
+- `cnpj({CNPJ})`, `cpf({CPF})`, `cep({CEP})`, `telefone({FONE})` e `chave_nfe({CHAVE})`.
 `{CAMPO}` é um campo, `{?PARAMETRO}` um parâmetro e `{@FORMULA}` outra fórmula. As funções estão na lista da direita: dois cliques inserem. **Testar** (Ctrl+Enter) calcula no próprio JasperReports e mostra linha a linha; nada é gravado até *Salvar fórmula*. Pelo Aprendiz: `cria a fórmula: DOBRO = {VALOR} * 2`.
 
 F: entender-formula
@@ -316,6 +318,22 @@ P: o que é o quadro o que ela faz em português
 R: Abra **Dados → Fórmulas (F7)** e selecione a fórmula: no JasperLivre 0.23, o quadro *O que ela faz, em português* fica embaixo do código. Pelo Aprendiz, *explica a fórmula CNPJ_EMITENTE* também diz o que ela usa e quem a usa.
 Muitas parecem grandes só porque o Java trata o campo vazio e monta a máscara pedaço por pedaço. Lida, uma delas vira: *se {CNPJ} está preenchido: {CNPJ} no formato 00.000.000/0000-00; senão: {CPF} no formato 000.000.000-00*.
 É **só leitura**: a fórmula continua em Java. Quando ela usa código que o JasperLivre não conhece, ele não adivinha: mostra só o Java.
+
+F: mascaras
+A: máscara, formatar telefone, formatar cnpj, formatar cpf, formatar cep, chave de acesso formatada
+Q: porque | a função põe a pontuação e deixa como está o que não tem o número certo de dígitos | -> formulas-em-portugues
+B: Numa **fórmula em português (F7)**: `cnpj({CNPJ})`, `cpf({CPF})`, `cep({CEP})`, `telefone({FONE})` ou `chave_nfe({CHAVE})`.
+P: como formatar um telefone
+P: como formatar o cnpj no relatório
+P: como colocar máscara de cpf
+P: como formatar o cep
+P: como separar a chave de acesso de quatro em quatro
+R: Em **Dados → Fórmulas (F7)**, em português:
+- `cnpj({CNPJ})` sai 11.222.333/0001-81 e `cpf({CPF})` sai 123.456.789-09;
+- `cep({CEP})` sai 89200-000;
+- `telefone({FONE})` sai (47) 3322-1100 ou (47) 99988-7766, conforme os dígitos (JasperLivre 0.23);
+- `chave_nfe({CHAVE})` separa os 44 dígitos de quatro em quatro (0.23).
+Se o campo for numérico, use antes `texto({FONE}; "0")`. O que não tem o número certo de dígitos sai como está. Depois, *Pôr na folha* cria o campo.
 
 F: filtro-do-relatorio
 A: filtro do relatório, filterexpression, descartar linhas, filtrar por fórmula
@@ -843,7 +861,7 @@ R: Com o JasperLivre aberto e o Aprendiz instalado, o botão **Perguntar ao Apre
 - **consultar**, sem mudar nada: *qual o sql do relatório?*, *quais são os campos?* (ou os parâmetros, ou as variáveis; 0.21), *descreve o relatório aberto*, *por que a compilação falhou?* e *confere as fórmulas do relatório*;
 - **editar**: *adiciona o campo valor decimal*, *remove o campo cidade*, *usa esta consulta: select ...*;
 - **entender** (0.23), sem mudar nada: *quais condições tem a consulta?*, *explica a fórmula NOME*, *onde o campo VALOR é usado?*, *quais campos não são usados?* e *quais as novidades?*;
-- **condições e fórmulas** (0.23): *filtra por período pelo campo DATA*, *filtra pelo campo CIDADE*, `cria a fórmula: DOBRO = {VALOR} * 2` e *abre as condições*;
+- **condições e fórmulas** (0.23): *filtra por período pelo campo DATA*, *filtra pelo campo CIDADE*, *tira a condição do campo CIDADE*, `cria a fórmula: DOBRO = {VALOR} * 2` e *abre as condições*;
 - **grupos e totais** (0.19): *agrupa o relatório por cliente*, *adiciona o total de valor* e *adiciona o total de valor por grupo*;
 - **página** (0.19): *numera as páginas*, *muda o título para Vendas do mês*, *cria o parâmetro data_inicial do tipo data* e *põe o relatório em paisagem*;
 - **compilar**: *compila o relatório*.

@@ -1,6 +1,6 @@
 {
   "formato": 2,
-  "gerado_em": "2026-12-28T19:15:43+00:00",
+  "gerado_em": "2026-12-28T19:42:52+00:00",
   "total": 42,
   "addons": [
     {
@@ -1247,9 +1247,9 @@
       },
       "norma": null,
       "arquivo": "addons/compreensao-portugues.aprendiz",
-      "tamanho": 863286,
-      "sha256": "3e89c8a3ba0947463e5a0fdd173f130a0351f36610471a9ad3bb1eec295bb39b",
-      "atualizado_em": "2026-12-22",
+      "tamanho": 863073,
+      "sha256": "2188b2c15650a6bdc6b620759593731e4076eaa95f5c893212d4d55ef1a06532",
+      "atualizado_em": "2026-12-28",
       "amostra": []
     },
     {
@@ -1414,9 +1414,9 @@
       "recomendado": {
         "busca": "hibrido",
         "resposta": "trabalhada",
-        "acerto": 0.985
+        "acerto": 0.986
       },
-      "conhecimentos": 57,
+      "conhecimentos": 58,
       "verbetes": 0,
       "palavras": [],
       "traducoes": [],
@@ -1427,9 +1427,9 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/aplicacao-jasperlivre.aprendiz",
-      "tamanho": 23384,
-      "sha256": "df0b4da7b35b5d133786255b7cde35691e61d2624d6b5f1a7beb1b3e96231c94",
-      "atualizado_em": "2026-12-22",
+      "tamanho": 23846,
+      "sha256": "b5b753f7ebb89888c9624d34aeca8029d62842ca16f4734cb602c19ef201bbf1",
+      "atualizado_em": "2026-12-28",
       "amostra": [
         {
           "pergunta": "qual a diferença entre jrxml e jasper",
