@@ -1,6 +1,6 @@
 {
   "formato": 2,
-  "gerado_em": "2026-12-22T18:07:56+00:00",
+  "gerado_em": "2026-12-29T15:13:32+00:00",
   "total": 42,
   "addons": [
     {
@@ -452,7 +452,7 @@
       "arquivo": "addons/atalhos-windows.aprendiz",
       "tamanho": 4861,
       "sha256": "de5efb94a220334476ab3f422aabd3218892a54bc05f5d38d72d758db3be8124",
-      "atualizado_em": "2026-11-19",
+      "atualizado_em": "2026-12-22",
       "amostra": [
         {
           "pergunta": "como abrir o explorador de arquivos no windows",
@@ -620,7 +620,7 @@
       "arquivo": "addons/c-basico.aprendiz",
       "tamanho": 11111,
       "sha256": "dd31fd0f3bf2a99663879267b589a638a0b0dfd141121f42406bf79ced320869",
-      "atualizado_em": "2026-11-19",
+      "atualizado_em": "2026-12-22",
       "amostra": [
         {
           "pergunta": "o que é a linguagem c",
@@ -700,7 +700,7 @@
       "arquivo": "addons/c-intermediario.aprendiz",
       "tamanho": 10421,
       "sha256": "30539fdc28199f8047f4ba034d333d8820743b22647dd76ee466f8861a5e4d0c",
-      "atualizado_em": "2026-11-19",
+      "atualizado_em": "2026-12-22",
       "amostra": [
         {
           "pergunta": "o que é ponteiro em c",
@@ -1173,7 +1173,7 @@
       "arquivo": "addons/atalhos-terminal-linux.aprendiz",
       "tamanho": 5381,
       "sha256": "7276ea01277d8efb7ff30219275c3d8eff731c98c812bd576e95f85664fcd65d",
-      "atualizado_em": "2026-11-19",
+      "atualizado_em": "2026-12-22",
       "amostra": [
         {
           "pergunta": "como listar os arquivos de uma pasta no terminal linux",
@@ -1204,7 +1204,7 @@
     {
       "id": "compreensao-portugues",
       "nome": "Compreensão do português",
-      "versao": "2.1.6",
+      "versao": "2.1.7",
       "autor": "Jano Projects",
       "descricao": "A raiz da conversa do Aprendiz: entende o tipo de pergunta (o que é, como fazer, onde fica…), junta tudo o que você ensinou sobre um assunto (\"o que você sabe sobre o carro?\"), entende expressões e formas irregulares (\"fui\", \"fiz\" → ser, fazer), responde sobre si mesmo e, quando não sabe algo, indica o addon da loja que sabe. Traz um léxico com mais de 300 mil palavras. Lemas derivados de lemmatization-lists, de Michal Měchura (ODbL).",
       "licenca": "ODbL-1.0",
@@ -1228,7 +1228,7 @@
         "compreensao"
       ],
       "versao_minima_app": "2.6.0",
-      "criado_com": "2.28.0",
+      "criado_com": "2.32.0",
       "dependencias": [],
       "recomendado": null,
       "conhecimentos": 0,
@@ -1247,8 +1247,8 @@
       },
       "norma": null,
       "arquivo": "addons/compreensao-portugues.aprendiz",
-      "tamanho": 863015,
-      "sha256": "315734d6495206401b8edd695a87e97985bb3981db0ebd6289e2025b749605cd",
+      "tamanho": 863073,
+      "sha256": "1f70e60db426b33fd3e2157aa29857fa3e20849f68cb1d43dc1cde407bcdd53e",
       "atualizado_em": "2026-12-22",
       "amostra": []
     },
@@ -1384,9 +1384,9 @@
     {
       "id": "aplicacao-jasperlivre",
       "nome": "JasperLivre · dúvidas e uso",
-      "versao": "2.1.1",
+      "versao": "3.0.0",
       "autor": "Jano Projects",
-      "descricao": "Dúvidas de desenvolvedores, analistas de ERP e de quem mantém relatórios JasperReports sobre o JasperLivre: jrxml e jasper, versões do JasperReports e formato 7, parâmetros e filtros, expressões, BigDecimal, campos nulos, grupos e totais, Página X de Y, sub-relatórios, listas, tabelas, gráficos, fontes no PDF, prévia real, erros de compilação e instalação. Responde perguntas com várias partes e o caso de quem pergunta, com o pedido pronto para o editor. Tirado da ajuda do JasperLivre 0.21.",
+      "descricao": "Dúvidas de quem mantém relatórios JasperReports com o JasperLivre: jrxml e jasper, versões do JasperReports, parâmetros e condições da consulta, datas enviadas como texto, fórmulas em português, campos nulos, grupos e totais, Página X de Y, sub-relatórios, listas, tabelas, gráficos, fontes no PDF, prévia real, erros de compilação e instalação. Responde perguntas com várias partes, com o pedido pronto para o editor. Tirado da ajuda do JasperLivre 1.0.",
       "licenca": "CC-BY-4.0",
       "site": null,
       "categoria": "Ferramentas do Projeto Jano",
@@ -1409,14 +1409,14 @@
         "linguagem"
       ],
       "versao_minima_app": "2.26.0",
-      "criado_com": "2.28.0",
+      "criado_com": "2.32.0",
       "dependencias": [],
       "recomendado": {
         "busca": "hibrido",
         "resposta": "trabalhada",
-        "acerto": 0.981
+        "acerto": 0.988
       },
-      "conhecimentos": 46,
+      "conhecimentos": 54,
       "verbetes": 0,
       "palavras": [],
       "traducoes": [],
@@ -1427,8 +1427,8 @@
       "compreensao": null,
       "norma": null,
       "arquivo": "addons/aplicacao-jasperlivre.aprendiz",
-      "tamanho": 18375,
-      "sha256": "3d7a56d93092671cb310ac10ce537bdb834fc64ff9b22d38b6c3747d143a310b",
+      "tamanho": 22049,
+      "sha256": "fd95876e43ed8235772c2d39bab46fbda3b0826ecf3533aff27f648e6815d67f",
       "atualizado_em": "2026-12-22",
       "amostra": [
         {
@@ -3153,7 +3153,7 @@
       "arquivo": "addons/prog-logica.aprendiz",
       "tamanho": 15687,
       "sha256": "e35064dbe6fb08ea051c5a31c61e2cf381ca853c2f28dc99a2f9fcda633f22e0",
-      "atualizado_em": "2026-11-19",
+      "atualizado_em": "2026-12-22",
       "amostra": [
         {
           "pergunta": "o que é programação",
@@ -3234,7 +3234,7 @@
       "arquivo": "addons/prog-vocabulario.aprendiz",
       "tamanho": 15568,
       "sha256": "159a335714462b6c5419c8b15a8f98277a7495b6ab932ebdc01f487fdeab2959",
-      "atualizado_em": "2026-11-19",
+      "atualizado_em": "2026-12-22",
       "amostra": [
         {
           "pergunta": "o que é camelcase",
@@ -3314,7 +3314,7 @@
       "arquivo": "addons/prog-estruturas-dados.aprendiz",
       "tamanho": 13544,
       "sha256": "4c70f5b05ada411267b81f110e38ecff82a1e9b7cb66305917dd9a970573fb60",
-      "atualizado_em": "2026-11-19",
+      "atualizado_em": "2026-12-22",
       "amostra": [
         {
           "pergunta": "o que é estrutura de dados",
@@ -3395,7 +3395,7 @@
       "arquivo": "addons/prog-banco-dados.aprendiz",
       "tamanho": 10917,
       "sha256": "07328f74c728f1314c9ac4e5ed75aa595ad04eefba5e2dabc81ed77837ff273c",
-      "atualizado_em": "2026-11-19",
+      "atualizado_em": "2026-12-22",
       "amostra": [
         {
           "pergunta": "o que é banco de dados",
@@ -3473,7 +3473,7 @@
       "arquivo": "addons/python-basico.aprendiz",
       "tamanho": 14230,
       "sha256": "9bb921dafbad8768ac1c1c935ae5c1b444f222b7f489a2bc8119e9ff7e22e58e",
-      "atualizado_em": "2026-12-14",
+      "atualizado_em": "2026-12-22",
       "amostra": [
         {
           "pergunta": "o que é python",
@@ -3554,7 +3554,7 @@
       "arquivo": "addons/python-avancado.aprendiz",
       "tamanho": 17289,
       "sha256": "f4a8a7701d5d4862803764ff8721151c2ff1f616ab7e5267b3fc3f01b5631c33",
-      "atualizado_em": "2026-12-15",
+      "atualizado_em": "2026-12-22",
       "amostra": [
         {
           "pergunta": "o que é ambiente virtual em python",
@@ -3634,7 +3634,7 @@
       "arquivo": "addons/sql-basico.aprendiz",
       "tamanho": 13103,
       "sha256": "cf229648bfde1ac8b82c99fa9ebee0dbdcd7cb3c4e5e48a10cb97561c57df9f9",
-      "atualizado_em": "2026-11-19",
+      "atualizado_em": "2026-12-22",
       "amostra": [
         {
           "pergunta": "como começar a aprender sql",
@@ -3715,7 +3715,7 @@
       "arquivo": "addons/sql-avancado.aprendiz",
       "tamanho": 10533,
       "sha256": "498991f37ec7a0bbb03c5f3632570a22fd3a4a183ba0c81e7fb57b06709004b0",
-      "atualizado_em": "2026-11-19",
+      "atualizado_em": "2026-12-22",
       "amostra": [
         {
           "pergunta": "o que é subconsulta em sql",
@@ -3796,7 +3796,7 @@
       "arquivo": "addons/sql-teoria-pratica.aprendiz",
       "tamanho": 11988,
       "sha256": "76a4f3cc44a7c77cab5ff01d153c06323e5228b5378646675d27236395f81826",
-      "atualizado_em": "2026-11-19",
+      "atualizado_em": "2026-12-22",
       "amostra": [
         {
           "pergunta": "o que é o modelo relacional de codd",
